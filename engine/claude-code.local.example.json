@@ -1,0 +1,22 @@
+{
+  "apiKeyEnv": "DASHSCOPE_API_KEY",
+  "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+  "model": "qwen3.6-max-preview",
+  "smallFastModel": "qwen3.6-max-preview",
+  "bare": true,
+  "noChrome": true,
+  "disableProxyEnv": true,
+  "env": {
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen3.6-max-preview",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "qwen3.6-max-preview",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "qwen3.6-max-preview",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "qwen3.6-max-preview",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+    "CLAUDE_CODE_DISABLE_MOUSE": "1",
+    "CLAUDE_CODE_NO_FLICKER": "0",
+    "DISABLE_AUTOUPDATER": "1",
+    "DISABLE_INSTALLATION_CHECKS": "1",
+    "DISABLE_TELEMETRY": "1"
+  }
+}

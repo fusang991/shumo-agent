@@ -4,10 +4,15 @@
   "description": "Claude Code v2.1.88 — decompiled source for research",
   "type": "module",
   "private": true,
+  "bin": {
+    "claude-local": "./bin/claude-local.js"
+  },
   "scripts": {
     "prepare-src": "node scripts/prepare-src.mjs",
     "build": "npm run prepare-src && node scripts/build.mjs",
     "check": "npm run prepare-src && tsc --noEmit",
+    "local": "node scripts/run-local.mjs",
+    "local:setup": "node scripts/local-setup.mjs",
     "start": "node dist/cli.js"
   },
   "engines": {

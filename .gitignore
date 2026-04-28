@@ -1,3 +1,7 @@
 node_modules/
 build-src/
 dist/
+claude-code.local.json
+__pycache__/
+.venv/
+*.egg-info/
