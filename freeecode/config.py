@@ -23,7 +23,7 @@ def build_config(
         "baseUrl": base_url,
         "model": model,
         "smallFastModel": small_fast_model or model,
-        "bare": True,
+        "bare": False,
         "noChrome": True,
         "disableProxyEnv": True,
         "env": {

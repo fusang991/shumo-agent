@@ -2,13 +2,22 @@ from __future__ import annotations
 
 import os
 import subprocess
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Mapping, Sequence
 from uuid import uuid4
 
-from .base import AgentContext, AgentResult, LocalTool
+from .base import AgentContext, AgentResult, CliTool, LocalTool, ProjectTool
 from .config import CONFIG, ENGINE, DEFAULT_BASE_URL, DEFAULT_MODEL, configure
+
+
+NATIVE_TOOL_MODES: dict[str, list[str] | None] = {
+    "all": None,
+    "bare": ["Bash", "Read", "Edit"],
+    "code": ["Bash", "Read", "Edit", "Write", "Glob", "Grep"],
+    "read_only": ["Read", "Glob", "Grep"],
+    "none": [],
+}
 
 
 @dataclass
@@ -43,7 +52,9 @@ class CodeAgent:
 class FreeecodeAgent:
     name: str = "freeecode"
     system_prompt: str = ""
-    tools: Sequence[LocalTool] = ()
+    tools: Mapping[str, object] | Sequence[LocalTool | ProjectTool] = field(
+        default_factory=lambda: {"native": ["all"]}
+    )
     cwd: str | os.PathLike[str] | None = None
     session_id: str = field(default_factory=lambda: str(uuid4()))
     permission_mode: str = "default"
@@ -63,7 +74,12 @@ class FreeecodeAgent:
         context = context or AgentContext(cwd=self.cwd)
         cwd = context.cwd or self.cwd
         prompt = self._build_prompt(input, context)
-        args = ["--permission-mode", self.permission_mode, *self._session_args()]
+        args = [
+            *self._native_tool_args(),
+            "--permission-mode",
+            self.permission_mode,
+            *self._session_args(),
+        ]
         if self.system_prompt:
             args.extend(["--append-system-prompt", self.system_prompt])
         output = self.code_agent.ask(prompt, cwd=cwd, timeout=timeout, args=args)
@@ -93,6 +109,35 @@ class FreeecodeAgent:
     def _session_args(self) -> list[str]:
         return ["--resume" if self._session_started else "--session-id", self.session_id]
 
+    def _native_tool_args(self) -> list[str]:
+        native = self._tools_mapping().get("native", ["all"])
+        if native is None:
+            native_values = ["all"]
+        elif isinstance(native, str):
+            native_values = [native]
+        elif isinstance(native, Sequence):
+            native_values = [str(item) for item in native]
+        else:
+            raise TypeError("tools['native'] must be a string or sequence of strings")
+
+        if not native_values:
+            return ["--tools", ""]
+        if len(native_values) == 1:
+            mode = native_values[0]
+            if mode in NATIVE_TOOL_MODES:
+                tool_names = NATIVE_TOOL_MODES[mode]
+                if tool_names is None:
+                    return []
+                if mode == "bare":
+                    return ["--bare"]
+                return ["--tools", *tool_names] if tool_names else ["--tools", ""]
+        return ["--tools", *native_values]
+
+    def _tools_mapping(self) -> Mapping[str, object]:
+        if isinstance(self.tools, Mapping):
+            return self.tools
+        return {"native": ["all"], "project": self.tools}
+
     def _build_prompt(self, input: str, context: AgentContext) -> str:
         parts = []
         if context.notes:
@@ -100,17 +145,68 @@ class FreeecodeAgent:
         if context.metadata:
             metadata = "\n".join(f"- {key}: {value}" for key, value in context.metadata.items())
             parts.append(f"Context metadata:\n{metadata}")
-        if self.tools:
-            tools = "\n".join(
-                f"- {tool.name}: {tool.description}\n  Command: {tool.command}"
-                for tool in self.tools
-            )
-            parts.append(
-                "Additional local tools available in this project. Use Claude Code's Bash tool to call them when useful:\n"
-                + tools
-            )
+        tool_text = self._render_tool_hints()
+        if tool_text:
+            parts.append(tool_text)
         parts.append(input)
         return "\n\n".join(parts)
+
+    def _render_tool_hints(self) -> str:
+        tool_config = self._tools_mapping()
+        sections = []
+        cli_tools = self._typed_tools(tool_config.get("cli", ()), CliTool, "cli")
+        project_tools = self._typed_tools(
+            tool_config.get("project", ()),
+            (ProjectTool, LocalTool),
+            "project",
+        )
+        if cli_tools:
+            sections.append(
+                "CLI tools available on PATH. Use Claude Code's Bash tool to call them when useful:\n"
+                + "\n".join(self._render_cli_tool(tool) for tool in cli_tools)
+            )
+        if project_tools:
+            sections.append(
+                "Project tools available in this repository. Use Claude Code's Bash tool to run their commands when useful:\n"
+                + "\n".join(self._render_project_tool(tool) for tool in project_tools)
+            )
+        return "\n\n".join(sections)
+
+    @staticmethod
+    def _typed_tools(tools: object, expected_type: object, section: str) -> list:
+        if tools is None:
+            return []
+        if isinstance(tools, (str, bytes)) or not isinstance(tools, Sequence):
+            raise TypeError(f"tools['{section}'] must be a sequence")
+        for tool in tools:
+            if not isinstance(tool, expected_type):
+                raise TypeError(f"tools['{section}'] contains an unsupported tool: {tool!r}")
+        return list(tools)
+
+    @staticmethod
+    def _render_cli_tool(tool: CliTool) -> str:
+        lines = [f"- {tool.name}: {tool.description}"]
+        if tool.examples:
+            lines.append("  Examples:")
+            lines.extend(f"  - {example}" for example in tool.examples)
+        return "\n".join(lines)
+
+    @staticmethod
+    def _render_project_tool(tool: ProjectTool) -> str:
+        lines = [f"- {tool.name}: {tool.description}", f"  Command: {tool.command}"]
+        if tool.cwd:
+            lines.append(f"  Cwd: {tool.cwd}")
+        if tool.when:
+            lines.append(f"  Use when: {tool.when}")
+        if tool.function_catalog:
+            lines.append(
+                f"  Function catalog: {tool.function_catalog} "
+                "(read this file before choosing a subfunction or arguments)."
+            )
+        if tool.examples:
+            lines.append("  Examples:")
+            lines.extend(f"  - {example}" for example in tool.examples)
+        return "\n".join(lines)
 
 
 def ask(

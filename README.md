@@ -110,7 +110,51 @@ uv run python .\examples\ten_turn_memory.py
 uv run python .\examples\open_cli.py
 ```
 
-`examples/local_tools.py` shows how to expose existing local commands as Freeecode-level tools. These are not Claude Code built-in tools; they are extra project commands that Claude Code can call through its own Bash tool when useful.
+`examples/local_tools.py` shows how to expose existing local commands as Freeecode-level tools. These are not Claude Code built-in tools; they are extra tool hints that Claude Code can call through its own Bash tool when useful.
+
+## Tool Design
+
+Freeecode keeps Claude Code's native tool loop. The Python layer only decides what native tools are enabled and what local capabilities should be described to the agent.
+
+```python
+from freeecode import CliTool, FreeecodeAgent, ProjectTool
+
+agent = FreeecodeAgent(
+    tools={
+        "native": ["all"],
+        "cli": [
+            CliTool(
+                name="iverilog",
+                description="Compile Verilog sources with Icarus Verilog.",
+                examples=["iverilog -o sim.out tb.v"],
+            ),
+        ],
+        "project": [
+            ProjectTool(
+                name="cad_backend",
+                description="Run curated CAD contest backend functions.",
+                command="python -m cad_contest.tools",
+                function_catalog="tools/cad_backend.functions.json",
+                examples=["python -m cad_contest.tools build-graph design.json"],
+            ),
+        ],
+    }
+)
+```
+
+`native` controls Claude Code built-in tools. Supported presets are:
+
+- `all`: use the engine default tool set.
+- `bare`: minimal engine mode with Bash, Read, and Edit.
+- `code`: Bash, Read, Edit, Write, Glob, and Grep.
+- `read_only`: Read, Glob, and Grep.
+- `none`: disable native tools.
+
+You can also pass explicit native tool names, for example `{"native": ["Bash", "Read", "Grep"]}`.
+
+`cli` describes executables already available on `PATH`, such as `iverilog`, `vvp`, `pytest`, or `yosys`.
+
+`project` describes repository-specific command surfaces. A `ProjectTool` may point to a function catalog file with function names, descriptions, arguments, and examples. The catalog is intentionally separate from the Python wrapper: Freeecode tells the agent where the catalog is, and the engine reads it before choosing which subfunction or command arguments to run.
 
 `examples/direct_claude.py` calls Claude Code directly through the Python interface. `examples/open_cli.py` proves that Python can stay as a thin interface layer while the human still uses Claude Code's native CLI. `examples/ten_turn_memory.py` runs a 10-turn Python loop with one Claude Code session ID, then prints `/context` output to verify context accounting.
 
