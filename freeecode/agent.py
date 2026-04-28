@@ -45,7 +45,7 @@ class FreeecodeAgent:
     tools: Sequence[LocalTool] = ()
     cwd: str | os.PathLike[str] | None = None
     session_id: str | None = None
-    permission_mode: str = "bypassPermissions"
+    permission_mode: str = "default"
     code_agent: CodeAgent = field(default_factory=CodeAgent)
     _session_started: bool = field(default=False, init=False, repr=False)
 
