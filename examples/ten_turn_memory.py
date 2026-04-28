@@ -1,15 +1,12 @@
 from pathlib import Path
-from uuid import uuid4
 
 from freeecode import AgentContext, FreeecodeAgent
 
 
 project_root = Path(__file__).resolve().parents[1]
-session_id = str(uuid4())
 
 agent = FreeecodeAgent(
     name="memory-check",
-    session_id=session_id,
     system_prompt=(
         "你正在参与一个上下文记忆测试。"
         "每轮回答要简短，并主动记住用户给出的编号和值。"

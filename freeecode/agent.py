@@ -5,6 +5,7 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Mapping, Sequence
+from uuid import uuid4
 
 from .base import AgentContext, AgentResult, LocalTool
 from .config import CONFIG, ENGINE, DEFAULT_BASE_URL, DEFAULT_MODEL, configure
@@ -44,7 +45,7 @@ class FreeecodeAgent:
     system_prompt: str = ""
     tools: Sequence[LocalTool] = ()
     cwd: str | os.PathLike[str] | None = None
-    session_id: str | None = None
+    session_id: str = field(default_factory=lambda: str(uuid4()))
     permission_mode: str = "default"
     code_agent: CodeAgent = field(default_factory=CodeAgent)
     _session_started: bool = field(default=False, init=False, repr=False)
@@ -54,18 +55,19 @@ class FreeecodeAgent:
         input: str,
         context: AgentContext | None = None,
         timeout: int | None = None,
+        new: bool = False,
     ) -> AgentResult:
+        if new:
+            self.session_id = str(uuid4())
+            self._session_started = False
         context = context or AgentContext(cwd=self.cwd)
         cwd = context.cwd or self.cwd
         prompt = self._build_prompt(input, context)
-        args = ["--permission-mode", self.permission_mode]
-        if self.session_id:
-            args.extend(["--resume" if self._session_started else "--session-id", self.session_id])
+        args = ["--permission-mode", self.permission_mode, *self._session_args()]
         if self.system_prompt:
             args.extend(["--append-system-prompt", self.system_prompt])
         output = self.code_agent.ask(prompt, cwd=cwd, timeout=timeout, args=args)
-        if self.session_id:
-            self._session_started = True
+        self._session_started = True
         return AgentResult(
             output=output,
             raw=output,
@@ -79,13 +81,17 @@ class FreeecodeAgent:
         timeout: int | None = None,
     ) -> str:
         context = context or AgentContext(cwd=self.cwd)
-        args = ["--resume", self.session_id] if self.session_id and self._session_started else ()
-        return self.code_agent.ask(
+        output = self.code_agent.ask(
             "/context",
             cwd=context.cwd or self.cwd,
             timeout=timeout,
-            args=args,
+            args=self._session_args(),
         )
+        self._session_started = True
+        return output
+
+    def _session_args(self) -> list[str]:
+        return ["--resume" if self._session_started else "--session-id", self.session_id]
 
     def _build_prompt(self, input: str, context: AgentContext) -> str:
         parts = []

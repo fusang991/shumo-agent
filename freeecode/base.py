@@ -31,5 +31,11 @@ class Agent(Protocol):
     name: str
     system_prompt: str
 
-    def run(self, input: str, context: AgentContext | None = None) -> AgentResult:
+    def run(
+        self,
+        input: str,
+        context: AgentContext | None = None,
+        timeout: int | None = None,
+        new: bool = False,
+    ) -> AgentResult:
         ...

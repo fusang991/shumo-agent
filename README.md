@@ -55,6 +55,14 @@ result = agent.run("只回复 OK", context=AgentContext(cwd="."))
 print(result.output)
 ```
 
+A `FreeecodeAgent` instance keeps one Claude Code session by default. Reuse the same object for follow-up turns, or pass `new=True` to start a fresh session:
+
+```python
+agent.run("第一轮", context=AgentContext(cwd="."))
+agent.run("继续上一轮", context=AgentContext(cwd="."))
+agent.run("开启新任务", context=AgentContext(cwd="."), new=True)
+```
+
 Or run the included example:
 
 ```powershell
