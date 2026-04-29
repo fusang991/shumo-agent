@@ -62,3 +62,19 @@ def configure(
         encoding="utf-8",
     )
     return config
+
+
+def ensure_config() -> dict:
+    if not CONFIG.exists():
+        return configure()
+    try:
+        config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return configure()
+    if config.get("bare") is not False:
+        config["bare"] = False
+        CONFIG.write_text(
+            json.dumps(config, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    return config

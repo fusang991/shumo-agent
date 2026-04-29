@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .base import AgentContext, AgentResult, CliTool, LocalTool, ProjectTool
-from .config import CONFIG, ENGINE, DEFAULT_BASE_URL, DEFAULT_MODEL, configure
+from .config import ENGINE, DEFAULT_BASE_URL, DEFAULT_MODEL, configure, ensure_config
 from .skills import SkillConfig, sync_project_skills
 
 
@@ -222,8 +222,7 @@ def ask(
     timeout: int | None = None,
     skills: SkillConfig = "auto",
 ) -> str:
-    if not CONFIG.exists():
-        configure()
+    ensure_config()
     sync_project_skills(Path(cwd).resolve() if cwd else Path.cwd(), skills)
     return _run_prompt(prompt, cwd=cwd, timeout=timeout)
 
@@ -233,8 +232,7 @@ def context_usage(
     timeout: int | None = None,
     skills: SkillConfig = "auto",
 ) -> str:
-    if not CONFIG.exists():
-        configure()
+    ensure_config()
     sync_project_skills(Path(cwd).resolve() if cwd else Path.cwd(), skills)
     return _run_prompt("/context", cwd=cwd, timeout=timeout)
 
@@ -244,8 +242,7 @@ def open_cli(
     args: Sequence[str] = (),
     skills: SkillConfig = "auto",
 ) -> int:
-    if not CONFIG.exists():
-        configure()
+    ensure_config()
     sync_project_skills(Path(cwd).resolve() if cwd else Path.cwd(), skills)
     command = ["node", str(ENGINE / "scripts" / "run-local.mjs"), *args]
     return subprocess.call(
