@@ -220,27 +220,33 @@ def ask(
     prompt: str,
     cwd: str | os.PathLike[str] | None = None,
     timeout: int | None = None,
+    skills: SkillConfig = "auto",
 ) -> str:
     if not CONFIG.exists():
         configure()
+    sync_project_skills(Path(cwd).resolve() if cwd else Path.cwd(), skills)
     return _run_prompt(prompt, cwd=cwd, timeout=timeout)
 
 
 def context_usage(
     cwd: str | os.PathLike[str] | None = None,
     timeout: int | None = None,
+    skills: SkillConfig = "auto",
 ) -> str:
     if not CONFIG.exists():
         configure()
+    sync_project_skills(Path(cwd).resolve() if cwd else Path.cwd(), skills)
     return _run_prompt("/context", cwd=cwd, timeout=timeout)
 
 
 def open_cli(
     cwd: str | os.PathLike[str] | None = None,
     args: Sequence[str] = (),
+    skills: SkillConfig = "auto",
 ) -> int:
     if not CONFIG.exists():
         configure()
+    sync_project_skills(Path(cwd).resolve() if cwd else Path.cwd(), skills)
     command = ["node", str(ENGINE / "scripts" / "run-local.mjs"), *args]
     return subprocess.call(
         command,

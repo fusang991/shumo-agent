@@ -188,6 +188,14 @@ FreeecodeAgent(skills="my_skills")    # explicit root-level skill directory
 FreeecodeAgent(skills=["skills", "team_skills"])
 ```
 
+The direct helpers also sync root skills by default:
+
+```python
+ask("...", cwd=project_root)
+context_usage(cwd=project_root)
+open_cli(cwd=project_root)
+```
+
 `examples/direct_claude.py` calls Claude Code directly through the Python interface. `examples/open_cli.py` proves that Python can stay as a thin interface layer while the human still uses Claude Code's native CLI. `examples/ten_turn_memory.py` runs a 10-turn Python loop with one Claude Code session ID, then prints `/context` output to verify context accounting.
 
 ## Engine Boundary
