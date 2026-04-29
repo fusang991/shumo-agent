@@ -1,6 +1,7 @@
 from .agent import CodeAgent, FreeecodeAgent, ask, context_usage, open_cli
 from .base import AgentContext, AgentResult, CliTool, LocalTool, ProjectTool, Tool
 from .config import configure
+from .skills import sync_project_skills
 
 __all__ = [
     "AgentContext",
@@ -15,4 +16,5 @@ __all__ = [
     "configure",
     "context_usage",
     "open_cli",
+    "sync_project_skills",
 ]

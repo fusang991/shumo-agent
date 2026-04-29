@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from .base import AgentContext, AgentResult, CliTool, LocalTool, ProjectTool
 from .config import CONFIG, ENGINE, DEFAULT_BASE_URL, DEFAULT_MODEL, configure
+from .skills import SkillConfig, sync_project_skills
 
 
 NATIVE_TOOL_MODES: dict[str, list[str] | None] = {
@@ -56,6 +57,7 @@ class FreeecodeAgent:
         default_factory=lambda: {"native": ["all"]}
     )
     cwd: str | os.PathLike[str] | None = None
+    skills: SkillConfig = "auto"
     session_id: str = field(default_factory=lambda: str(uuid4()))
     permission_mode: str = "default"
     code_agent: CodeAgent = field(default_factory=CodeAgent)
@@ -73,6 +75,7 @@ class FreeecodeAgent:
             self._session_started = False
         context = context or AgentContext(cwd=self.cwd)
         cwd = context.cwd or self.cwd
+        self._sync_skills(cwd)
         prompt = self._build_prompt(input, context)
         args = [
             *self._native_tool_args(),
@@ -97,6 +100,7 @@ class FreeecodeAgent:
         timeout: int | None = None,
     ) -> str:
         context = context or AgentContext(cwd=self.cwd)
+        self._sync_skills(context.cwd or self.cwd)
         output = self.code_agent.ask(
             "/context",
             cwd=context.cwd or self.cwd,
@@ -108,6 +112,9 @@ class FreeecodeAgent:
 
     def _session_args(self) -> list[str]:
         return ["--resume" if self._session_started else "--session-id", self.session_id]
+
+    def _sync_skills(self, cwd: str | os.PathLike[str] | None) -> None:
+        sync_project_skills(Path(cwd).resolve() if cwd else Path.cwd(), self.skills)
 
     def _native_tool_args(self) -> list[str]:
         native = self._tools_mapping().get("native", ["all"])

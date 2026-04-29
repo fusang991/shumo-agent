@@ -108,6 +108,7 @@ uv run python .\examples\workflow_node.py
 uv run python .\examples\context_usage.py
 uv run python .\examples\ten_turn_memory.py
 uv run python .\examples\open_cli.py
+uv run python .\examples\skills.py
 ```
 
 `examples/local_tools.py` shows how to expose existing local commands as Freeecode-level tools. These are not Claude Code built-in tools; they are extra tool hints that Claude Code can call through its own Bash tool when useful.
@@ -155,6 +156,37 @@ You can also pass explicit native tool names, for example `{"native": ["Bash", "
 `cli` describes executables already available on `PATH`, such as `iverilog`, `vvp`, `pytest`, or `yosys`.
 
 `project` describes repository-specific command surfaces. A `ProjectTool` may point to a function catalog file with function names, descriptions, arguments, and examples. The catalog is intentionally separate from the Python wrapper: Freeecode tells the agent where the catalog is, and the engine reads it before choosing which subfunction or command arguments to run.
+
+## Skill Design
+
+Freeecode supports Claude Code's native skill format without making users place files directly under `.claude/skills`.
+
+The recommended Freeecode layout is:
+
+```text
+skills/
+  cad-debug/
+    SKILL.md
+    references.md
+```
+
+On each agent run, `FreeecodeAgent(skills="auto")` checks only the project root for a `skills/` or `skill/` directory. The lookup is case-insensitive and non-recursive; `skills/` wins over `skill/` if both exist.
+
+Freeecode then syncs valid skill directories into Claude Code's native location:
+
+```text
+.claude/skills/<skill-name>/
+```
+
+Each synced skill gets a `.freeecode-managed.json` marker. Freeecode will update or delete only marked directories. If `.claude/skills/<skill-name>/` already exists without that marker, Freeecode raises an error instead of overwriting a user's native Claude Code skill.
+
+You can disable or override the sync:
+
+```python
+FreeecodeAgent(skills=False)          # do not sync Freeecode root skills
+FreeecodeAgent(skills="my_skills")    # explicit root-level skill directory
+FreeecodeAgent(skills=["skills", "team_skills"])
+```
 
 `examples/direct_claude.py` calls Claude Code directly through the Python interface. `examples/open_cli.py` proves that Python can stay as a thin interface layer while the human still uses Claude Code's native CLI. `examples/ten_turn_memory.py` runs a 10-turn Python loop with one Claude Code session ID, then prints `/context` output to verify context accounting.
 
