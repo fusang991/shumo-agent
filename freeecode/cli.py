@@ -6,12 +6,19 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 from .config import DEFAULT_BASE_URL, DEFAULT_MODEL, ENGINE, build_config
 from .skills import sync_project_skills
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG_FILE = ROOT / "freeecode.config.yaml"
+DEFAULT_INITIAL_PROMPT = (
+    "请以数模 agent 身份启动本项目工作流。先阅读 CLAUDE.md、可用 skills、项目结构和当前任务资料，"
+    "然后连续执行 3 轮闭环：理解输入与问题 -> 生成或更新计划 -> 执行必要的读取、转换、代码或论文工作 "
+    "-> 验证评估结果 -> 决定下一步。遇到 PDF、Excel、Word、PPT 等资料时，按需调用 MarkItDown CLI 转成 Markdown。"
+    "不要等待人工确认，除非将执行破坏性或不可逆操作。最后输出这 3 轮做了什么、当前结论和下一步建议。"
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -39,13 +46,57 @@ def main(argv: list[str] | None = None) -> int:
         print(system_prompt)
         return 0
 
+    prefill = " ".join(args.prefill).strip()
+    initial_prompt = str(config.get("initial_prompt") or DEFAULT_INITIAL_PROMPT).strip()
+    should_auto_start = (
+        args.print_prompt is None
+        and _bool(config.get("auto_start"), True)
+        and bool(initial_prompt)
+    )
+
+    if should_auto_start:
+        session_id = str(uuid4())
+        initial_command = build_command(
+            engine=engine,
+            config=config,
+            system_prompt=system_prompt,
+            print_prompt=initial_prompt,
+            prefill="",
+            passthrough=passthrough,
+            session_id=session_id,
+            resume_session_id=None,
+        )
+        resume_command = build_command(
+            engine=engine,
+            config=config,
+            system_prompt=system_prompt,
+            print_prompt=None,
+            prefill=prefill,
+            passthrough=passthrough,
+            session_id=None,
+            resume_session_id=session_id,
+        )
+        if args.dry_run:
+            print("# auto-start")
+            print(" ".join(_quote(part) for part in initial_command))
+            print("# resume")
+            print(" ".join(_quote(part) for part in resume_command))
+            return 0
+
+        first_status = subprocess.call(initial_command, cwd=str(cwd))
+        if first_status != 0:
+            return first_status
+        return subprocess.call(resume_command, cwd=str(cwd))
+
     command = build_command(
         engine=engine,
         config=config,
         system_prompt=system_prompt,
         print_prompt=args.print_prompt,
-        prefill=" ".join(args.prefill).strip(),
+        prefill=prefill,
         passthrough=passthrough,
+        session_id=None,
+        resume_session_id=None,
     )
     if args.dry_run:
         print(" ".join(_quote(part) for part in command))
@@ -93,6 +144,8 @@ def build_command(
     print_prompt: str | None,
     prefill: str,
     passthrough: list[str],
+    session_id: str | None = None,
+    resume_session_id: str | None = None,
 ) -> list[str]:
     command = [
         "node",
@@ -104,6 +157,10 @@ def build_command(
     if _bool(config.get("dangerously_skip_permissions"), True):
         command.append("--dangerously-skip-permissions")
     command.extend(["--permission-mode", permission_mode])
+    if session_id:
+        command.extend(["--session-id", session_id])
+    if resume_session_id:
+        command.extend(["--resume", resume_session_id])
     if print_prompt is not None:
         command.extend(["-p", print_prompt])
     elif prefill:
