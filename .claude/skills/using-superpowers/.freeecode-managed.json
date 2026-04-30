@@ -1,0 +1,24 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/using-superpowers",
+  "source_root": "skills",
+  "signature": {
+    "references/codex-tools.md": {
+      "mtime_ns": 1777465414628665500,
+      "size": 4070
+    },
+    "references/copilot-tools.md": {
+      "mtime_ns": 1777465414629184300,
+      "size": 2193
+    },
+    "references/gemini-tools.md": {
+      "mtime_ns": 1777465414629184300,
+      "size": 1494
+    },
+    "SKILL.md": {
+      "mtime_ns": 1777465414628145600,
+      "size": 5421
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.079595+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/requesting-code-review",
+  "source_root": "skills",
+  "signature": {
+    "code-reviewer.md": {
+      "mtime_ns": 1777465414619267700,
+      "size": 3385
+    },
+    "SKILL.md": {
+      "mtime_ns": 1777465414619267700,
+      "size": 2935
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.058431+00:00"
+}

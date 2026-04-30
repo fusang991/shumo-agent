@@ -1,0 +1,24 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/subagent-driven-development",
+  "source_root": "skills",
+  "signature": {
+    "code-quality-reviewer-prompt.md": {
+      "mtime_ns": 1777465414620641200,
+      "size": 1115
+    },
+    "implementer-prompt.md": {
+      "mtime_ns": 1777465414620641200,
+      "size": 4258
+    },
+    "SKILL.md": {
+      "mtime_ns": 1777465414619267700,
+      "size": 12139
+    },
+    "spec-reviewer-prompt.md": {
+      "mtime_ns": 1777465414620641200,
+      "size": 1999
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.062736+00:00"
+}

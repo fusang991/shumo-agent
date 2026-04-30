@@ -1,0 +1,12 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/dispatching-parallel-agents",
+  "source_root": "skills",
+  "signature": {
+    "SKILL.md": {
+      "mtime_ns": 1777465414617025800,
+      "size": 6441
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.048227+00:00"
+}

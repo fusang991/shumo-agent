@@ -1,0 +1,52 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/systematic-debugging",
+  "source_root": "skills",
+  "signature": {
+    "condition-based-waiting-example.ts": {
+      "mtime_ns": 1777465414623331200,
+      "size": 5054
+    },
+    "condition-based-waiting.md": {
+      "mtime_ns": 1777465414623331200,
+      "size": 3516
+    },
+    "CREATION-LOG.md": {
+      "mtime_ns": 1777465414621926800,
+      "size": 4268
+    },
+    "defense-in-depth.md": {
+      "mtime_ns": 1777465414623331200,
+      "size": 3650
+    },
+    "find-polluter.sh": {
+      "mtime_ns": 1777465414624243400,
+      "size": 1528
+    },
+    "root-cause-tracing.md": {
+      "mtime_ns": 1777465414624243400,
+      "size": 5327
+    },
+    "SKILL.md": {
+      "mtime_ns": 1777465414621926800,
+      "size": 9884
+    },
+    "test-academic.md": {
+      "mtime_ns": 1777465414624243400,
+      "size": 653
+    },
+    "test-pressure-1.md": {
+      "mtime_ns": 1777465414625248200,
+      "size": 1900
+    },
+    "test-pressure-2.md": {
+      "mtime_ns": 1777465414625248200,
+      "size": 2283
+    },
+    "test-pressure-3.md": {
+      "mtime_ns": 1777465414626264500,
+      "size": 2692
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.071003+00:00"
+}

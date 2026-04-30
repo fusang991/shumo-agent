@@ -1,0 +1,12 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/verification-before-completion",
+  "source_root": "skills",
+  "signature": {
+    "SKILL.md": {
+      "mtime_ns": 1777465414629703400,
+      "size": 4201
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.081449+00:00"
+}

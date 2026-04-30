@@ -1,0 +1,16 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/test-driven-development",
+  "source_root": "skills",
+  "signature": {
+    "SKILL.md": {
+      "mtime_ns": 1777465414627103200,
+      "size": 9867
+    },
+    "testing-anti-patterns.md": {
+      "mtime_ns": 1777465414627103200,
+      "size": 8251
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.073661+00:00"
+}

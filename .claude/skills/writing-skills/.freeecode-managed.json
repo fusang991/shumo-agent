@@ -1,0 +1,36 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/writing-skills",
+  "source_root": "skills",
+  "signature": {
+    "anthropic-best-practices.md": {
+      "mtime_ns": 1777465414631778200,
+      "size": 45820
+    },
+    "examples/CLAUDE_MD_TESTING.md": {
+      "mtime_ns": 1777465414632292700,
+      "size": 5423
+    },
+    "graphviz-conventions.dot": {
+      "mtime_ns": 1777465414632809400,
+      "size": 6141
+    },
+    "persuasion-principles.md": {
+      "mtime_ns": 1777465414633847000,
+      "size": 5908
+    },
+    "render-graphs.js": {
+      "mtime_ns": 1777465414634879700,
+      "size": 4857
+    },
+    "SKILL.md": {
+      "mtime_ns": 1777465414631262400,
+      "size": 22624
+    },
+    "testing-skills-with-subagents.md": {
+      "mtime_ns": 1777465414634879700,
+      "size": 12558
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.091620+00:00"
+}

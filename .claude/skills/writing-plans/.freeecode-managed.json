@@ -1,0 +1,16 @@
+{
+  "managed_by": "freeecode",
+  "source": "skills/writing-plans",
+  "source_root": "skills",
+  "signature": {
+    "plan-document-reviewer-prompt.md": {
+      "mtime_ns": 1777465414630745700,
+      "size": 1714
+    },
+    "SKILL.md": {
+      "mtime_ns": 1777465414630745700,
+      "size": 6046
+    }
+  },
+  "updated_at": "2026-04-29T12:39:38.083837+00:00"
+}
