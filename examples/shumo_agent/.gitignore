@@ -10,6 +10,7 @@ htmlcov/
 dist/
 build/
 *.egg-info/
+.claude/
 
 # Editors / OS
 .idea/

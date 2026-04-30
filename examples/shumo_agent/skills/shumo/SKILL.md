@@ -25,7 +25,7 @@ Use Bash to run one of these commands when source files need conversion:
 
 ```powershell
 freeecode-markitdown <input> --output <output.md> --overwrite
-python freeecode/tools/markitdown_cli.py <input> --output <output.md> --overwrite
+python ..\..\freeecode\tools\markitdown_cli.py <input> --output <output.md> --overwrite
 ```
 
 Choose the Markdown output location based on the project. Keep converted files close enough to the source that later readers can audit the workflow.

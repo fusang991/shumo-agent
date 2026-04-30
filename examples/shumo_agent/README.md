@@ -76,6 +76,21 @@ from shumo_agent.freeecode_tools import build_freeecode_tools
 tools = build_freeecode_tools()
 ```
 
+## Phase 2 Freeecode Launcher
+
+The autonomous Claude Code workflow for this shumo project is configured locally in this directory:
+
+- `freeecode.config.yaml`: model/runtime settings, automatic cycle count, and initial prompt.
+- `CLAUDE.md`: mathematical-modeling workflow rules.
+- `skills/shumo/SKILL.md`: project-local Claude Code skill source.
+- `phase2/freeecode.py`: launcher script that imports the root Freeecode package but uses this directory as the project cwd.
+
+Run it from `phase2/`:
+
+```powershell
+uv run python .\freeecode.py
+```
+
 Use it from a Freeecode agent:
 
 ```python

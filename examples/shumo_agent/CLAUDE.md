@@ -1,6 +1,6 @@
 # Freeecode 数模工作规则
 
-本项目是一个数学建模比赛工作区。Freeecode 只负责启动 Claude CLI、配置模型环境、同步 skills、暴露 CLI 工具和注入系统提示词；真正的任务理解、计划、执行、验证和下一步决策由 Claude CLI 自主完成。
+本目录是一个数学建模比赛工作区。Freeecode 只负责启动 Claude CLI、配置模型环境、同步 skills、暴露 CLI 工具和注入通用系统提示词；真正的任务理解、计划、执行、验证和下一步决策由 Claude CLI 自主完成。
 
 ## 工作流
 
@@ -19,7 +19,7 @@
 - `competition/`：比赛题目、附件、规则、数据和转写后的题面。
 - `template/`：LaTeX 论文模板、格式规范和优秀范例。
 - `skills/`：Freeecode 同步给 Claude Code 的项目 skill。
-- `freeecode.config.yaml`：Freeecode 启动、模型和运行配置。
+- `freeecode.config.yaml`：本数模项目的 Freeecode 启动、模型和运行配置。
 
 ## 文档转换
 
@@ -32,7 +32,7 @@ freeecode-markitdown <input> --output <output.md> --overwrite
 如果脚本入口未安装，可以使用源码路径形式：
 
 ```powershell
-python freeecode/tools/markitdown_cli.py <input> --output <output.md> --overwrite
+python ..\..\freeecode\tools\markitdown_cli.py <input> --output <output.md> --overwrite
 ```
 
 转换输出路径由 Claude 根据任务自行决定，通常放在源文件旁边或清晰命名的中间产物位置。

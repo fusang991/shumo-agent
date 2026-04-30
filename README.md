@@ -50,7 +50,7 @@ cd .\examples\shumo_agent\phase2
 uv run python .\freeecode.py
 ```
 
-The launcher reads `freeecode.config.yaml`. For mathematical-modeling work, `CLAUDE.md` and `skills/shumo/SKILL.md` tell Claude to inspect the project, convert PDF/Excel inputs when useful, plan, implement, validate, and continue without Freeecode managing a separate session directory.
+The phase2 launcher reads `examples/shumo_agent/freeecode.config.yaml`. For mathematical-modeling work, `examples/shumo_agent/CLAUDE.md` and `examples/shumo_agent/skills/shumo/SKILL.md` tell Claude to inspect the project, convert PDF/Excel inputs when useful, plan, implement, validate, and continue without Freeecode managing a separate session directory.
 
 By default, the launcher submits `runtime.initial_prompt` so Claude starts the modeling workflow immediately. `runtime.cycle_rounds` controls how many loop iterations are in one automatic cycle, and `runtime.interactive_after_cycle` controls whether the launcher resumes the same Claude Code session for optional human interaction after the cycle. The default is `false`, so one cycle runs automatically and exits.
 

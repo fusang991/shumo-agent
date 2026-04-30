@@ -1,4 +1,5 @@
-# Freeecode launcher config. Run from examples/shumo_agent/phase2 with:
+# Freeecode launcher config for the shumo project.
+# Run from examples/shumo_agent/phase2 with:
 # uv run python .\freeecode.py
 
 api:
@@ -8,7 +9,7 @@ api:
   small_fast_model: qwen3.6-max-preview
 
 engine:
-  engine_path: engine
+  engine_path: ../../engine
   bare: false
   no_chrome: true
   disable_proxy_env: true

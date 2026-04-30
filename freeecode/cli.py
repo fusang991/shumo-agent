@@ -14,9 +14,9 @@ from .skills import sync_project_skills
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG_FILE = ROOT / "freeecode.config.yaml"
 DEFAULT_INITIAL_PROMPT = (
-    "请以数模 agent 身份启动本项目工作流。先阅读 CLAUDE.md、可用 skills、项目结构和当前任务资料，"
-    "然后连续执行 {cycle_rounds} 轮闭环：理解输入与问题 -> 生成或更新计划 -> 执行必要的读取、转换、代码或论文工作 "
-    "-> 验证评估结果 -> 决定下一步。遇到 PDF、Excel、Word、PPT 等资料时，按需调用 MarkItDown CLI 转成 Markdown。"
+    "请按当前项目的 CLAUDE.md、可用 skills 和项目结构启动工作流。"
+    "连续执行 {cycle_rounds} 轮闭环：理解输入与问题 -> 生成或更新计划 -> 执行必要工作 "
+    "-> 验证评估结果 -> 决定下一步。"
     "不要等待人工确认，除非将执行破坏性或不可逆操作。最后输出这 {cycle_rounds} 轮做了什么、当前结论和下一步建议。"
 )
 
@@ -33,10 +33,11 @@ def main(argv: list[str] | None = None) -> int:
 
     config_path = Path(args.config).expanduser().resolve()
     config = load_config(config_path)
-    cwd = Path(args.cwd or config.get("cwd") or ".").expanduser().resolve()
+    config_dir = config_path.parent
+    cwd = _resolve_path(args.cwd or config.get("cwd") or ".", config_dir)
     engine = Path(config.get("engine_path") or ENGINE).expanduser()
     if not engine.is_absolute():
-        engine = (ROOT / engine).resolve()
+        engine = (config_dir / engine).resolve()
 
     write_engine_config(engine, config)
     sync_project_skills(cwd, config.get("skills", "auto"))
@@ -178,15 +179,15 @@ def build_system_prompt(*, cwd: Path, config_path: Path) -> str:
     return f"""Freeecode runtime architecture:
 - You are running inside a Freeecode-launched Claude CLI session.
 - Freeecode is only a thin launcher: it configured the model, exposed local CLI tools, synchronized skills, and injected this prompt.
-- Do not expect Freeecode to manage a separate session directory. Decide where to place generated Markdown, code, plans, validation notes, and paper outputs based on the project structure and CLAUDE.md.
-- Treat this repository as a mathematical-modeling competition workspace when CLAUDE.md or a shumo skill is present.
+- Do not expect Freeecode to manage a separate session directory. Decide where to place generated Markdown, code, plans, validation notes, and outputs based on the project structure and CLAUDE.md.
+- Follow project-local instructions and skills before making assumptions about the domain.
 - Work autonomously through this loop: inspect inputs -> understand the problem -> make a plan -> execute with tools/code -> validate results -> decide the next step.
 - You may edit project code, LaTeX, and generated artifacts without asking for confirmation unless a destructive or irreversible action is required.
 
 Project context:
 - Session cwd: {cwd}
 - Freeecode config: {config_path}
-- Expected modeling layout, when present: src/ for modeling and LaTeX code, competition/ for problem files and rules, template/ for LaTeX templates and examples, CLAUDE.md for project-specific modeling instructions.
+- Read CLAUDE.md and synced project skills for domain-specific layout and workflow rules.
 
 Document conversion tool:
 - Use Microsoft MarkItDown through the CLI when you find PDF, Excel, Word, PowerPoint, or similar source files that need to be read as Markdown.
@@ -199,6 +200,13 @@ Document conversion tool:
 def _build_initial_prompt(config: dict[str, Any], cycle_rounds: int) -> str:
     prompt = str(config.get("initial_prompt") or DEFAULT_INITIAL_PROMPT).strip()
     return prompt.replace("{cycle_rounds}", str(cycle_rounds))
+
+
+def _resolve_path(value: str | Path, base: Path) -> Path:
+    path = Path(value).expanduser()
+    if path.is_absolute():
+        return path.resolve()
+    return (base / path).resolve()
 
 
 def _flatten_config(data: dict[str, Any]) -> dict[str, Any]:
