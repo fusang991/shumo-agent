@@ -23,6 +23,8 @@ pdf_to_markdown = "shumo_agent.tools.file_to_markdown:main"
 convert = [
   "markitdown[pdf,docx,pptx,xlsx,xls]>=0.1.5,<0.2",
 ]
+
+[dependency-groups]
 dev = [
   "pytest>=9,<10",
 ]

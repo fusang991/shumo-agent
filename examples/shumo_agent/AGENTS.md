@@ -1,7 +1,7 @@
 # AGENTS
 
 - 任务：数模比赛
-- 工具链：conda 的 pytorch 环境和 LaTeX
+- 工具链：uv 管理的 Python 环境和 LaTeX
 - 框架：LangGraph
 - 用 git 做版本控制，在每次回答问题后进行对应的 git 操作。
 - 由 Codex 自行完成 `git add` 和 `git commit`。

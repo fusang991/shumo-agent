@@ -12,7 +12,7 @@ def convert_file_to_markdown(input_path: Path, *, use_plugins: bool = False) -> 
     except ImportError as exc:
         raise RuntimeError(
             "Missing markitdown. Install with: "
-            "conda run -n pytorch python -m pip install -e .[convert] --no-build-isolation"
+            "uv sync --extra convert"
         ) from exc
 
     converter = MarkItDown(enable_plugins=use_plugins)

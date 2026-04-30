@@ -8,9 +8,11 @@ from pathlib import Path
 
 def resolve_python_command() -> list[str]:
     executable = Path(sys.executable)
-    if "envs" in executable.parts and executable.name.lower() == "python.exe":
+    if executable.name.lower() in {"python", "python.exe"} and (
+        ".venv" in executable.parts or "envs" in executable.parts
+    ):
         return [str(executable)]
-    return ["conda", "run", "-n", "pytorch", "python"]
+    return ["uv", "run", "python"]
 
 
 def run_command(

@@ -41,7 +41,7 @@
   - 仅针对 `B题` 前两问生成求解计划
   - 明确哪些步骤需要 Python 计算
 - `python_solver`
-  - 在已安装当前项目的 `conda run -n pytorch` 环境下运行 Python
+  - 在已安装当前项目的 `uv run python` 环境下运行 Python
   - 读取附件 `xlsx`
   - 产出计算结果、图表和日志
 - `result_formatter`
@@ -80,12 +80,12 @@
   - 误差/可靠性分析摘要
   - 运行日志摘要
 - 官方安装命令：
-  - `conda run -n pytorch python -m pip install -e .[dev] --no-build-isolation`
+  - `uv sync --dev`
 - 官方测试命令：
-  - `conda run -n pytorch pytest -q`
+  - `uv run pytest -q`
 - 官方运行命令：
-  - `conda run -n pytorch python -m shumo_agent.runner --year 2025 --problem B题`
-- 代码执行统一使用 `conda run -n pytorch ...`，不依赖 `conda activate pytorch`，也不将 `PYTHONPATH=src` 作为日常标准用法。
+  - `uv run python -m shumo_agent.runner --year 2025 --problem B题`
+- 代码执行统一使用 `uv run ...`，不依赖手动激活环境，也不将 `PYTHONPATH=src` 作为日常标准用法。
 - LaTeX 编译统一使用本机 `xelatex`。
 
 ## 测试与验收

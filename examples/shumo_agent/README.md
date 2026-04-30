@@ -21,13 +21,13 @@ shumo_agent = deterministic domain backend and CLI tool surface
 From this directory:
 
 ```powershell
-conda run -n pytorch python -m pip install -e .[dev] --no-build-isolation
+uv sync --dev
 ```
 
 Optional document conversion tools use Microsoft MarkItDown:
 
 ```powershell
-conda run -n pytorch python -m pip install -e .[convert] --no-build-isolation
+uv sync --dev --extra convert
 ```
 
 If PyPI/proxy access is unavailable, the main project still installs and tests without `.[convert]`; only actual file conversion will fail with a clear missing-dependency message.
@@ -35,7 +35,7 @@ If PyPI/proxy access is unavailable, the main project still installs and tests w
 ## Run
 
 ```powershell
-conda run -n pytorch python -m shumo_agent.runner --year 2025 --problem B题
+uv run python -m shumo_agent.runner --year 2025 --problem B题
 ```
 
 Expected successful summary:
@@ -50,7 +50,7 @@ Expected successful summary:
 ## Test
 
 ```powershell
-conda run -n pytorch python -m pytest -q
+uv run pytest -q
 ```
 
 ## CLI Tools For Freeecode
@@ -58,14 +58,14 @@ conda run -n pytorch python -m pytest -q
 This example exposes internal project tools as command-line programs:
 
 ```powershell
-conda run -n pytorch file_to_markdown --help
-conda run -n pytorch pdf_to_markdown --help
+uv run file_to_markdown --help
+uv run pdf_to_markdown --help
 ```
 
 Example conversion:
 
 ```powershell
-conda run -n pytorch pdf_to_markdown --input competition/2025/B题/B题.pdf --output competition/2025/B题/problem.md --overwrite
+uv run pdf_to_markdown --input competition/2025/B题/B题.pdf --output competition/2025/B题/problem.md --overwrite
 ```
 
 The Freeecode tool configuration helper is:
