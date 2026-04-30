@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -52,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         print(system_prompt)
         return 0
     api_config = _resolve_api_config(config)
+    launch_env = _build_subprocess_env(config, api_config)
     if not args.dry_run and not args.skip_auth_check:
         auth_error = _api_key_error(config, api_config)
         if auth_error:
@@ -100,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
 
         if _bool(config.get("show_io"), True):
             _print_cycle_input(initial_prompt, cycle_rounds, session_id, api_config)
-        first_status = subprocess.call(initial_command, cwd=str(cwd))
+        first_status = subprocess.call(initial_command, cwd=str(cwd), env=launch_env)
         if _bool(config.get("show_io"), True):
             _print_cycle_result(first_status, interactive_after_cycle)
         if first_status != 0 or not interactive_after_cycle:
@@ -110,7 +112,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"\n[freeecode] Resuming Claude Code session for human interaction: {session_id}\n",
                 flush=True,
             )
-        return subprocess.call(resume_command, cwd=str(cwd))
+        return subprocess.call(resume_command, cwd=str(cwd), env=launch_env)
 
     command = build_command(
         engine=engine,
@@ -126,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         print(" ".join(_quote(part) for part in command))
         return 0
 
-    return subprocess.call(command, cwd=str(cwd))
+    return subprocess.call(command, cwd=str(cwd), env=launch_env)
 
 
 def load_config(path: Path) -> dict[str, Any]:
@@ -237,7 +239,7 @@ def _api_key_error(config: dict[str, Any], api_config: dict[str, str]) -> str | 
     if config.get("api_key"):
         return None
     key_env = api_config["api_key_env"]
-    if _getenv_case_insensitive(key_env):
+    if _read_env_value(key_env):
         return None
     provider = str(config.get("provider") or config.get("api_provider") or "dashscope")
     return (
@@ -247,20 +249,70 @@ def _api_key_error(config: dict[str, Any], api_config: dict[str, str]) -> str | 
         f"[freeecode] model: {api_config['model']}\n"
         f"[freeecode] base_url: {api_config['base_url']}\n"
         f"[freeecode] expected env var: {key_env}\n\n"
-        "Set it in the current PowerShell session, then run again:\n"
+        "Set it as a PowerShell, user, or system environment variable, then run again:\n"
         f"$env:{key_env}=\"your-key\"\n"
         "uv run .\\phase2\\freeecode.py\n"
     )
 
 
-def _getenv_case_insensitive(name: str) -> str | None:
-    value = os.environ.get(name)
+def _build_subprocess_env(config: dict[str, Any], api_config: dict[str, str]) -> dict[str, str]:
+    env = os.environ.copy()
+    if config.get("api_key"):
+        return env
+    key_env = api_config["api_key_env"]
+    if _getenv_case_insensitive_from(env, key_env):
+        return env
+    value = _read_persistent_env_value(key_env)
+    if value:
+        env[key_env] = value
+    return env
+
+
+def _read_env_value(name: str) -> str | None:
+    return _getenv_case_insensitive_from(os.environ, name) or _read_persistent_env_value(name)
+
+
+def _getenv_case_insensitive_from(env: Mapping[str, str], name: str) -> str | None:
+    value = env.get(name)
     if value:
         return value
     target = name.lower()
-    for key, item in os.environ.items():
+    for key, item in env.items():
         if key.lower() == target and item:
             return item
+    return None
+
+
+def _read_persistent_env_value(name: str) -> str | None:
+    if sys.platform != "win32":
+        return None
+    try:
+        import winreg
+    except ImportError:
+        return None
+
+    registry_locations = (
+        (winreg.HKEY_CURRENT_USER, r"Environment"),
+        (
+            winreg.HKEY_LOCAL_MACHINE,
+            r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment",
+        ),
+    )
+    target = name.lower()
+    for hive, key_path in registry_locations:
+        try:
+            with winreg.OpenKey(hive, key_path) as key:
+                index = 0
+                while True:
+                    try:
+                        value_name, value, _value_type = winreg.EnumValue(key, index)
+                    except OSError:
+                        break
+                    if value_name.lower() == target and value:
+                        return str(value)
+                    index += 1
+        except OSError:
+            continue
     return None
 
 
