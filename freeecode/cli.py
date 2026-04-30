@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cwd", help="Project directory for the Claude CLI session.")
     parser.add_argument("--dry-run", action="store_true", help="Print the command without starting Claude CLI.")
     parser.add_argument("--api-provider", choices=sorted(API_PROVIDERS), help="API provider preset to use.")
+    parser.add_argument("--skip-auth-check", action="store_true", help="Skip the local API key environment check.")
     parser.add_argument("--show-system-prompt", action="store_true", help="Print the injected Freeecode system prompt.")
     parser.add_argument("--print", dest="print_prompt", help="Run one non-interactive prompt and exit.")
     parser.add_argument("prefill", nargs=argparse.REMAINDER, help="Optional interactive prompt prefill.")
@@ -49,6 +51,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.show_system_prompt:
         print(system_prompt)
         return 0
+    api_config = _resolve_api_config(config)
+    if not args.dry_run and not args.skip_auth_check:
+        auth_error = _api_key_error(config, api_config)
+        if auth_error:
+            print(auth_error, file=sys.stderr)
+            return 2
 
     prefill = " ".join(args.prefill).strip()
     cycle_rounds = _positive_int(config.get("cycle_rounds"), 3)
@@ -91,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         if _bool(config.get("show_io"), True):
-            _print_cycle_input(initial_prompt, cycle_rounds, session_id)
+            _print_cycle_input(initial_prompt, cycle_rounds, session_id, api_config)
         first_status = subprocess.call(initial_command, cwd=str(cwd))
         if _bool(config.get("show_io"), True):
             _print_cycle_result(first_status, interactive_after_cycle)
@@ -225,12 +233,51 @@ def _resolve_api_config(config: dict[str, Any]) -> dict[str, str]:
     }
 
 
-def _print_cycle_input(prompt: str, cycle_rounds: int, session_id: str) -> None:
+def _api_key_error(config: dict[str, Any], api_config: dict[str, str]) -> str | None:
+    if config.get("api_key"):
+        return None
+    key_env = api_config["api_key_env"]
+    if _getenv_case_insensitive(key_env):
+        return None
+    provider = str(config.get("provider") or config.get("api_provider") or "dashscope")
+    return (
+        "\n"
+        "[freeecode] Missing API key\n"
+        f"[freeecode] provider: {provider}\n"
+        f"[freeecode] model: {api_config['model']}\n"
+        f"[freeecode] base_url: {api_config['base_url']}\n"
+        f"[freeecode] expected env var: {key_env}\n\n"
+        "Set it in the current PowerShell session, then run again:\n"
+        f"$env:{key_env}=\"your-key\"\n"
+        "uv run .\\phase2\\freeecode.py\n"
+    )
+
+
+def _getenv_case_insensitive(name: str) -> str | None:
+    value = os.environ.get(name)
+    if value:
+        return value
+    target = name.lower()
+    for key, item in os.environ.items():
+        if key.lower() == target and item:
+            return item
+    return None
+
+
+def _print_cycle_input(
+    prompt: str,
+    cycle_rounds: int,
+    session_id: str,
+    api_config: dict[str, str],
+) -> None:
     print(
         "\n"
         "[freeecode] Auto cycle input\n"
         f"[freeecode] session_id: {session_id}\n"
         f"[freeecode] cycle_rounds: {cycle_rounds}\n"
+        f"[freeecode] api_key_env: {api_config['api_key_env']}\n"
+        f"[freeecode] model: {api_config['model']}\n"
+        f"[freeecode] base_url: {api_config['base_url']}\n"
         "[freeecode] >>> BEGIN LLM INPUT\n"
         f"{prompt}\n"
         "[freeecode] <<< END LLM INPUT\n"

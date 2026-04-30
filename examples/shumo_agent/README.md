@@ -94,6 +94,8 @@ uv run python .\freeecode.py
 
 The default API provider for this example is DeepSeek's Anthropic-compatible API with `deepseek-v4-flash`. The key is read from the `deepseek_api` environment variable.
 
+If the key is missing, Freeecode exits before starting Claude Code and prints the expected environment variable. Without that preflight, Claude Code reports `Not logged in · Please run /login`, which means the API key did not reach the engine process.
+
 Use it from a Freeecode agent:
 
 ```python
