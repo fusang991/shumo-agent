@@ -9,6 +9,21 @@ ENGINE = PACKAGE_ROOT / "engine"
 CONFIG = ENGINE / "claude-code.local.json"
 DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com/apps/anthropic"
 DEFAULT_MODEL = "qwen3.6-max-preview"
+DEEPSEEK_BASE_URL = "https://api.deepseek.com/anthropic"
+DEEPSEEK_MODEL = "deepseek-v4-flash"
+
+API_PROVIDERS = {
+    "dashscope": {
+        "api_key_env": "DASHSCOPE_API_KEY",
+        "base_url": DEFAULT_BASE_URL,
+        "model": DEFAULT_MODEL,
+    },
+    "deepseek": {
+        "api_key_env": "deepseek_api",
+        "base_url": DEEPSEEK_BASE_URL,
+        "model": DEEPSEEK_MODEL,
+    },
+}
 
 
 def build_config(

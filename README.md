@@ -37,10 +37,10 @@ freeecode/
 
 ## Quick Start
 
-Set your DashScope API key in the environment first:
+For the shumo phase2 workflow, set the DeepSeek API key in the environment first:
 
 ```powershell
-$env:DASHSCOPE_API_KEY="your-key"
+$env:deepseek_api="your-key"
 ```
 
 Open the Freeecode launcher, which configures the local Claude Code engine, injects the project/system prompt, syncs skills, and then hands control to the native Claude CLI:
@@ -52,7 +52,7 @@ uv run python .\freeecode.py
 
 The phase2 launcher reads `examples/shumo_agent/freeecode.config.yaml`. For mathematical-modeling work, `examples/shumo_agent/CLAUDE.md` and `examples/shumo_agent/skills/shumo/SKILL.md` tell Claude to inspect the project, convert PDF/Excel inputs when useful, plan, implement, validate, and continue without Freeecode managing a separate session directory.
 
-By default, the launcher submits `runtime.initial_prompt` so Claude starts the modeling workflow immediately. `runtime.cycle_rounds` controls how many loop iterations are in one automatic cycle, and `runtime.interactive_after_cycle` controls whether the launcher resumes the same Claude Code session for optional human interaction after the cycle. The default is `false`, so one cycle runs automatically and exits.
+By default, the launcher submits `runtime.initial_prompt` so Claude starts the modeling workflow immediately. `runtime.cycle_rounds` controls how many loop iterations are in one automatic cycle, and `runtime.interactive_after_cycle` controls whether the launcher resumes the same Claude Code session for optional human interaction after the cycle. The default is `false`, so one cycle runs automatically and exits. `runtime.show_io` prints the automatic LLM input and cycle boundaries while Claude Code streams its normal answer and tool output.
 
 Optional document conversion uses Microsoft MarkItDown:
 

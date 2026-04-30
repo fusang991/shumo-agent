@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from .config import DEFAULT_BASE_URL, DEFAULT_MODEL, ENGINE, build_config
+from .config import API_PROVIDERS, DEFAULT_BASE_URL, DEFAULT_MODEL, ENGINE, build_config
 from .skills import sync_project_skills
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", default=str(DEFAULT_CONFIG_FILE), help="Path to freeecode.config.yaml.")
     parser.add_argument("--cwd", help="Project directory for the Claude CLI session.")
     parser.add_argument("--dry-run", action="store_true", help="Print the command without starting Claude CLI.")
+    parser.add_argument("--api-provider", choices=sorted(API_PROVIDERS), help="API provider preset to use.")
     parser.add_argument("--show-system-prompt", action="store_true", help="Print the injected Freeecode system prompt.")
     parser.add_argument("--print", dest="print_prompt", help="Run one non-interactive prompt and exit.")
     parser.add_argument("prefill", nargs=argparse.REMAINDER, help="Optional interactive prompt prefill.")
@@ -33,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
 
     config_path = Path(args.config).expanduser().resolve()
     config = load_config(config_path)
+    if args.api_provider:
+        config["provider"] = args.api_provider
     config_dir = config_path.parent
     cwd = _resolve_path(args.cwd or config.get("cwd") or ".", config_dir)
     engine = Path(config.get("engine_path") or ENGINE).expanduser()
@@ -87,9 +90,18 @@ def main(argv: list[str] | None = None) -> int:
                 print(" ".join(_quote(part) for part in resume_command))
             return 0
 
+        if _bool(config.get("show_io"), True):
+            _print_cycle_input(initial_prompt, cycle_rounds, session_id)
         first_status = subprocess.call(initial_command, cwd=str(cwd))
+        if _bool(config.get("show_io"), True):
+            _print_cycle_result(first_status, interactive_after_cycle)
         if first_status != 0 or not interactive_after_cycle:
             return first_status
+        if _bool(config.get("show_io"), True):
+            print(
+                f"\n[freeecode] Resuming Claude Code session for human interaction: {session_id}\n",
+                flush=True,
+            )
         return subprocess.call(resume_command, cwd=str(cwd))
 
     command = build_command(
@@ -120,12 +132,13 @@ def load_config(path: Path) -> dict[str, Any]:
 
 def write_engine_config(engine: Path, config: dict[str, Any]) -> None:
     engine.mkdir(parents=True, exist_ok=True)
+    api_config = _resolve_api_config(config)
     engine_config = build_config(
-        model=str(config.get("model") or DEFAULT_MODEL),
-        api_key_env=str(config.get("api_key_env") or "DASHSCOPE_API_KEY"),
-        base_url=str(config.get("base_url") or DEFAULT_BASE_URL),
+        model=api_config["model"],
+        api_key_env=api_config["api_key_env"],
+        base_url=api_config["base_url"],
         small_fast_model=(
-            str(config["small_fast_model"]) if config.get("small_fast_model") else None
+            str(config["small_fast_model"]) if config.get("small_fast_model") else api_config["model"]
         ),
         env=_string_dict(config.get("env") or {}),
     )
@@ -200,6 +213,45 @@ Document conversion tool:
 def _build_initial_prompt(config: dict[str, Any], cycle_rounds: int) -> str:
     prompt = str(config.get("initial_prompt") or DEFAULT_INITIAL_PROMPT).strip()
     return prompt.replace("{cycle_rounds}", str(cycle_rounds))
+
+
+def _resolve_api_config(config: dict[str, Any]) -> dict[str, str]:
+    provider_name = str(config.get("provider") or config.get("api_provider") or "dashscope")
+    provider = API_PROVIDERS.get(provider_name, API_PROVIDERS["dashscope"])
+    return {
+        "api_key_env": str(config.get("api_key_env") or provider["api_key_env"]),
+        "base_url": str(config.get("base_url") or provider["base_url"] or DEFAULT_BASE_URL),
+        "model": str(config.get("model") or provider["model"] or DEFAULT_MODEL),
+    }
+
+
+def _print_cycle_input(prompt: str, cycle_rounds: int, session_id: str) -> None:
+    print(
+        "\n"
+        "[freeecode] Auto cycle input\n"
+        f"[freeecode] session_id: {session_id}\n"
+        f"[freeecode] cycle_rounds: {cycle_rounds}\n"
+        "[freeecode] >>> BEGIN LLM INPUT\n"
+        f"{prompt}\n"
+        "[freeecode] <<< END LLM INPUT\n"
+        "[freeecode] Claude Code output and tool execution will stream below.\n",
+        flush=True,
+    )
+
+
+def _print_cycle_result(status: int, interactive_after_cycle: bool) -> None:
+    next_step = (
+        "will resume for human interaction"
+        if status == 0 and interactive_after_cycle
+        else "will exit"
+    )
+    print(
+        "\n"
+        "[freeecode] Auto cycle finished\n"
+        f"[freeecode] exit_code: {status}\n"
+        f"[freeecode] next: {next_step}\n",
+        flush=True,
+    )
 
 
 def _resolve_path(value: str | Path, base: Path) -> Path:

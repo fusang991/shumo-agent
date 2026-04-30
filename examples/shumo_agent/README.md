@@ -88,8 +88,11 @@ The autonomous Claude Code workflow for this shumo project is configured locally
 Run it from `phase2/`:
 
 ```powershell
+$env:deepseek_api="your-key"
 uv run python .\freeecode.py
 ```
+
+The default API provider for this example is DeepSeek's Anthropic-compatible API with `deepseek-v4-flash`. The key is read from the `deepseek_api` environment variable.
 
 Use it from a Freeecode agent:
 

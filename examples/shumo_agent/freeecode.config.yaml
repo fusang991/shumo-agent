@@ -3,10 +3,11 @@
 # uv run python .\freeecode.py
 
 api:
-  api_key_env: DASHSCOPE_API_KEY
-  base_url: https://dashscope.aliyuncs.com/apps/anthropic
-  model: qwen3.6-max-preview
-  small_fast_model: qwen3.6-max-preview
+  provider: deepseek
+  api_key_env: deepseek_api
+  base_url: https://api.deepseek.com/anthropic
+  model: deepseek-v4-flash
+  small_fast_model: deepseek-v4-flash
 
 engine:
   engine_path: ../../engine
@@ -20,11 +21,13 @@ runtime:
   permission_mode: bypassPermissions
   dangerously_skip_permissions: true
   auto_start: true
+  show_io: true
   cycle_rounds: 3
   interactive_after_cycle: false
   initial_prompt: 请以数模 agent 身份启动本项目工作流，先连续执行 {cycle_rounds} 轮“理解输入与问题 -> 生成或更新计划 -> 执行必要工作 -> 验证评估结果 -> 决定下一步”的闭环；遇到 PDF、Excel 等资料时按需调用 MarkItDown CLI 转成 Markdown；最后输出 {cycle_rounds} 轮完成内容、当前结论和下一步建议。
 
 env:
+  API_TIMEOUT_MS: 600000
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: 1
   CLAUDE_CODE_DISABLE_TERMINAL_TITLE: 1
   CLAUDE_CODE_DISABLE_MOUSE: 1
