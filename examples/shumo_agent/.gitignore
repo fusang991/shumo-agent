@@ -1,0 +1,41 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+*.pyc
+*.pyo
+*.pyd
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Generated competition artifacts
+competition/2025/B题/outputs/
+competition/2025/B题/problem.md
+competition/2025/B题/MinerU_markdown_*.md
+competition/2025/B题/paper/main.pdf

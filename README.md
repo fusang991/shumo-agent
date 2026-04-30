@@ -30,6 +30,7 @@ freeecode/
     workflow_node.py
     local_tools.py
     context_usage.py
+    shumo_agent/   # Full mathematical-modeling agent example
     human_cli.md
   pyproject.toml
 ```
@@ -112,6 +113,8 @@ uv run python .\examples\skills.py
 ```
 
 `examples/local_tools.py` shows how to expose existing local commands as Freeecode-level tools. These are not Claude Code built-in tools; they are extra tool hints that Claude Code can call through its own Bash tool when useful.
+
+`examples/shumo_agent/` is a larger mathematical-modeling example. It keeps a deterministic LangGraph baseline and exposes project internals such as document conversion as CLI tools for Freeecode to call.
 
 ## Tool Design
 
