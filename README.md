@@ -46,7 +46,8 @@ $env:DASHSCOPE_API_KEY="your-key"
 Open the Freeecode launcher, which configures the local Claude Code engine, injects the project/system prompt, syncs skills, and then hands control to the native Claude CLI:
 
 ```powershell
-python .\examples\shumo_agent\phase2\freeecode.py
+cd .\examples\shumo_agent\phase2
+uv run python .\freeecode.py
 ```
 
 The launcher reads `freeecode.config.yaml`. For mathematical-modeling work, `CLAUDE.md` and `skills/shumo/SKILL.md` tell Claude to inspect the project, convert PDF/Excel inputs when useful, plan, implement, validate, and continue without Freeecode managing a separate session directory.
