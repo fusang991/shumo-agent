@@ -43,6 +43,21 @@ Set your DashScope API key in the environment first:
 $env:DASHSCOPE_API_KEY="your-key"
 ```
 
+Open the Freeecode launcher, which configures the local Claude Code engine, injects the project/system prompt, syncs skills, and then hands control to the native Claude CLI:
+
+```powershell
+python .\freeecode.py
+```
+
+The launcher reads `freeecode.config.yaml`. For mathematical-modeling work, `CLAUDE.md` and `skills/shumo/SKILL.md` tell Claude to inspect the project, convert PDF/Excel inputs when useful, plan, implement, validate, and continue without Freeecode managing a separate session directory.
+
+Optional document conversion uses Microsoft MarkItDown:
+
+```powershell
+uv sync --extra convert
+uv run freeecode-markitdown .\competition\problem.pdf --output .\competition\problem.md --overwrite
+```
+
 Use it from Python:
 
 ```python

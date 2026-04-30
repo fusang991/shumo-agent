@@ -1,0 +1,209 @@
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+from .config import DEFAULT_BASE_URL, DEFAULT_MODEL, ENGINE, build_config
+from .skills import sync_project_skills
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG_FILE = ROOT / "freeecode.config.yaml"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Open a Freeecode-configured Claude CLI session.")
+    parser.add_argument("--config", default=str(DEFAULT_CONFIG_FILE), help="Path to freeecode.config.yaml.")
+    parser.add_argument("--cwd", help="Project directory for the Claude CLI session.")
+    parser.add_argument("--dry-run", action="store_true", help="Print the command without starting Claude CLI.")
+    parser.add_argument("--show-system-prompt", action="store_true", help="Print the injected Freeecode system prompt.")
+    parser.add_argument("--print", dest="print_prompt", help="Run one non-interactive prompt and exit.")
+    parser.add_argument("prefill", nargs=argparse.REMAINDER, help="Optional interactive prompt prefill.")
+    args, passthrough = parser.parse_known_args(argv)
+
+    config_path = Path(args.config).expanduser().resolve()
+    config = load_config(config_path)
+    cwd = Path(args.cwd or config.get("cwd") or ".").expanduser().resolve()
+    engine = Path(config.get("engine_path") or ENGINE).expanduser()
+    if not engine.is_absolute():
+        engine = (ROOT / engine).resolve()
+
+    write_engine_config(engine, config)
+    sync_project_skills(cwd, config.get("skills", "auto"))
+
+    system_prompt = build_system_prompt(cwd=cwd, config_path=config_path)
+    if args.show_system_prompt:
+        print(system_prompt)
+        return 0
+
+    command = build_command(
+        engine=engine,
+        config=config,
+        system_prompt=system_prompt,
+        print_prompt=args.print_prompt,
+        prefill=" ".join(args.prefill).strip(),
+        passthrough=passthrough,
+    )
+    if args.dry_run:
+        print(" ".join(_quote(part) for part in command))
+        return 0
+
+    return subprocess.call(command, cwd=str(cwd))
+
+
+def load_config(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    data = _parse_simple_yaml(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Config must be a YAML mapping: {path}")
+    return _flatten_config(data)
+
+
+def write_engine_config(engine: Path, config: dict[str, Any]) -> None:
+    engine.mkdir(parents=True, exist_ok=True)
+    engine_config = build_config(
+        model=str(config.get("model") or DEFAULT_MODEL),
+        api_key_env=str(config.get("api_key_env") or "DASHSCOPE_API_KEY"),
+        base_url=str(config.get("base_url") or DEFAULT_BASE_URL),
+        small_fast_model=(
+            str(config["small_fast_model"]) if config.get("small_fast_model") else None
+        ),
+        env=_string_dict(config.get("env") or {}),
+    )
+    engine_config["bare"] = _bool(config.get("bare"), False)
+    engine_config["noChrome"] = _bool(config.get("no_chrome"), True)
+    engine_config["disableProxyEnv"] = _bool(config.get("disable_proxy_env"), True)
+    if config.get("api_key"):
+        engine_config["apiKey"] = str(config["api_key"])
+    (engine / "claude-code.local.json").write_text(
+        json.dumps(engine_config, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def build_command(
+    *,
+    engine: Path,
+    config: dict[str, Any],
+    system_prompt: str,
+    print_prompt: str | None,
+    prefill: str,
+    passthrough: list[str],
+) -> list[str]:
+    command = [
+        "node",
+        str(engine / "scripts" / "run-local.mjs"),
+        "--append-system-prompt",
+        system_prompt,
+    ]
+    permission_mode = str(config.get("permission_mode") or "bypassPermissions")
+    if _bool(config.get("dangerously_skip_permissions"), True):
+        command.append("--dangerously-skip-permissions")
+    command.extend(["--permission-mode", permission_mode])
+    if print_prompt is not None:
+        command.extend(["-p", print_prompt])
+    elif prefill:
+        command.extend(["--prefill", prefill])
+    command.extend(str(item) for item in config.get("extra_args") or [])
+    command.extend(passthrough)
+    return command
+
+
+def build_system_prompt(*, cwd: Path, config_path: Path) -> str:
+    tool_path = ROOT / "freeecode" / "tools" / "markitdown_cli.py"
+    return f"""Freeecode runtime architecture:
+- You are running inside a Freeecode-launched Claude CLI session.
+- Freeecode is only a thin launcher: it configured the model, exposed local CLI tools, synchronized skills, and injected this prompt.
+- Do not expect Freeecode to manage a separate session directory. Decide where to place generated Markdown, code, plans, validation notes, and paper outputs based on the project structure and CLAUDE.md.
+- Treat this repository as a mathematical-modeling competition workspace when CLAUDE.md or a shumo skill is present.
+- Work autonomously through this loop: inspect inputs -> understand the problem -> make a plan -> execute with tools/code -> validate results -> decide the next step.
+- You may edit project code, LaTeX, and generated artifacts without asking for confirmation unless a destructive or irreversible action is required.
+
+Project context:
+- Session cwd: {cwd}
+- Freeecode config: {config_path}
+- Expected modeling layout, when present: src/ for modeling and LaTeX code, competition/ for problem files and rules, template/ for LaTeX templates and examples, CLAUDE.md for project-specific modeling instructions.
+
+Document conversion tool:
+- Use Microsoft MarkItDown through the CLI when you find PDF, Excel, Word, PowerPoint, or similar source files that need to be read as Markdown.
+- Preferred command from an installed Freeecode environment: freeecode-markitdown <input> --output <output.md> --overwrite
+- Source-tree fallback command: python "{tool_path}" <input> --output <output.md> --overwrite
+- You choose the output path. Keep it near the source file or in a clearly named project artifact location when that makes the workflow easier to audit.
+"""
+
+
+def _flatten_config(data: dict[str, Any]) -> dict[str, Any]:
+    flattened = dict(data)
+    for section in ("api", "engine", "runtime"):
+        value = data.get(section)
+        if isinstance(value, dict):
+            flattened.update(value)
+    return flattened
+
+
+def _parse_simple_yaml(text: str) -> dict[str, Any]:
+    root: dict[str, Any] = {}
+    current_section: dict[str, Any] | None = None
+    for raw_line in text.splitlines():
+        line = raw_line.split("#", 1)[0].rstrip()
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        stripped = line.strip()
+        if ":" not in stripped:
+            raise ValueError(f"Unsupported YAML line: {raw_line}")
+        key, raw_value = stripped.split(":", 1)
+        key = key.strip()
+        value = raw_value.strip()
+        if indent == 0:
+            if value == "":
+                current_section = {}
+                root[key] = current_section
+            else:
+                root[key] = _parse_scalar(value)
+                current_section = None
+        elif indent == 2 and current_section is not None:
+            current_section[key] = _parse_scalar(value)
+        else:
+            raise ValueError(f"Only top-level and one nested mapping level are supported: {raw_line}")
+    return root
+
+
+def _parse_scalar(value: str) -> Any:
+    if value in ("null", "None", "~"):
+        return None
+    if value in ("true", "True"):
+        return True
+    if value in ("false", "False"):
+        return False
+    if (value.startswith('"') and value.endswith('"')) or (
+        value.startswith("'") and value.endswith("'")
+    ):
+        return value[1:-1]
+    return value
+
+
+def _bool(value: Any, default: bool) -> bool:
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _string_dict(value: dict[str, Any]) -> dict[str, str]:
+    return {str(key): str(item) for key, item in value.items() if item is not None}
+
+
+def _quote(value: str) -> str:
+    if not value or any(char.isspace() for char in value):
+        return '"' + value.replace('"', '\\"') + '"'
+    return value
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -18,8 +18,17 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
 ]
 
+[project.optional-dependencies]
+convert = [
+  "markitdown[pdf,docx,pptx,xlsx,xls]>=0.1.5,<0.2",
+]
+
+[project.scripts]
+freeecode = "freeecode.cli:main"
+freeecode-markitdown = "freeecode.tools.markitdown_cli:main"
+
 [tool.setuptools]
-packages = ["freeecode"]
+packages = ["freeecode", "freeecode.tools"]
 
 [tool.uv]
 package = true
