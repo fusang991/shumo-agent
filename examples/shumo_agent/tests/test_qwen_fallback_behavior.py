@@ -116,3 +116,13 @@ def test_sanitize_section_content_trims_and_escapes_keywords():
     assert "```" not in cleaned
     assert "\\_" in cleaned
     assert "\\&" in cleaned
+
+
+def test_sanitize_section_content_preserves_keyword_quad_separator():
+    raw = "碳化硅_外延层\\quad 红外&干涉"
+    cleaned = _sanitize_section_content("keywords.tex", raw)
+    assert "；" in cleaned
+    assert "\\quad" not in cleaned
+    assert "\\textbackslash{}quad" not in cleaned
+    assert "碳化硅\\_外延层" in cleaned
+    assert "红外\\&干涉" in cleaned

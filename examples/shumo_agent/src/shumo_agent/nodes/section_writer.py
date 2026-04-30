@@ -16,10 +16,19 @@ def _sanitize_section_content(filename: str, content: str) -> str:
     if cleaned.endswith("```"):
         cleaned = cleaned[:-3].strip()
     if filename == "keywords.tex":
-        cleaned = LocalLLMService._latex_escape(cleaned)
+        cleaned = _sanitize_keywords(cleaned)
     if len(cleaned) > MAX_SECTION_CHARS:
         cleaned = cleaned[:MAX_SECTION_CHARS].rstrip()
     return cleaned
+
+
+def _sanitize_keywords(content: str) -> str:
+    if "\\quad" not in content:
+        return LocalLLMService._latex_escape(content)
+    return "；".join(
+        LocalLLMService._latex_escape(part.strip())
+        for part in content.split("\\quad")
+    )
 
 
 def section_writer(state: AgentState) -> dict:

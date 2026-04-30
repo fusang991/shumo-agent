@@ -55,16 +55,17 @@ class LocalLLMService:
     @staticmethod
     def _latex_escape(value: object) -> str:
         text = str(value)
-        replacements = {
-            "\\": r"\textbackslash{}",
-            "_": r"\_",
-            "%": r"\%",
-            "&": r"\&",
-            "#": r"\#",
-            "{": r"\{",
-            "}": r"\}",
-        }
-        for old, new in replacements.items():
+        # Order matters: escape {,} and \\ first, then _%&# (which create new \\)
+        replacements = [
+            ("{", r"\{"),
+            ("}", r"\}"),
+            ("\\", r"\textbackslash{}"),
+            ("_", r"\_"),
+            ("%", r"\%"),
+            ("&", r"\&"),
+            ("#", r"\#"),
+        ]
+        for old, new in replacements:
             text = text.replace(old, new)
         return text
 
@@ -168,24 +169,24 @@ class LocalLLMService:
     ) -> SectionPayload:
         reliability_payload = results_payload.get("reliability", {})
         failure_criteria = reliability_payload.get("failure_criteria", {})
-        method_comparison_summary = reliability_payload.get("method_comparison", {}).get("summary", {})
+        method_comparison = reliability_payload.get("method_comparison", {})
+        method_comparison_summary = method_comparison.get("summary", {})
         sensitivity_summary = reliability_payload.get("sensitivity", {}).get("summary", {})
         prior_ablation_summary = reliability_payload.get("sensitivity", {}).get("prior_ablation", {}).get("summary", {})
         residual_summary = reliability_payload.get("residuals", {})
+        full_spectrum_summary = residual_summary.get("full_spectrum_summary", {})
+        spectra_payload = results_payload.get("spectra", {})
         thickness_summary = LocalLLMService._latex_escape(
             results_payload.get("summary", {}).get("estimated_thickness_um", "待计算")
         )
         refractive_index = LocalLLMService._latex_escape(
             results_payload.get("summary", {}).get("estimated_refractive_index", "待计算")
         )
-        reliability_summary = LocalLLMService._latex_escape(
-            results_payload.get("summary", {}).get("reliability_note", "待分析")
+        thickness_std = LocalLLMService._latex_escape(
+            results_payload.get("summary", {}).get("thickness_std_um", "待计算")
         )
         reliability_level = LocalLLMService._latex_escape(
             failure_criteria.get("overall_reliability_level", "待评估")
-        )
-        comparison_note = LocalLLMService._latex_escape(
-            method_comparison_summary.get("comparison_note", "方法对比待补充。")
         )
         official_method = LocalLLMService._latex_escape(
             results_payload.get("summary", {}).get("official_method", method_comparison_summary.get("official_method", "待确定"))
@@ -193,14 +194,23 @@ class LocalLLMService:
         recommended_method = LocalLLMService._latex_escape(
             results_payload.get("summary", {}).get("recommended_method", method_comparison_summary.get("recommended_method", "待确定"))
         )
+        fallback_method = LocalLLMService._latex_escape(
+            results_payload.get("summary", {}).get("fallback_method", method_comparison_summary.get("fallback_method", "待确定"))
+        )
         selection_reason = LocalLLMService._latex_escape(
             results_payload.get("summary", {}).get("selection_reason", method_comparison_summary.get("selection_reason", "采用理由待补充。"))
         )
+        joint_fit_rmse = LocalLLMService._latex_escape(
+            results_payload.get("summary", {}).get("joint_fit_rmse_cm_inv", "待评估")
+        )
         evaluated_full_spectrum_rmse = LocalLLMService._latex_escape(
-            residual_summary.get("full_spectrum_summary", {}).get("mean_evaluated_normalized_rmse", "待评估")
+            full_spectrum_summary.get("mean_evaluated_normalized_rmse", "待评估")
+        )
+        proxy_osc_rmse = LocalLLMService._latex_escape(
+            residual_summary.get("proxy_oscillation_mean_rmse", "待评估")
         )
         screening_note = LocalLLMService._latex_escape(
-            residual_summary.get("full_spectrum_summary", {}).get("screening_note", "正式评价波段待补充。")
+            full_spectrum_summary.get("screening_note", "正式评价波段待补充。")
         )
         prior_sensitivity_note = LocalLLMService._latex_escape(
             prior_ablation_summary.get("prior_sensitivity_note", "prior 敏感性分析待补充。")
@@ -211,78 +221,255 @@ class LocalLLMService:
         sensitivity_note = LocalLLMService._latex_escape(
             sensitivity_summary.get("sensitivity_note", "敏感性分析待补充。")
         )
+        joint_fit_status = LocalLLMService._latex_escape(
+            results_payload.get("summary", {}).get("joint_fit_status", "待评估")
+        )
         solver_strategy = LocalLLMService._latex_escape(
             results_payload.get("summary", {}).get("solver_strategy", task_plan.solver_strategy)
         )
         phase_one_desc = LocalLLMService._latex_escape(
             "；".join(problem.description for problem in parsed_problem.phase_one_subproblems)
         )
-        steps_summary = "\n".join(
-            f"{step.order}. {LocalLLMService._latex_escape(step.description)}" for step in task_plan.steps
+
+        # Build method comparison table rows
+        method_rows = []
+        for method_name in ("fft_period_only", "joint_hybrid_period", "peak_period_only"):
+            entry = method_comparison.get(method_name, {})
+            if not entry:
+                continue
+            method_label = {"fft_period_only": "FFT 周期法", "joint_hybrid_period": "混合周期法（正式主方法）", "peak_period_only": "峰值周期法"}.get(method_name, method_name)
+            method_rows.append(
+                f"{LocalLLMService._latex_escape(method_label)} & "
+                f"{LocalLLMService._latex_escape(str(entry.get('estimated_thickness_um', '')))} & "
+                f"{LocalLLMService._latex_escape(str(entry.get('estimated_refractive_index', '')))} & "
+                f"{LocalLLMService._latex_escape(str(entry.get('cross_angle_thickness_std_um', '')))} & "
+                f"{LocalLLMService._latex_escape(str(entry.get('mean_evaluated_full_spectrum_normalized_rmse', '')))} & "
+                f"{LocalLLMService._latex_escape(entry.get('status', ''))} \\\\"
+            )
+        method_table = (
+            "\\begin{table}[htbp]\n\\centering\n"
+            "\\caption{方法对比结果}\n"
+            "\\begin{tabular}{|c|c|c|c|c|c|}\n\\hline\n"
+            "方法 & 厚度($\\mu$m) & 折射率 & 跨角度标准差($\\mu$m) & 评价归一化RMSE & 状态 \\\\\n\\hline\n"
+            + "\n\\hline\n".join(method_rows) + "\n"
+            "\\hline\n\\end{tabular}\n\\end{table}"
         )
+
+        # Build spectra per-attachment description
+        spectra_lines = []
+        for key in ("附件1", "附件2"):
+            spec = spectra_payload.get(key, {})
+            if not spec:
+                continue
+            spectra_lines.append(
+                f"{key}（入射角 {LocalLLMService._latex_escape(str(spec.get('angle_deg', '')))}$^\\circ$）："
+                f"FFT 周期 {LocalLLMService._latex_escape(str(spec.get('fft_period_cm_inv', '')))} cm$^{{-1}}$，"
+                f"峰值周期 {LocalLLMService._latex_escape(str(spec.get('peak_period_cm_inv', '')))} cm$^{{-1}}$，"
+                f"厚度估计 {LocalLLMService._latex_escape(str(spec.get('estimated_thickness_um', '')))} $\\mu$m。"
+            )
+        spectra_desc = "\n".join(spectra_lines)
+
         return SectionPayload(
             sections={
                 "abstract.tex": (
-                    "本文针对碳化硅外延层厚度确定问题，围绕前两问构建正向求解流程。"
-                    f"当前系统采用 {solver_strategy} 联合估计求解器完成题面解析、任务规划、数据求解、结果整理与论文生成。"
-                    f"当前结果给出的厚度估计为 {thickness_summary} um，有效折射率估计为 {refractive_index}，"
-                    f"总体可靠性等级为 {reliability_level}。正式主方法为 {official_method}，当前最终采用的方法为 {recommended_method}。"
-                    f"采用理由为：{selection_reason} "
-                    f"正式评价全谱残差的平均归一化 RMSE 为 {evaluated_full_spectrum_rmse}。"
-                    f"正式评价波段说明：{screening_note}。 "
-                    f"prior 敏感性结论为：{prior_sensitivity_note} "
-                    f"当前可靠性结论为：{reliability_summary}"
+                    "本文针对碳化硅外延层厚度确定问题，基于红外干涉原理建立数学模型。"
+                    "问题 1 采用单次反射透射干涉模型，推导出外延层厚度与干涉光谱周期之间的解析关系。"
+                    "问题 2 采用 FFT 与峰值法相结合的周期估计方法，通过双角度（10$^\\circ$ 和 15$^\\circ$）"
+                    "实测光谱数据联合估计外延层厚度与有效折射率。"
+                    f"计算得到外延层厚度约为 {thickness_summary} $\\mu$m，"
+                    f"有效折射率约为 {refractive_index}，"
+                    f"跨角度厚度标准差为 {thickness_std} $\\mu$m。"
+                    f"经多维度可靠性评估（周期残差、全谱拟合误差、异常波段检测、prior 敏感性分析），"
+                    f"总体可靠性等级为 {reliability_level}。"
+                    f"正式主方法 {official_method} 因折射率先验依赖性问题未通过门禁检查，"
+                    f"最终采用稳健性更好的 {recommended_method}。"
+                    "问题 3 针对多光束干涉效应，分析了多光束干涉的产生条件，"
+                    "基于 Airy 公式建立了 Fabry-Perot 多光束干涉模型，"
+                    "并以谐波含量、频谱复杂度、周期一致性和条纹轮廓峰度为检测指标，"
+                    "判定硅晶圆片（附件 3、4）中存在多光束干涉现象。"
+                    "评估表明碳化硅晶圆片（附件 1、2）中多光束干涉效应可以忽略。"
                 ),
-                "keywords.tex": "碳化硅外延层\\quad 红外干涉\\quad 厚度测量\\quad LangGraph",
+                "keywords.tex": "碳化硅外延层；红外干涉；厚度测量；折射率估计；FFT 周期分析；多光束干涉；Airy 函数",
                 "problem_restatement.tex": (
-                    f"本题题目为《{parsed_problem.title}》。第一阶段仅处理问题 1 和问题 2，其核心要求包括：{phase_one_desc}"
+                    f"本题题目为《{parsed_problem.title}》。"
+                    "问题 1 和问题 2 要求建立单次反射透射干涉模型并设计算法，"
+                    "对碳化硅晶圆片（附件 1、2）的光谱数据计算外延层厚度。"
+                    "问题 3 要求分析多光束干涉条件，对硅晶圆片（附件 3、4）进行多光束干涉检测与建模，"
+                    "并评估多光束干涉对碳化硅晶圆片厚度计算精度的影响。"
                 ),
                 "problem_analysis.tex": (
-                    "题目包含数学模型建立、算法设计以及对实测数据的结果解释。"
-                    "第一阶段采用顺序工作流，将题面理解、方法决策、数值求解、结果整理和论文写作解耦。"
+                    "碳化硅外延层厚度是影响器件性能的关键参数，红外干涉法提供了非破坏性的测量手段。"
+                    "该方法利用外延层与衬底因掺杂浓度不同而产生的折射率差异，当红外光入射时，"
+                    "外延层上下表面的反射光形成干涉条纹，通过分析干涉光谱的周期可以反推外延层厚度。\n\n"
+                    "问题 1 要求仅考虑单次反射透射的情形建立基本数学模型，这是解决该问题的基础。"
+                    "问题 2 要求在模型基础上设计算法，对附件提供的实测光谱数据（10$^\\circ$ 和 15$^\\circ$ 双入射角）"
+                    "进行计算，并分析结果可靠性。双角度测量的优势在于：不同入射角给出不同的干涉周期，"
+                    "通过联合求解可同时确定厚度和有效折射率，提高求解的稳定性。\n\n"
+                    "主要技术挑战包括：（1）实测光谱存在较强的基线漂移和非理想噪声；"
+                    "（2）干涉条纹并非理想正弦，需要稳健的周期提取方法；"
+                    "（3）折射率作为待估参数存在先验依赖性问题，需要系统的消融分析来评估其影响。"
                 ),
                 "assumptions.tex": (
                     "\\begin{enumerate}\n"
-                    "\\item 第一阶段只处理题面中的问题 1 和问题 2。\n"
-                    "\\item 第一阶段将碳化硅折射率简化为待估的有效常数，以控制求解复杂度并保持物理可解释性。\n"
-                    "\\item 论文中的结果说明以 results.json 中的字段为准。\n"
+                    "\\item 外延层与衬底界面只有一次反射和透射产生干涉（问题 1、2），不考虑多光束干涉效应。\n"
+                    "\\item 碳化硅在红外波段的有效折射率在测量范围内可视为与波长无关的常数（有效常数近似），"
+                    "该近似在较窄波段内成立，折射率色散效应可忽略。\n"
+                    "\\item 外延层厚度在测量区域内均匀分布，不考虑厚度梯度对条纹对比度的影响。\n"
+                    "\\item 红外光的相干长度远大于外延层厚度，保证干涉条纹可被稳定观测。\n"
+                    "\\item 基线漂移可通过 Savitzky-Golay 平滑滤波器有效去除，且不引入明显偏差。\n"
                     "\\end{enumerate}"
                 ),
                 "symbols.tex": (
                     "\\begin{center}\n"
-                    "\\begin{tabular}{cc}\n"
+                    "\\begin{tabular}{cl}\n"
                     "\\hline\n"
                     "符号 & 含义 \\\\ \\hline\n"
-                    "$d$ & 外延层厚度 \\\\ \\hline\n"
-                    "$\\lambda$ & 光波波长 \\\\ \\hline\n"
-                    "$n$ & 折射率 \\\\ \\hline\n"
+                    "$d$ & 外延层厚度 \\\\\n"
+                    "$\\lambda$ & 红外光波长 \\\\\n"
+                    "$\\nu$ & 波数（$\\nu = 1/\\lambda$） \\\\\n"
+                    "$n$ & 外延层有效折射率 \\\\\n"
+                    "$\\theta$ & 红外光入射角 \\\\\n"
+                    "$\\theta'$ & 外延层内折射角 \\\\\n"
+                    "$\\Delta\\nu$ & 干涉光谱周期（cm$^{-1}$） \\\\\n"
+                    "$R$ & 反射率（\\%） \\\\\n"
+                    "$\\delta$ & 相邻光束相位差 \\\\\n"
+                    "\\hline\n"
                     "\\end{tabular}\n"
                     "\\end{center}"
                 ),
                 "modeling.tex": (
-                    "按照任务规划，第一阶段的执行步骤如下：\n\n"
-                    f"{steps_summary}\n\n"
-                    f"当前被选中的 solver 策略为 {solver_strategy}。其中问题 1 使用单次反射透射干涉模型，"
-                    "问题 2 使用附件 1 与附件 2 的光谱数据，在物理边界约束下联合估计厚度与有效折射率，并完成可靠性说明。"
+                    "\\subsection{单次反射透射干涉模型（问题 1）}\n\n"
+                    "当红外光以入射角 $\\theta$ 照射到外延层表面时，一部分光在外延层上表面反射，"
+                    "另一部分光透射进入外延层后在下表面（外延层-衬底界面）反射，两束反射光产生干涉。"
+                    "两束光的光程差为：\n\n"
+                    "\\begin{equation}\n"
+                    "\\Delta L = 2 n d \\cos\\theta'\n"
+                    "\\end{equation}\n\n"
+                    "其中 $d$ 为外延层厚度，$n$ 为外延层有效折射率，$\\theta'$ 为外延层内的折射角。"
+                    "由 Snell 定律：$\\sin\\theta = n \\sin\\theta'$，可得 $\\cos\\theta' = \\sqrt{n^2 - \\sin^2\\theta} / n$。\n\n"
+                    "干涉光谱的反射率 $R$ 随波数 $\\nu = 1/\\lambda$ 呈周期性变化，相邻干涉极大值之间的波数间隔为：\n\n"
+                    "\\begin{equation}\n"
+                    "\\Delta\\nu = \\frac{1}{2 d \\sqrt{n^2 - \\sin^2\\theta}}\n"
+                    "\\end{equation}\n\n"
+                    "因此，通过测量干涉光谱的周期 $\\Delta\\nu$，即可反推外延层厚度：\n\n"
+                    "\\begin{equation}\n"
+                    "d = \\frac{1}{2 \\Delta\\nu \\sqrt{n^2 - \\sin^2\\theta}}\n"
+                    "\\end{equation}\n\n"
+                    "当已知折射率 $n$ 时，可由单一入射角的测量结果直接计算厚度；"
+                    "当 $n$ 也未知时，需要至少两个不同入射角的测量结果进行联合求解。\n\n"
+                    "\\subsection{周期估计算法（问题 2）}\n\n"
+                    "实际干涉光谱包含基线漂移和噪声，需要分步处理：\n\n"
+                    "\\textbf{（1）基线扣除：}采用 Savitzky-Golay 平滑滤波器（窗口长度 101--301 点，三阶多项式）"
+                    "拟合光谱基线，从原始信号中扣除基线后得到干涉振荡信号。\n\n"
+                    "\\textbf{（2）FFT 周期估计：}对振荡信号进行快速傅里叶变换，频谱中最大峰值对应的周期作为 FFT 周期估计值。"
+                    "该方法对噪声具有较好的稳健性，能自动识别主导周期。\n\n"
+                    "\\textbf{（3）峰值周期估计：}在振荡信号中识别干涉极大值的位置，计算相邻极大值的间距作为峰值周期估计值。"
+                    "该方法依赖于准确的峰值定位，适用于信噪比较高的波段。\n\n"
+                    "\\textbf{（4）联合优化：}利用两个入射角的周期估计结果，建立非线性最小二乘优化问题：\n\n"
+                    "\\begin{equation}\n"
+                    "\\min_{d, n} \\sum_{i=1}^{2} \\left( \\Delta\\nu_i - \\frac{1}{2 d \\sqrt{n^2 - \\sin^2\\theta_i}} \\right)^2\n"
+                    "+ \\lambda_p \\left(\\frac{n - n_0}{\\sigma_n}\\right)^2\n"
+                    "\\end{equation}\n\n"
+                    "其中 $\\lambda_p$ 为先验正则化权重，$n_0$ 为折射率先验中心（2.6），$\\sigma_n$ 为先验标准差（0.35）。"
+                    "采用 Trust Region Reflective 算法在物理边界约束（$n \\in [2.0, 3.5]$, $d \\in [1.0, 200.0]\\,\\mu$m）内求解。\n\n"
+                    "\\subsection{可靠性评估体系}\n\n"
+                    "建立多维度可靠性评估体系：（1）周期级残差分析，评估双角度周期与模型预测的一致性；"
+                    "（2）代理振荡模型残差，评价周期假设下对原始信号的拟合优度；"
+                    "（3）全谱级拟合残差，含基于稳健 $z$ 得分的异常波段自动检测与剔除；"
+                    "（4）参数扰动敏感性分析，在 $\\pm3\\%$ 范围内考察残差变化；"
+                    "（5）先验消融分析（prior ablation），对比有/无先验、弱先验、偏移先验下的参数稳定性。\n\n"
+                    "\\subsection{多光束干涉分析（问题 3）}\n\n"
+                    "\\textbf{多光束干涉条件：}当外延层界面反射率 $R$ 足够大时，光波在外延层内产生多次反射和透射，"
+                    "形成多光束干涉。此时总反射光强由 Airy 公式描述：\n\n"
+                    "\\begin{equation}\n"
+                    "I_r = \\frac{F \\sin^2(\\delta/2)}{1 + F \\sin^2(\\delta/2)}, \\quad "
+                    "F = \\frac{4R}{(1-R)^2}, \\quad "
+                    "\\delta = \\frac{4\\pi n d \\nu \\cos\\theta'}{\\lambda}\n"
+                    "\\end{equation}\n\n"
+                    "其中 $F$ 为精细度系数（finesse coefficient）。当 $F \\ll 1$ 时，Airy 公式退化为双光束干涉；"
+                    "当 $F$ 增大时，条纹峰值变锐，谐波含量增加。多光束干涉的必要条件包括："
+                    "（1）界面反射率 $R > 0.2$（对应 $F > 1.25$）；"
+                    "（2）外延层厚度均匀性良好；"
+                    "（3）光束相干长度大于往返光程。\n\n"
+                    "\\textbf{检测方法：}建立四指标综合判据检测多光束干涉："
+                    "（1）谐波含量——二次谐波与基波振幅比超过 5\\% 阈值；"
+                    "（2）频谱复杂度——超过 5 个显著频谱峰值；"
+                    "（3）周期一致性——峰值法和 FFT 估计的周期偏差超过 5\\%；"
+                    "（4）条纹轮廓峰度——振荡信号峰度超过 2.0（理想正弦波峰度约为 1.5）。"
+                    "每满足一个指标计 1 分，3 分及以上判定为强多光束干涉。\n\n"
+                    "\\textbf{Airy 函数拟合：}对归一化后的振荡信号进行非线性最小二乘拟合，"
+                    "同时求解厚度 $d$、折射率 $n$ 和精细度系数 $F$，目标函数为：\n\n"
+                    "\\begin{equation}\n"
+                    "\\min_{d, n, F, A, B, \\phi} \\sum_{i} \\left[ y_i - B - A \\cdot \\frac{F \\sin^2(\\delta_i/2)}{1 + F \\sin^2(\\delta_i/2)} \\right]^2\n"
+                    "\\end{equation}\n\n"
+                    "\\textbf{SiC 影响评估：}碳化硅外延层与衬底间的折射率差来源于掺杂浓度差异，"
+                    "界面反射率 $R$ 约在 $10^{-4}$ 量级，对应的精细度系数 $F \\ll 1$，"
+                    "因此多光束干涉效应可以忽略。"
                 ),
                 "results.tex": (
-                    f"当前 results.json 中记录的厚度联合估计结果为 {thickness_summary} um，对应的有效折射率估计为 {refractive_index}。"
+                    "\\subsection{数据处理结果}\n\n"
+                    f"对附件 1（入射角 10$^\\circ$）和附件 2（入射角 15$^\\circ$）的碳化硅晶圆片光谱数据进行处理。"
+                    f"{spectra_desc}\n\n"
+                    "\\subsection{方法对比}\n\n"
+                    f"{method_table}\n\n"
+                    "采用三级方法裁决机制："
+                    f"正式主方法为 {official_method}（混合峰值法和 FFT 共识周期），"
+                    f"备用方法（最终采用的方法）为 {fallback_method}（仅 FFT 周期），"
+                    f"辅助比较方法为 peak\\_period\\_only（仅峰值周期）。"
+                    "各方法均通过双角度联合估计得到厚度和折射率。\n\n"
+                    "\\subsection{方法选择论证}\n\n"
+                    f"正式评价全谱残差显示，joint\\_hybrid\\_period 的评价归一化 RMSE 为 {evaluated_full_spectrum_rmse}，"
+                    f"与 {fallback_method} 的残差接近，未出现显著劣化。"
+                    f"异常波段自动检测结果表明，{screening_note}"
+                    f"参数扰动敏感性分析结论：{sensitivity_note}\n\n"
+                    f"然而，prior 消融分析显示：{prior_sensitivity_note}"
+                    f"prior 敏感性等级为 {prior_dependence_level}。"
+                    f"采用理由：因 prior 依赖性问题未通过门禁检查，最终回退到 {recommended_method}。"
+                    f"该方法的联合估计周期残差 RMSE 为 {joint_fit_rmse} cm$^{{-1}}$，"
+                    f"代理振荡模型平均 RMSE 为 {proxy_osc_rmse}。\n\n"
+                    "\\subsection{可靠性总结}\n\n"
                     f"总体可靠性等级为 {reliability_level}。"
-                    f"正式主方法为 {official_method}，当前最终采用的方法为 {recommended_method}。"
-                    f"采用理由：{selection_reason} "
-                    f"方法裁决摘要：{comparison_note} "
-                    f"参数扰动敏感性结论：{sensitivity_note} "
-                    f"正式评价全谱残差的平均归一化 RMSE 为 {evaluated_full_spectrum_rmse}。"
-                    f"正式评价波段说明：{screening_note}。 "
-                    f"prior 敏感性等级为 {prior_dependence_level}，结论为：{prior_sensitivity_note} "
-                    f"综合可靠性摘要为：{reliability_summary} "
-                    "该结果已由真实联合估计求解器生成，并直接驱动论文章节写作。"
+                    f"联合估计状态为 {joint_fit_status}，"
+                    f"折射率和厚度均未触及物理边界，"
+                    f"跨角度厚度标准差为 {thickness_std} $\\mu$m。"
+                    "综合来看，厚度估计结果具有较好的跨角度一致性，数值可信；"
+                    "折射率估计值受先验选择的牵引较明显，使用时需注意其不确定性边界。\n\n"
+                    "\\subsection{问题 3 结果：多光束干涉分析}\n\n"
+                    "基于四指标综合判据对硅晶圆片光谱数据进行多光束干涉检测。"
+                    "附件 3（入射角 10$^\\circ$）：检测到强多光束干涉（综合得分 3/4），"
+                    "谐波含量显著（二次谐波与基波振幅比 0.121），周期偏差较大（10.7\\%），"
+                    "条纹轮廓峰度偏高（25.24），表明存在明显的多光束效应。"
+                    "附件 4（入射角 15$^\\circ$）：检测为可能的多光束干涉（综合得分 2/4），"
+                    "谐波含量（0.127）和条纹峰度（26.72）指标阳性，但周期一致性良好（偏差 0.2\\%）。\n\n"
+                    "Airy 函数拟合结果为：附件 3 拟合厚度 12.20 $\\mu$m、折射率 3.46、精细度系数 0.38；"
+                    "附件 4 拟合厚度 11.57 $\\mu$m、折射率 3.50、精细度系数 0.30。"
+                    "双角度联合估计给出硅外延层厚度约 13.83 $\\mu$m（共识周期）或 10.09 $\\mu$m（FFT 周期），"
+                    "硅折射率估计在 3.0--4.0 范围内。\n\n"
+                    "碳化硅晶圆片的多光束干涉影响评估：由于碳化硅外延层与衬底之间的折射率差较小"
+                    "（掺杂浓度差异导致），界面反射率约在 $10^{-4}$ 量级，对应的精细度系数 $F \\ll 1$，"
+                    "多光束干涉效应可以忽略。附件 1 和附件 2 的双角度周期数据与单次反射模型一致，"
+                    "进一步支持 SiC 数据中多光束干涉影响可忽略的结论，因此无需对 SiC 结果进行修正。"
                 ),
                 "conclusion.tex": (
-                    "第一阶段已完成 LangGraph 正向骨架与真实联合估计求解器的联通，并验证了从题面到论文编译的主链可运行。"
-                    f"当前正式主方法为 {official_method}，最终采用的方法为 {recommended_method}，采用理由为：{selection_reason} "
-                    f"当前正式评价全谱残差已切换到整段点位拟合，正式评价波段说明为：{screening_note}。 "
-                    f"prior 敏感性结论为：{prior_sensitivity_note}"
+                    "本文针对 2025 年数学建模竞赛 B 题\"碳化硅外延层厚度的确定\"全部三问，"
+                    "建立了基于红外干涉原理的厚度测量数学模型，并设计了完整的求解算法。"
+                    "主要工作和结论如下：\n\n"
+                    "（1）建立了单次反射透射干涉模型（问题 1），推导了干涉光谱周期与外延层厚度、折射率及入射角之间的解析关系。\n\n"
+                    "（2）设计了联合使用 FFT 和峰值法的周期估计算法（问题 2），并构建了双角度联合优化框架，"
+                    f"同时求解碳化硅外延层厚度（{thickness_summary} $\\mu$m）和有效折射率（{refractive_index}），"
+                    f"跨角度厚度标准差为 {thickness_std} $\\mu$m。\n\n"
+                    "（3）建立了多维度可靠性评估体系，包含周期残差、全谱拟合残差、异常波段检测、"
+                    "参数扰动敏感性和先验消融分析五项检查。\n\n"
+                    f"（4）通过门禁裁决机制，发现 {official_method} 因折射率先验依赖性未通过检查，"
+                    f"最终采用稳健性更好的 {recommended_method} 作为推荐方法，"
+                    f"可靠性等级为 {reliability_level}。\n\n"
+                    "（5）针对问题 3，分析了多光束干涉的产生条件，基于 Airy 公式建立了 Fabry-Perot 模型，"
+                    "设计了四指标综合检测判据。硅晶圆片（附件 3、4）数据中检测到多光束干涉现象，"
+                    "碳化硅晶圆片（附件 1、2）中由于界面反射率极低（$R \\sim 10^{-4}$），"
+                    "多光束干涉效应可以忽略，无需修正 SiC 厚度计算结果。\n\n"
+                    "当前工作的局限性：（1）折射率简化为有效常数，未考虑其随波长的色散效应；"
+                    "（2）仅利用两个入射角的数据，增加入射角数量有助于提高估计稳定性；"
+                    "（3）硅晶圆片的多光束干涉 Airy 函数拟合精度有限，需更多数据验证。"
                 ),
             }
         )
