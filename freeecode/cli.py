@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG_FILE = ROOT / "freeecode.config.yaml"
 DEFAULT_INITIAL_PROMPT = (
     "请以数模 agent 身份启动本项目工作流。先阅读 CLAUDE.md、可用 skills、项目结构和当前任务资料，"
-    "然后连续执行 3 轮闭环：理解输入与问题 -> 生成或更新计划 -> 执行必要的读取、转换、代码或论文工作 "
+    "然后连续执行 {cycle_rounds} 轮闭环：理解输入与问题 -> 生成或更新计划 -> 执行必要的读取、转换、代码或论文工作 "
     "-> 验证评估结果 -> 决定下一步。遇到 PDF、Excel、Word、PPT 等资料时，按需调用 MarkItDown CLI 转成 Markdown。"
-    "不要等待人工确认，除非将执行破坏性或不可逆操作。最后输出这 3 轮做了什么、当前结论和下一步建议。"
+    "不要等待人工确认，除非将执行破坏性或不可逆操作。最后输出这 {cycle_rounds} 轮做了什么、当前结论和下一步建议。"
 )
 
 
@@ -47,12 +47,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     prefill = " ".join(args.prefill).strip()
-    initial_prompt = str(config.get("initial_prompt") or DEFAULT_INITIAL_PROMPT).strip()
+    cycle_rounds = _positive_int(config.get("cycle_rounds"), 3)
+    initial_prompt = _build_initial_prompt(config, cycle_rounds)
     should_auto_start = (
         args.print_prompt is None
         and _bool(config.get("auto_start"), True)
         and bool(initial_prompt)
     )
+    interactive_after_cycle = _bool(config.get("interactive_after_cycle"), False)
 
     if should_auto_start:
         session_id = str(uuid4())
@@ -79,12 +81,13 @@ def main(argv: list[str] | None = None) -> int:
         if args.dry_run:
             print("# auto-start")
             print(" ".join(_quote(part) for part in initial_command))
-            print("# resume")
-            print(" ".join(_quote(part) for part in resume_command))
+            if interactive_after_cycle:
+                print("# resume")
+                print(" ".join(_quote(part) for part in resume_command))
             return 0
 
         first_status = subprocess.call(initial_command, cwd=str(cwd))
-        if first_status != 0:
+        if first_status != 0 or not interactive_after_cycle:
             return first_status
         return subprocess.call(resume_command, cwd=str(cwd))
 
@@ -193,6 +196,11 @@ Document conversion tool:
 """
 
 
+def _build_initial_prompt(config: dict[str, Any], cycle_rounds: int) -> str:
+    prompt = str(config.get("initial_prompt") or DEFAULT_INITIAL_PROMPT).strip()
+    return prompt.replace("{cycle_rounds}", str(cycle_rounds))
+
+
 def _flatten_config(data: dict[str, Any]) -> dict[str, Any]:
     flattened = dict(data)
     for section in ("api", "engine", "runtime"):
@@ -250,6 +258,16 @@ def _bool(value: Any, default: bool) -> bool:
     if isinstance(value, bool):
         return value
     return str(value).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _positive_int(value: Any, default: int) -> int:
+    if value is None:
+        return default
+    try:
+        parsed = int(str(value))
+    except ValueError:
+        return default
+    return parsed if parsed > 0 else default
 
 
 def _string_dict(value: dict[str, Any]) -> dict[str, str]:

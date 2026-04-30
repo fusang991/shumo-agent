@@ -19,7 +19,9 @@ runtime:
   permission_mode: bypassPermissions
   dangerously_skip_permissions: true
   auto_start: true
-  initial_prompt: 请以数模 agent 身份启动本项目工作流，先连续执行 3 轮“理解输入与问题 -> 生成或更新计划 -> 执行必要工作 -> 验证评估结果 -> 决定下一步”的闭环；遇到 PDF、Excel 等资料时按需调用 MarkItDown CLI 转成 Markdown；最后输出 3 轮完成内容、当前结论和下一步建议。
+  cycle_rounds: 3
+  interactive_after_cycle: false
+  initial_prompt: 请以数模 agent 身份启动本项目工作流，先连续执行 {cycle_rounds} 轮“理解输入与问题 -> 生成或更新计划 -> 执行必要工作 -> 验证评估结果 -> 决定下一步”的闭环；遇到 PDF、Excel 等资料时按需调用 MarkItDown CLI 转成 Markdown；最后输出 {cycle_rounds} 轮完成内容、当前结论和下一步建议。
 
 env:
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: 1
