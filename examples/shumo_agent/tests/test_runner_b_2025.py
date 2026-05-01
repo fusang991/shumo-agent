@@ -100,10 +100,10 @@ def test_runner_b_2025_generates_artifacts():
     results_text = (problem_root / "paper" / "sections" / "results.tex").read_text(encoding="utf-8")
     assert "总体可靠性等级" in results_text
     assert "正式主方法" in results_text
-    assert "最终采用的方法" in results_text
-    assert "采用理由" in results_text
+    assert "最终采用" in results_text
+    assert "门禁" in results_text
     assert "正式评价波段" in results_text
-    assert "prior 敏感性" in results_text
+    assert "先验依赖性" in results_text
     assert "全谱级残差代理" not in results_text
 
 

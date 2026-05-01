@@ -62,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
 
     prefill = " ".join(args.prefill).strip()
     cycle_rounds = _positive_int(config.get("cycle_rounds"), 3)
-    initial_prompt = _build_initial_prompt(config, cycle_rounds)
+    initial_prompt = _build_initial_prompt(config, cycle_rounds, config_dir)
     should_auto_start = (
         args.print_prompt is None
         and _bool(config.get("auto_start"), True)
@@ -220,8 +220,15 @@ Document conversion tool:
 """
 
 
-def _build_initial_prompt(config: dict[str, Any], cycle_rounds: int) -> str:
-    prompt = str(config.get("initial_prompt") or DEFAULT_INITIAL_PROMPT).strip()
+def _build_initial_prompt(config: dict[str, Any], cycle_rounds: int, config_dir: Path | None = None) -> str:
+    prompt_file = config.get("initial_prompt_file")
+    if prompt_file:
+        base = config_dir or Path.cwd()
+        prompt_path = _resolve_path(str(prompt_file), base)
+        prompt = prompt_path.read_text(encoding="utf-8")
+    else:
+        prompt = str(config.get("initial_prompt") or DEFAULT_INITIAL_PROMPT)
+    prompt = prompt.strip()
     return prompt.replace("{cycle_rounds}", str(cycle_rounds))
 
 

@@ -455,7 +455,7 @@ def solve_b_q3(problem_root: str | Path, outputs_dir: str | Path, sic_results: d
         axes[1].plot(x, oscillation, label="oscillation", linewidth=0.8)
         if len(peaks) > 0:
             axes[1].scatter(x[peaks], oscillation[peaks], label=f"peaks ({len(peaks)})", color="tab:red", s=8)
-        axes[1].set_xlabel("wavenumber (cm⁻¹)")
+        axes[1].set_xlabel("wavenumber (cm$^{-1}$)")
         axes[1].set_ylabel("detrended signal")
         axes[1].set_title(f"{attachment_name} (Si) - detrended + peaks")
         axes[1].legend(fontsize=8)
@@ -476,7 +476,7 @@ def solve_b_q3(problem_root: str | Path, outputs_dir: str | Path, sic_results: d
                 if h_info["amplitude"] > 0.01:
                     ax.axvline(x=h_info["freq"], color="red" if h_idx == 1 else "orange",
                                linestyle="--", alpha=0.5, linewidth=0.5)
-        ax.set_xlabel("frequency (cycles / cm⁻¹)")
+        ax.set_xlabel("frequency (cycles / cm$^{-1}$)")
         ax.set_ylabel("normalized amplitude")
         ax.set_title(f"{attachment_name} (Si) - FFT with harmonics")
         ax.legend(fontsize=8)

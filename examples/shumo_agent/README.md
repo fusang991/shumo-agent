@@ -83,6 +83,7 @@ The autonomous Claude Code workflow for this shumo project is configured locally
 - `freeecode.config.yaml`: model/runtime settings, automatic cycle count, and initial prompt.
 - `CLAUDE.md`: mathematical-modeling workflow rules.
 - `skills/shumo/SKILL.md`: project-local Claude Code skill source.
+- `prompts/phase2/default_cycle.txt`: default auto-cycle prompt. Copy this file to create prompt variants, then point `runtime.initial_prompt_file` in `freeecode.config.yaml` at the variant you want to test.
 - `phase2/freeecode.py`: launcher script that imports the root Freeecode package but uses this directory as the project cwd.
 
 Run it from `phase2/`:
