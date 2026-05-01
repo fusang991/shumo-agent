@@ -93,6 +93,12 @@ $env:deepseek_api="your-key"
 uv run python .\freeecode.py
 ```
 
+For a long A题 exploration cycle, keep the default B题-oriented config untouched and run the separate 30-round experiment config from `examples/shumo_agent/`:
+
+```powershell
+uv run .\phase2\freeecode.py --config .\freeecode.a30.config.yaml
+```
+
 The default API provider for this example is DeepSeek's Anthropic-compatible API with `deepseek-v4-flash`. Freeecode reads the key from `deepseek_api`, first from the current process environment and then, on Windows, from the persisted user/system environment variables. The resolved value is passed to the Claude Code child process without writing the key into `claude-code.local.json`.
 
 If the key is missing, Freeecode exits before starting Claude Code and prints the expected environment variable. Without that preflight, Claude Code reports `Not logged in · Please run /login`, which means the API key did not reach the engine process.
