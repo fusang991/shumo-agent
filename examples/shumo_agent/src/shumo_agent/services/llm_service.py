@@ -70,6 +70,15 @@ class LocalLLMService:
         return text
 
     @staticmethod
+    def _format_num(value: object, decimals: int = 4) -> str:
+        """Format a numeric value to a fixed number of decimal places for paper output."""
+        try:
+            num = float(str(value))
+            return f"{num:.{decimals}f}"
+        except (ValueError, TypeError):
+            return str(value)
+
+    @staticmethod
     def parse_problem(markdown: str, _prompt: str) -> ParsedProblem:
         title_match = re.search(r"^#\s*(.+)$", markdown, flags=re.MULTILINE)
         title = title_match.group(1).strip() if title_match else "未命名题目"
@@ -167,6 +176,7 @@ class LocalLLMService:
         results_payload: dict,
         _prompt: str,
     ) -> SectionPayload:
+        fmt = LocalLLMService._format_num
         reliability_payload = results_payload.get("reliability", {})
         failure_criteria = reliability_payload.get("failure_criteria", {})
         method_comparison = reliability_payload.get("method_comparison", {})
@@ -177,13 +187,13 @@ class LocalLLMService:
         full_spectrum_summary = residual_summary.get("full_spectrum_summary", {})
         spectra_payload = results_payload.get("spectra", {})
         thickness_summary = LocalLLMService._latex_escape(
-            results_payload.get("summary", {}).get("estimated_thickness_um", "待计算")
+            fmt(results_payload.get("summary", {}).get("estimated_thickness_um", "待计算"), 3)
         )
         refractive_index = LocalLLMService._latex_escape(
-            results_payload.get("summary", {}).get("estimated_refractive_index", "待计算")
+            fmt(results_payload.get("summary", {}).get("estimated_refractive_index", "待计算"), 4)
         )
         thickness_std = LocalLLMService._latex_escape(
-            results_payload.get("summary", {}).get("thickness_std_um", "待计算")
+            fmt(results_payload.get("summary", {}).get("thickness_std_um", "待计算"), 4)
         )
         reliability_level = LocalLLMService._latex_escape(
             failure_criteria.get("overall_reliability_level", "待评估")
@@ -201,13 +211,13 @@ class LocalLLMService:
             results_payload.get("summary", {}).get("selection_reason", method_comparison_summary.get("selection_reason", "采用理由待补充。"))
         )
         joint_fit_rmse = LocalLLMService._latex_escape(
-            results_payload.get("summary", {}).get("joint_fit_rmse_cm_inv", "待评估")
+            fmt(results_payload.get("summary", {}).get("joint_fit_rmse_cm_inv", "待评估"), 4)
         )
         evaluated_full_spectrum_rmse = LocalLLMService._latex_escape(
-            full_spectrum_summary.get("mean_evaluated_normalized_rmse", "待评估")
+            fmt(full_spectrum_summary.get("mean_evaluated_normalized_rmse", "待评估"), 4)
         )
         proxy_osc_rmse = LocalLLMService._latex_escape(
-            residual_summary.get("proxy_oscillation_mean_rmse", "待评估")
+            fmt(residual_summary.get("proxy_oscillation_mean_rmse", "待评估"), 4)
         )
         screening_note = LocalLLMService._latex_escape(
             full_spectrum_summary.get("screening_note", "正式评价波段待补充。")
@@ -231,7 +241,80 @@ class LocalLLMService:
             "；".join(problem.description for problem in parsed_problem.phase_one_subproblems)
         )
 
-        # Build method comparison table rows
+        # --- Q3 data extraction ---
+        q3 = results_payload.get("q3_results", {})
+        si_results = q3.get("si_results", {})
+        si_joint = q3.get("si_joint_fit", {})
+        sic_assessment = q3.get("sic_multi_beam_assessment", {})
+        detection_summary = q3.get("multi_beam_detection_summary", {})
+
+        # Build dynamic Q3 results text
+        q3_si_lines = []
+        for attachment_key in ("附件3", "附件4"):
+            data = si_results.get(attachment_key, {})
+            if not data:
+                continue
+            det = data.get("multi_beam_detection", {})
+            harmonic = data.get("harmonic_analysis", {})
+            angle = data.get("angle_deg", "")
+            verdict = det.get("detection_verdict", "unknown")
+            score = det.get("detection_score", 0)
+            h2 = det.get("harmonic_amplitude_ratio", 0)
+            mismatch = det.get("period_mismatch_ratio", 0)
+            kurt = det.get("oscillation_kurtosis", 0)
+            airy = data.get("airy_fit", {})
+            airy_d = airy.get("airy_fitted_thickness_um", 0)
+            airy_n = airy.get("airy_fitted_refractive_index", 0)
+            airy_f = airy.get("airy_fitted_finesse_coefficient", 0)
+
+            if verdict == "strong_multi_beam":
+                q3_si_lines.append(
+                    f"{attachment_key}（入射角 {fmt(angle, 0)}$^\\circ$）："
+                    f"检测到强多光束干涉（综合得分 {score}/4），"
+                    f"谐波含量显著，二次谐波与基波振幅比 {fmt(h2, 3)}，"
+                    f"周期偏差 {fmt(mismatch * 100, 1)}\\%，"
+                    f"条纹轮廓峰度 {fmt(kurt, 2)}，表明存在明显的多光束效应。"
+                )
+            elif verdict == "possible_multi_beam":
+                q3_si_lines.append(
+                    f"{attachment_key}（入射角 {fmt(angle, 0)}$^\\circ$）："
+                    f"检测为可能的多光束干涉（综合得分 {score}/4），"
+                    f"谐波含量 {fmt(h2, 3)} 和条纹峰度 {fmt(kurt, 2)} 指标阳性，"
+                    f"但周期一致性良好（偏差 {fmt(mismatch * 100, 1)}\\%）。"
+                )
+            else:
+                q3_si_lines.append(
+                    f"{attachment_key}（入射角 {fmt(angle, 0)}$^\\circ$）："
+                    f"检测结果为 {verdict}。"
+                )
+
+            airy_note = airy.get("airy_fit_note", "")
+            q3_si_lines.append(
+                f"Airy 函数拟合：厚度 {fmt(airy_d, 2)} $\\mu$m、"
+                f"折射率 {fmt(airy_n, 2)}、精细度系数 {fmt(airy_f, 2)}。"
+            )
+            if airy_note:
+                q3_si_lines.append(f"（{airy_note}）")
+
+        q3_si_text = "\n".join(q3_si_lines)
+
+        # Si joint fit text
+        si_joint_consensus = si_joint.get("consensus_period", {})
+        si_joint_fft = si_joint.get("fft_period", {})
+        si_note = (
+            f"双角度联合估计给出硅外延层厚度约 "
+            f"{fmt(si_joint_consensus.get('estimated_thickness_um', '?'), 2)} $\\mu$m"
+            f"（共识周期）或 "
+            f"{fmt(si_joint_fft.get('estimated_thickness_um', '?'), 2)} $\\mu$m（FFT 周期），"
+            f"硅折射率估计在 "
+            f"{fmt(si_joint_consensus.get('estimated_refractive_index', '?'), 2)}"
+            f"--{fmt(si_joint_fft.get('estimated_refractive_index', '?'), 2)} 范围内。"
+        )
+
+        # SiC assessment
+        sic_note = sic_assessment.get("assessment_note", "多光束干涉影响可忽略。")
+
+        # Build method comparison table rows with formatted numbers
         method_rows = []
         for method_name in ("fft_period_only", "joint_hybrid_period", "peak_period_only"):
             entry = method_comparison.get(method_name, {})
@@ -240,10 +323,10 @@ class LocalLLMService:
             method_label = {"fft_period_only": "FFT 周期法", "joint_hybrid_period": "混合周期法（正式主方法）", "peak_period_only": "峰值周期法"}.get(method_name, method_name)
             method_rows.append(
                 f"{LocalLLMService._latex_escape(method_label)} & "
-                f"{LocalLLMService._latex_escape(str(entry.get('estimated_thickness_um', '')))} & "
-                f"{LocalLLMService._latex_escape(str(entry.get('estimated_refractive_index', '')))} & "
-                f"{LocalLLMService._latex_escape(str(entry.get('cross_angle_thickness_std_um', '')))} & "
-                f"{LocalLLMService._latex_escape(str(entry.get('mean_evaluated_full_spectrum_normalized_rmse', '')))} & "
+                f"{fmt(entry.get('estimated_thickness_um', ''), 3)} & "
+                f"{fmt(entry.get('estimated_refractive_index', ''), 4)} & "
+                f"{fmt(entry.get('cross_angle_thickness_std_um', ''), 4)} & "
+                f"{fmt(entry.get('mean_evaluated_full_spectrum_normalized_rmse', ''), 4)} & "
                 f"{LocalLLMService._latex_escape(entry.get('status', ''))} \\\\"
             )
         method_table = (
@@ -255,7 +338,7 @@ class LocalLLMService:
             "\\hline\n\\end{tabular}\n\\end{table}"
         )
 
-        # Build spectra per-attachment description
+        # Build spectra per-attachment description with formatted numbers
         spectra_lines = []
         for key in ("附件1", "附件2"):
             spec = spectra_payload.get(key, {})
@@ -263,9 +346,9 @@ class LocalLLMService:
                 continue
             spectra_lines.append(
                 f"{key}（入射角 {LocalLLMService._latex_escape(str(spec.get('angle_deg', '')))}$^\\circ$）："
-                f"FFT 周期 {LocalLLMService._latex_escape(str(spec.get('fft_period_cm_inv', '')))} cm$^{{-1}}$，"
-                f"峰值周期 {LocalLLMService._latex_escape(str(spec.get('peak_period_cm_inv', '')))} cm$^{{-1}}$，"
-                f"厚度估计 {LocalLLMService._latex_escape(str(spec.get('estimated_thickness_um', '')))} $\\mu$m。"
+                f"FFT 周期 {fmt(spec.get('fft_period_cm_inv', ''), 3)} cm$^{{-1}}$，"
+                f"峰值周期 {fmt(spec.get('peak_period_cm_inv', ''), 3)} cm$^{{-1}}$，"
+                f"厚度估计 {fmt(spec.get('estimated_thickness_um', ''), 3)} $\\mu$m。"
             )
         spectra_desc = "\n".join(spectra_lines)
 
@@ -435,20 +518,11 @@ class LocalLLMService:
                     "综合来看，厚度估计结果具有较好的跨角度一致性，数值可信；"
                     "折射率估计值受先验选择的牵引较明显，使用时需注意其不确定性边界。\n\n"
                     "\\subsection{问题 3 结果：多光束干涉分析}\n\n"
-                    "基于四指标综合判据对硅晶圆片光谱数据进行多光束干涉检测。"
-                    "附件 3（入射角 10$^\\circ$）：检测到强多光束干涉（综合得分 3/4），"
-                    "谐波含量显著（二次谐波与基波振幅比 0.121），周期偏差较大（10.7\\%），"
-                    "条纹轮廓峰度偏高（25.24），表明存在明显的多光束效应。"
-                    "附件 4（入射角 15$^\\circ$）：检测为可能的多光束干涉（综合得分 2/4），"
-                    "谐波含量（0.127）和条纹峰度（26.72）指标阳性，但周期一致性良好（偏差 0.2\\%）。\n\n"
-                    "Airy 函数拟合结果为：附件 3 拟合厚度 12.20 $\\mu$m、折射率 3.46、精细度系数 0.38；"
-                    "附件 4 拟合厚度 11.57 $\\mu$m、折射率 3.50、精细度系数 0.30。"
-                    "双角度联合估计给出硅外延层厚度约 13.83 $\\mu$m（共识周期）或 10.09 $\\mu$m（FFT 周期），"
-                    "硅折射率估计在 3.0--4.0 范围内。\n\n"
-                    "碳化硅晶圆片的多光束干涉影响评估：由于碳化硅外延层与衬底之间的折射率差较小"
-                    "（掺杂浓度差异导致），界面反射率约在 $10^{-4}$ 量级，对应的精细度系数 $F \\ll 1$，"
-                    "多光束干涉效应可以忽略。附件 1 和附件 2 的双角度周期数据与单次反射模型一致，"
-                    "进一步支持 SiC 数据中多光束干涉影响可忽略的结论，因此无需对 SiC 结果进行修正。"
+                    "基于四指标综合判据对硅晶圆片光谱数据进行多光束干涉检测。\n\n"
+                    f"{q3_si_text}\n\n"
+                    f"{si_note}\n\n"
+                    "碳化硅晶圆片的多光束干涉影响评估："
+                    f"{sic_note}"
                 ),
                 "conclusion.tex": (
                     "本文针对 2025 年数学建模竞赛 B 题\"碳化硅外延层厚度的确定\"全部三问，"

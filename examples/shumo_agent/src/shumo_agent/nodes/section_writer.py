@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 from shumo_agent.graph.state import AgentState
 from shumo_agent.services.file_io import write_text
 from shumo_agent.services.json_io import read_json
@@ -34,6 +36,14 @@ def _sanitize_keywords(content: str) -> str:
 def section_writer(state: AgentState) -> dict:
     prompt = load_prompt("section_writer.md")
     results_payload = read_json(state["results_json_path"])
+
+    # Also attempt to load Q3 results for dynamic paper content
+    results_root = Path(state["results_json_path"]).parent
+    q3_path = results_root / "q3_results.json"
+    if q3_path.exists():
+        q3_payload = read_json(str(q3_path))
+        results_payload["q3_results"] = q3_payload
+
     llm = get_llm_service()
     payload = llm.build_sections(state["parsed_problem"], state["task_plan"], results_payload, prompt)
     for filename, content in payload.sections.items():

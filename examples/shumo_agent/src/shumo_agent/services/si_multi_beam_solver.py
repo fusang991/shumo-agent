@@ -83,12 +83,12 @@ def _airy_residuals(
     params: np.ndarray,
     x: np.ndarray,
     y: np.ndarray,
+    angle_deg: float = 10.0,
 ) -> np.ndarray:
     """Residuals for Airy function fitting.
     params: [thickness_um, refractive_index, finesse_coeff, amplitude, offset, phase]
     """
     thickness_um, refractive_index, finesse_coeff, amplitude, offset, phase = params
-    angle_deg = 10.0  # simplified: fit per attachment
     angle_rad = math.radians(angle_deg)
     thickness_cm = thickness_um / 1e4
     delta = 4.0 * math.pi * refractive_index * thickness_cm * x * np.cos(angle_rad) + phase
@@ -313,8 +313,8 @@ def _fit_airy_model(
             _airy_residuals,
             x0=initial_params,
             bounds=(bounds_lower, bounds_upper),
-            args=(x_centered, y_norm),
-            max_nfev=200,
+            args=(x_centered, y_norm, angle_deg),
+            max_nfev=500,
         )
         fitted_thickness = float(result.x[0])
         fitted_n = float(result.x[1])
@@ -328,13 +328,18 @@ def _fit_airy_model(
         success = False
         cost = 999.0
 
+    airy_fit_note = (
+        "Airy 函数拟合收敛，结果可信。"
+        if success
+        else "Airy 函数拟合未完全收敛（达到最大迭代次数），结果仅供参考。"
+    )
     return {
         "airy_fitted_thickness_um": round(fitted_thickness, 4),
         "airy_fitted_refractive_index": round(fitted_n, 4),
         "airy_fitted_finesse_coefficient": round(fitted_finesse, 4),
         "airy_fit_success": success,
         "airy_fit_cost": round(cost, 4),
-        "airy_fit_note": "Airy function model fitted to normalized oscillation data.",
+        "airy_fit_note": airy_fit_note,
     }
 
 
