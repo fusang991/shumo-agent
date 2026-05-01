@@ -1,0 +1,22 @@
+{
+  "problem": 1,
+  "drone": "FY1",
+  "target": "M1",
+  "drone_angle_deg": 180.0,
+  "drone_speed": 120.0,
+  "task_to_deploy": 1.5,
+  "deploy_to_burst": 3.6,
+  "drop_pos": [
+    17620.0,
+    0.0,
+    1800.0
+  ],
+  "burst_pos": [
+    17620.0,
+    0.0,
+    1736.5
+  ],
+  "burst_time": 5.1,
+  "missile_flight_time": 67.0,
+  "effective_shielding_time": 0.0
+}

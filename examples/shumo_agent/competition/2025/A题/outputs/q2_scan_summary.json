@@ -1,0 +1,58 @@
+[
+  {
+    "angle": 180.0,
+    "speed": 120.0,
+    "deploy": 2.0,
+    "burst": 3.0,
+    "shielding": 3.5
+  },
+  {
+    "angle": 180.0,
+    "speed": 110.0,
+    "deploy": 2.0,
+    "burst": 3.0,
+    "shielding": 3.0
+  },
+  {
+    "angle": 180.0,
+    "speed": 130.0,
+    "deploy": 2.0,
+    "burst": 3.0,
+    "shielding": 3.0
+  },
+  {
+    "angle": 180.0,
+    "speed": 140.0,
+    "deploy": 2.0,
+    "burst": 3.0,
+    "shielding": 3.0
+  },
+  {
+    "angle": 180.0,
+    "speed": 70.0,
+    "deploy": 4.0,
+    "burst": 3.0,
+    "shielding": 1.5
+  },
+  {
+    "angle": 180.0,
+    "speed": 80.0,
+    "deploy": 4.0,
+    "burst": 3.0,
+    "shielding": 1.5
+  },
+  {
+    "angle": 180.0,
+    "speed": 100.0,
+    "deploy": 2.0,
+    "burst": 3.0,
+    "shielding": 1.5
+  },
+  {
+    "angle": 180.0,
+    "speed": 90.0,
+    "deploy": 4.0,
+    "burst": 3.0,
+    "shielding": 1.0
+  }
+]

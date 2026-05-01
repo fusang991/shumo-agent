@@ -1,0 +1,1020 @@
+{
+  "q2": [
+    {
+      "parameter": "飞行方向角 (°)",
+      "nominal": 174,
+      "base_shielding": 4.9,
+      "perturbations": [
+        {
+          "perturbation_pct": -20.0,
+          "param_value": 139.2,
+          "shielding_s": 0.0,
+          "delta_s": -4.9
+        },
+        {
+          "perturbation_pct": -15.0,
+          "param_value": 147.9,
+          "shielding_s": 0.0,
+          "delta_s": -4.9
+        },
+        {
+          "perturbation_pct": -10.0,
+          "param_value": 156.6,
+          "shielding_s": 0.0,
+          "delta_s": -4.9
+        },
+        {
+          "perturbation_pct": -5.0,
+          "param_value": 165.3,
+          "shielding_s": 3.1,
+          "delta_s": -1.8
+        },
+        {
+          "perturbation_pct": -2.0,
+          "param_value": 170.52,
+          "shielding_s": 4.3,
+          "delta_s": -0.6
+        },
+        {
+          "perturbation_pct": -1.0,
+          "param_value": 172.26,
+          "shielding_s": 4.7,
+          "delta_s": -0.2
+        },
+        {
+          "perturbation_pct": 0.0,
+          "param_value": 174.0,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 1.0,
+          "param_value": 175.74,
+          "shielding_s": 4.5,
+          "delta_s": -0.4
+        },
+        {
+          "perturbation_pct": 2.0,
+          "param_value": 177.48,
+          "shielding_s": 4.0,
+          "delta_s": -0.9
+        },
+        {
+          "perturbation_pct": 5.0,
+          "param_value": 182.7,
+          "shielding_s": 2.1,
+          "delta_s": -2.8
+        },
+        {
+          "perturbation_pct": 10.0,
+          "param_value": 191.4,
+          "shielding_s": 0.0,
+          "delta_s": -4.9
+        },
+        {
+          "perturbation_pct": 15.0,
+          "param_value": 200.1,
+          "shielding_s": 0.0,
+          "delta_s": -4.9
+        },
+        {
+          "perturbation_pct": 20.0,
+          "param_value": 208.8,
+          "shielding_s": 0.0,
+          "delta_s": -4.9
+        }
+      ]
+    },
+    {
+      "parameter": "飞行速度 (m/s)",
+      "nominal": 130,
+      "base_shielding": 4.9,
+      "perturbations": [
+        {
+          "perturbation_pct": -20.0,
+          "param_value": 104.0,
+          "shielding_s": 4.6,
+          "delta_s": -0.3
+        },
+        {
+          "perturbation_pct": -15.0,
+          "param_value": 110.5,
+          "shielding_s": 4.7,
+          "delta_s": -0.2
+        },
+        {
+          "perturbation_pct": -10.0,
+          "param_value": 117.0,
+          "shielding_s": 4.7,
+          "delta_s": -0.2
+        },
+        {
+          "perturbation_pct": -5.0,
+          "param_value": 123.5,
+          "shielding_s": 4.8,
+          "delta_s": -0.1
+        },
+        {
+          "perturbation_pct": -2.0,
+          "param_value": 127.4,
+          "shielding_s": 4.8,
+          "delta_s": -0.1
+        },
+        {
+          "perturbation_pct": -1.0,
+          "param_value": 128.7,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 0.0,
+          "param_value": 130.0,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 1.0,
+          "param_value": 131.3,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 2.0,
+          "param_value": 132.6,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 5.0,
+          "param_value": 136.5,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 7.7,
+          "param_value": 140,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 7.7,
+          "param_value": 140,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 7.7,
+          "param_value": 140,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        }
+      ]
+    },
+    {
+      "parameter": "投放延时 (s)",
+      "nominal": 0.5,
+      "base_shielding": 4.9,
+      "perturbations": [
+        {
+          "perturbation_pct": -20.0,
+          "param_value": 0.4,
+          "shielding_s": 4.6,
+          "delta_s": -0.3
+        },
+        {
+          "perturbation_pct": -15.0,
+          "param_value": 0.42,
+          "shielding_s": 4.7,
+          "delta_s": -0.2
+        },
+        {
+          "perturbation_pct": -10.0,
+          "param_value": 0.45,
+          "shielding_s": 4.7,
+          "delta_s": -0.2
+        },
+        {
+          "perturbation_pct": -5.0,
+          "param_value": 0.47,
+          "shielding_s": 4.7,
+          "delta_s": -0.2
+        },
+        {
+          "perturbation_pct": -2.0,
+          "param_value": 0.49,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": -1.0,
+          "param_value": 0.49,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 0.0,
+          "param_value": 0.5,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 1.0,
+          "param_value": 0.51,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 2.0,
+          "param_value": 0.51,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 5.0,
+          "param_value": 0.53,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 10.0,
+          "param_value": 0.55,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 15.0,
+          "param_value": 0.57,
+          "shielding_s": 4.8,
+          "delta_s": -0.1
+        },
+        {
+          "perturbation_pct": 20.0,
+          "param_value": 0.6,
+          "shielding_s": 4.8,
+          "delta_s": -0.1
+        }
+      ]
+    },
+    {
+      "parameter": "起爆延时 (s)",
+      "nominal": 2.0,
+      "base_shielding": 4.9,
+      "perturbations": [
+        {
+          "perturbation_pct": -20.0,
+          "param_value": 1.6,
+          "shielding_s": 3.9,
+          "delta_s": -1.0
+        },
+        {
+          "perturbation_pct": -15.0,
+          "param_value": 1.7,
+          "shielding_s": 4.2,
+          "delta_s": -0.7
+        },
+        {
+          "perturbation_pct": -10.0,
+          "param_value": 1.8,
+          "shielding_s": 4.4,
+          "delta_s": -0.5
+        },
+        {
+          "perturbation_pct": -5.0,
+          "param_value": 1.9,
+          "shielding_s": 4.7,
+          "delta_s": -0.2
+        },
+        {
+          "perturbation_pct": -2.0,
+          "param_value": 1.96,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": -1.0,
+          "param_value": 1.98,
+          "shielding_s": 4.8,
+          "delta_s": -0.1
+        },
+        {
+          "perturbation_pct": 0.0,
+          "param_value": 2.0,
+          "shielding_s": 4.9,
+          "delta_s": 0.0
+        },
+        {
+          "perturbation_pct": 1.0,
+          "param_value": 2.02,
+          "shielding_s": 4.8,
+          "delta_s": -0.1
+        },
+        {
+          "perturbation_pct": 2.0,
+          "param_value": 2.04,
+          "shielding_s": 4.7,
+          "delta_s": -0.2
+        },
+        {
+          "perturbation_pct": 5.0,
+          "param_value": 2.1,
+          "shielding_s": 4.5,
+          "delta_s": -0.4
+        },
+        {
+          "perturbation_pct": 10.0,
+          "param_value": 2.2,
+          "shielding_s": 4.1,
+          "delta_s": -0.8
+        },
+        {
+          "perturbation_pct": 15.0,
+          "param_value": 2.3,
+          "shielding_s": 3.5,
+          "delta_s": -1.4
+        },
+        {
+          "perturbation_pct": 20.0,
+          "param_value": 2.4,
+          "shielding_s": 2.8,
+          "delta_s": -2.1
+        }
+      ]
+    }
+  ],
+  "q5": {
+    "FY2_M2": [
+      {
+        "parameter": "FY2飞行方向角 (°)",
+        "nominal": 240,
+        "base_shielding": 0.0,
+        "perturbations": [
+          {
+            "perturbation_pct": -20.0,
+            "param_value": 192.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -15.0,
+            "param_value": 204.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -10.0,
+            "param_value": 216.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -5.0,
+            "param_value": 228.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -2.0,
+            "param_value": 235.2,
+            "shielding_s": 2.0,
+            "delta_s": 2.0
+          },
+          {
+            "perturbation_pct": 0.0,
+            "param_value": 240.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 2.0,
+            "param_value": 244.8,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 5.0,
+            "param_value": 252.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 10.0,
+            "param_value": 264.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 15.0,
+            "param_value": 276.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 20.0,
+            "param_value": 288.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          }
+        ]
+      },
+      {
+        "parameter": "FY2飞行速度 (m/s)",
+        "nominal": 130,
+        "base_shielding": 0.0,
+        "perturbations": [
+          {
+            "perturbation_pct": -20.0,
+            "param_value": 104.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -15.0,
+            "param_value": 110.5,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -10.0,
+            "param_value": 117.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -5.0,
+            "param_value": 123.5,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -2.0,
+            "param_value": 127.4,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 0.0,
+            "param_value": 130.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 2.0,
+            "param_value": 132.6,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 5.0,
+            "param_value": 136.5,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 7.7,
+            "param_value": 140,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 7.7,
+            "param_value": 140,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 7.7,
+            "param_value": 140,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          }
+        ]
+      },
+      {
+        "parameter": "FY2飞行时间 (s)",
+        "nominal": 9.0,
+        "base_shielding": 0.0,
+        "perturbations": [
+          {
+            "perturbation_pct": -20.0,
+            "param_value": 7.2,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -15.0,
+            "param_value": 7.65,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -10.0,
+            "param_value": 8.1,
+            "shielding_s": 3.9,
+            "delta_s": 3.9
+          },
+          {
+            "perturbation_pct": -5.0,
+            "param_value": 8.55,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -2.0,
+            "param_value": 8.82,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 0.0,
+            "param_value": 9.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 2.0,
+            "param_value": 9.18,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 5.0,
+            "param_value": 9.45,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 10.0,
+            "param_value": 9.9,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 15.0,
+            "param_value": 10.35,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 20.0,
+            "param_value": 10.8,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          }
+        ]
+      },
+      {
+        "parameter": "FY2起爆延时 (s)",
+        "nominal": 5.0,
+        "base_shielding": 0.0,
+        "perturbations": [
+          {
+            "perturbation_pct": -20.0,
+            "param_value": 4.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -15.0,
+            "param_value": 4.25,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -10.0,
+            "param_value": 4.5,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -5.0,
+            "param_value": 4.75,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": -2.0,
+            "param_value": 4.9,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 0.0,
+            "param_value": 5.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 2.0,
+            "param_value": 5.1,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 5.0,
+            "param_value": 5.25,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 10.0,
+            "param_value": 5.5,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 15.0,
+            "param_value": 5.75,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 20.0,
+            "param_value": 6.0,
+            "shielding_s": 0.0,
+            "delta_s": 0.0
+          }
+        ]
+      }
+    ],
+    "FY3_M3": [
+      {
+        "parameter": "FY3飞行方向角 (°)",
+        "nominal": 90,
+        "base_shielding": 8.0,
+        "perturbations": [
+          {
+            "perturbation_pct": -20.0,
+            "param_value": 72.0,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -15.0,
+            "param_value": 76.5,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -10.0,
+            "param_value": 81.0,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -5.0,
+            "param_value": 85.5,
+            "shielding_s": 3.0,
+            "delta_s": -5.0
+          },
+          {
+            "perturbation_pct": -2.0,
+            "param_value": 88.2,
+            "shielding_s": 7.3,
+            "delta_s": -0.7
+          },
+          {
+            "perturbation_pct": 0.0,
+            "param_value": 90.0,
+            "shielding_s": 8.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 2.0,
+            "param_value": 91.8,
+            "shielding_s": 7.8,
+            "delta_s": -0.2
+          },
+          {
+            "perturbation_pct": 5.0,
+            "param_value": 94.5,
+            "shielding_s": 7.9,
+            "delta_s": -0.1
+          },
+          {
+            "perturbation_pct": 10.0,
+            "param_value": 99.0,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 15.0,
+            "param_value": 103.5,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 20.0,
+            "param_value": 108.0,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          }
+        ]
+      },
+      {
+        "parameter": "FY3飞行速度 (m/s)",
+        "nominal": 130,
+        "base_shielding": 8.0,
+        "perturbations": [
+          {
+            "perturbation_pct": -20.0,
+            "param_value": 104.0,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -15.0,
+            "param_value": 110.5,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -10.0,
+            "param_value": 117.0,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -5.0,
+            "param_value": 123.5,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -2.0,
+            "param_value": 127.4,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 0.0,
+            "param_value": 130.0,
+            "shielding_s": 8.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 2.0,
+            "param_value": 132.6,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 5.0,
+            "param_value": 136.5,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 7.7,
+            "param_value": 140,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 7.7,
+            "param_value": 140,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 7.7,
+            "param_value": 140,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          }
+        ]
+      },
+      {
+        "parameter": "FY3飞行时间 (s)",
+        "nominal": 22.0,
+        "base_shielding": 8.0,
+        "perturbations": [
+          {
+            "perturbation_pct": -20.0,
+            "param_value": 17.6,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -15.0,
+            "param_value": 18.7,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -10.0,
+            "param_value": 19.8,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -5.0,
+            "param_value": 20.9,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": -2.0,
+            "param_value": 21.56,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 0.0,
+            "param_value": 22.0,
+            "shielding_s": 8.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 2.0,
+            "param_value": 22.44,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 5.0,
+            "param_value": 23.1,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 10.0,
+            "param_value": 24.2,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 15.0,
+            "param_value": 25.3,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          },
+          {
+            "perturbation_pct": 20.0,
+            "param_value": 26.4,
+            "shielding_s": 0.0,
+            "delta_s": -8.0
+          }
+        ]
+      },
+      {
+        "parameter": "FY3起爆延时 (s)",
+        "nominal": 3.0,
+        "base_shielding": 8.0,
+        "perturbations": [
+          {
+            "perturbation_pct": -20.0,
+            "param_value": 2.4,
+            "shielding_s": 4.6,
+            "delta_s": -3.4
+          },
+          {
+            "perturbation_pct": -15.0,
+            "param_value": 2.55,
+            "shielding_s": 5.9,
+            "delta_s": -2.1
+          },
+          {
+            "perturbation_pct": -10.0,
+            "param_value": 2.7,
+            "shielding_s": 6.8,
+            "delta_s": -1.2
+          },
+          {
+            "perturbation_pct": -5.0,
+            "param_value": 2.85,
+            "shielding_s": 7.5,
+            "delta_s": -0.5
+          },
+          {
+            "perturbation_pct": -2.0,
+            "param_value": 2.94,
+            "shielding_s": 7.8,
+            "delta_s": -0.2
+          },
+          {
+            "perturbation_pct": 0.0,
+            "param_value": 3.0,
+            "shielding_s": 8.0,
+            "delta_s": 0.0
+          },
+          {
+            "perturbation_pct": 2.0,
+            "param_value": 3.06,
+            "shielding_s": 8.3,
+            "delta_s": 0.3
+          },
+          {
+            "perturbation_pct": 5.0,
+            "param_value": 3.15,
+            "shielding_s": 8.5,
+            "delta_s": 0.5
+          },
+          {
+            "perturbation_pct": 10.0,
+            "param_value": 3.3,
+            "shielding_s": 7.7,
+            "delta_s": -0.3
+          },
+          {
+            "perturbation_pct": 15.0,
+            "param_value": 3.45,
+            "shielding_s": 6.2,
+            "delta_s": -1.8
+          },
+          {
+            "perturbation_pct": 20.0,
+            "param_value": 3.6,
+            "shielding_s": 4.6,
+            "delta_s": -3.4
+          }
+        ]
+      }
+    ]
+  },
+  "summary": [
+    {
+      "scenario": "Q2 FY1→M1",
+      "parameter": "飞行方向角 (°)",
+      "nominal": 174,
+      "base_shielding_s": 4.9,
+      "max_sensitivity": "-20% -> -4.900s, -1% -> -0.200s"
+    },
+    {
+      "scenario": "Q2 FY1→M1",
+      "parameter": "飞行速度 (m/s)",
+      "nominal": 130,
+      "base_shielding_s": 4.9,
+      "max_sensitivity": "-20% -> -0.300s, -1% -> +0.000s"
+    },
+    {
+      "scenario": "Q2 FY1→M1",
+      "parameter": "投放延时 (s)",
+      "nominal": 0.5,
+      "base_shielding_s": 4.9,
+      "max_sensitivity": "-20% -> -0.300s, -2% -> +0.000s"
+    },
+    {
+      "scenario": "Q2 FY1→M1",
+      "parameter": "起爆延时 (s)",
+      "nominal": 2.0,
+      "base_shielding_s": 4.9,
+      "max_sensitivity": "+20% -> -2.100s, -2% -> +0.000s"
+    },
+    {
+      "scenario": "Q5 FY2_M2",
+      "parameter": "FY2飞行方向角 (°)",
+      "nominal": 240,
+      "base_shielding_s": 0.0,
+      "max_sensitivity": "-20% -> +0.000s, -2% -> +2.000s"
+    },
+    {
+      "scenario": "Q5 FY2_M2",
+      "parameter": "FY2飞行速度 (m/s)",
+      "nominal": 130,
+      "base_shielding_s": 0.0,
+      "max_sensitivity": "-20% -> +0.000s, -20% -> +0.000s"
+    },
+    {
+      "scenario": "Q5 FY2_M2",
+      "parameter": "FY2飞行时间 (s)",
+      "nominal": 9.0,
+      "base_shielding_s": 0.0,
+      "max_sensitivity": "-20% -> +0.000s, -10% -> +3.900s"
+    },
+    {
+      "scenario": "Q5 FY2_M2",
+      "parameter": "FY2起爆延时 (s)",
+      "nominal": 5.0,
+      "base_shielding_s": 0.0,
+      "max_sensitivity": "-20% -> +0.000s, -20% -> +0.000s"
+    },
+    {
+      "scenario": "Q5 FY3_M3",
+      "parameter": "FY3飞行方向角 (°)",
+      "nominal": 90,
+      "base_shielding_s": 8.0,
+      "max_sensitivity": "-20% -> -8.000s, +5% -> -0.100s"
+    },
+    {
+      "scenario": "Q5 FY3_M3",
+      "parameter": "FY3飞行速度 (m/s)",
+      "nominal": 130,
+      "base_shielding_s": 8.0,
+      "max_sensitivity": "-20% -> -8.000s, -20% -> -8.000s"
+    },
+    {
+      "scenario": "Q5 FY3_M3",
+      "parameter": "FY3飞行时间 (s)",
+      "nominal": 22.0,
+      "base_shielding_s": 8.0,
+      "max_sensitivity": "-20% -> -8.000s, -20% -> -8.000s"
+    },
+    {
+      "scenario": "Q5 FY3_M3",
+      "parameter": "FY3起爆延时 (s)",
+      "nominal": 3.0,
+      "base_shielding_s": 8.0,
+      "max_sensitivity": "-20% -> -3.400s, +5% -> +0.500s"
+    }
+  ]
+}

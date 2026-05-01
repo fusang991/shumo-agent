@@ -1,0 +1,75 @@
+{
+  "no_wind_baseline_s": 4.9,
+  "wind_results": [
+    {
+      "wind_name": "顺风(+x)",
+      "wind_vx": 5.0,
+      "wind_vy": 0.0,
+      "shielding_s": 4.4,
+      "delta_s": -0.5
+    },
+    {
+      "wind_name": "逆风(-x)",
+      "wind_vx": -5.0,
+      "wind_vy": 0.0,
+      "shielding_s": 5.0,
+      "delta_s": 0.1
+    },
+    {
+      "wind_name": "侧风+y",
+      "wind_vx": 0.0,
+      "wind_vy": 5.0,
+      "shielding_s": 2.4,
+      "delta_s": -2.5
+    },
+    {
+      "wind_name": "侧风-y",
+      "wind_vx": 0.0,
+      "wind_vy": -5.0,
+      "shielding_s": 0.0,
+      "delta_s": -4.9
+    },
+    {
+      "wind_name": "强顺风(+x)",
+      "wind_vx": 10.0,
+      "wind_vy": 0.0,
+      "shielding_s": 4.0,
+      "delta_s": -0.9
+    },
+    {
+      "wind_name": "强逆风(-x)",
+      "wind_vx": -10.0,
+      "wind_vy": 0.0,
+      "shielding_s": 5.1,
+      "delta_s": 0.2
+    },
+    {
+      "wind_name": "强侧风+y",
+      "wind_vx": 0.0,
+      "wind_vy": 10.0,
+      "shielding_s": 1.4,
+      "delta_s": -3.5
+    },
+    {
+      "wind_name": "强侧风-y",
+      "wind_vx": 0.0,
+      "wind_vy": -10.0,
+      "shielding_s": 0.0,
+      "delta_s": -4.9
+    },
+    {
+      "wind_name": "斜风",
+      "wind_vx": 3.0,
+      "wind_vy": 4.0,
+      "shielding_s": 2.7,
+      "delta_s": -2.2
+    },
+    {
+      "wind_name": "强斜风",
+      "wind_vx": 7.0,
+      "wind_vy": 7.0,
+      "shielding_s": 1.9,
+      "delta_s": -3.0
+    }
+  ]
+}

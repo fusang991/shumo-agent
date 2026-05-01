@@ -1,0 +1,83 @@
+\subsection{运动学模型}
+
+\textbf{无人机运动学：}无人机受领任务后瞬时调整飞行方向，以恒定速度 $v_d$ 等高度匀速直线飞行。记无人机初始位置为 $\boldsymbol{p}_d^{(0)} = (x_d^{(0)}, y_d^{(0)}, z_d^{(0)})$，飞行方向角为 $\theta$（以 $x$ 轴正向为 $0^\circ$，逆时针为正），则 $t$ 时刻无人机位置为：
+\begin{equation}
+\boldsymbol{p}_d(t) = \boldsymbol{p}_d^{(0)} + v_d t (\cos\theta, \sin\theta, 0)
+\end{equation}
+
+\textbf{烟幕弹运动学：}烟幕弹脱离无人机后仅受重力作用做自由落体运动。设投放时刻为 $t_0$，投放点位置为 $\boldsymbol{p}_d(t_0)$，起爆延时为 $\tau$，则起爆点位置为：
+\begin{equation}
+\boldsymbol{p}_b = \boldsymbol{p}_d(t_0) + \left(0, 0, -\frac{1}{2}g\tau^2\right)
+\end{equation}
+其中 $g = 9.8\ \text{m/s}^2$ 为重力加速度。
+
+\textbf{导弹运动学：}来袭导弹以速度 $v_m = 300\ \text{m/s}$ 沿直线匀速飞向假目标（坐标原点）。记导弹初始位置为 $\boldsymbol{p}_m^{(0)}$，则 $t$ 时刻导弹位置为：
+\begin{equation}
+\boldsymbol{p}_m(t) = \boldsymbol{p}_m^{(0)} + v_m t \cdot \frac{-\boldsymbol{p}_m^{(0)}}{\|\boldsymbol{p}_m^{(0)}\|}
+\end{equation}
+
+\subsection{烟幕云团演化模型}
+
+烟幕干扰弹起爆后瞬时形成半径为 $R_s = 10\ \text{m}$ 的球形烟幕云团，以 $v_s = 3\ \text{m/s}$ 的速度匀速下沉。设起爆时刻为 $t_b$，起爆点位置为 $\boldsymbol{p}_b$，则 $t \geq t_b$ 时刻烟幕球心位置为：
+\begin{equation}
+\boldsymbol{p}_s(t) = \boldsymbol{p}_b + (0, 0, -v_s(t - t_b))
+\end{equation}
+烟幕有效时间为 $T_s = 20\ \text{s}$，即 $t \in [t_b, t_b + T_s]$。
+
+\subsection{视线遮蔽模型}
+
+定义烟幕对真目标的有效遮蔽：若从导弹当前位置 $\boldsymbol{p}_m(t)$ 到真目标上任意一点 $\boldsymbol{p}_t$ 的视线线段与烟幕云团球体相交，则该时刻称为有效遮蔽时刻。
+
+真目标为底面半径 $R_t = 7\ \text{m}$、高 $H_t = 10\ \text{m}$ 的圆柱体，底面圆心位于 $(0, 200, 0)$。对目标表面进行多点采样（底面中心、顶面中心以及底顶圆周各 8 个均匀分布点），若任意采样点的视线与烟幕球心距离不超过 $R_s$，则判定为遮蔽有效：
+\begin{equation}
+\min_{\boldsymbol{p}_t \in \mathcal{T}} \min_{\boldsymbol{p}_s \in \mathcal{S}(t)} \frac{\|(\boldsymbol{p}_s - \boldsymbol{p}_m) \times (\boldsymbol{p}_t - \boldsymbol{p}_m)\|}{\|\boldsymbol{p}_t - \boldsymbol{p}_m\|} \leq R_s
+\end{equation}
+其中 $\mathcal{T}$ 为目标采样点集，$\mathcal{S}(t)$ 为 $t$ 时刻各烟幕球心位置集。
+
+总有效遮蔽时长定义为导弹飞行过程中所有有效遮蔽时刻的累加（不连续遮蔽允许）：
+\begin{equation}
+D = \int_0^{T_m} \mathbb{I}_{\text{shielded}}(t)\,dt
+\end{equation}
+其中 $T_m$ 为导弹总飞行时间，$\mathbb{I}_{\text{shielded}}$ 为遮蔽判定指示函数。
+
+\subsection{问题 1：给定参数下的遮蔽计算}
+
+问题 1 各参数已给定：无人机 FY1 朝向假目标（飞行方向角 $\theta = 180^\circ$），速度 $v_d = 120\ \text{m/s}$，受领任务 $t_{\text{drop}} = 1.5\ \text{s}$ 后投放，投放后 $t_{\text{burst}} = 3.6\ \text{s}$ 起爆。代入运动学方程直接计算：
+\begin{equation}
+\begin{aligned}
+\boldsymbol{p}_{\text{drop}} &= \boldsymbol{p}_{\text{FY1}}^{(0)} + v_d t_{\text{drop}}(\cos 180^\circ, \sin 180^\circ, 0) \\
+\boldsymbol{p}_{\text{burst}} &= \boldsymbol{p}_{\text{drop}} + (0, 0, -\frac{1}{2}g t_{\text{burst}}^2)
+\end{aligned}
+\end{equation}
+
+结果分析发现，烟幕起爆点位于 $(17620.0, 0, 1736.5)$，$M_1$ 导弹从 $(20000, 0, 2000)$ 飞向假目标，而真目标位于 $(0, 200, 0)$。烟幕云团在 $y=0$ 平面形成，但导弹-真目标视线在烟幕起爆点处的 $y$ 坐标约为 9.6 m，$z$ 坐标约为 1762 m，与烟幕球心距离约 27.0 m，超出 $R_s = 10\ \text{m}$，因此有效遮蔽时长为 0.00 s。
+
+\subsection{问题 2：单弹优化模型}
+
+建立单目标优化模型：
+\begin{equation}
+\begin{aligned}
+\max_{\theta, v_d, t_{\text{drop}}, t_{\text{burst}}} \quad & D(\theta, v_d, t_{\text{drop}}, t_{\text{burst}}) \\
+\text{s.t.} \quad & \theta \in [0^\circ, 360^\circ) \\
+& v_d \in [70, 140]\ \text{m/s} \\
+& t_{\text{drop}} \geq 0 \\
+& t_{\text{burst}} > 0 \\
+& z_{\text{burst}} \geq 0
+\end{aligned}
+\end{equation}
+
+采用两阶段优化策略：第一阶段在粗网格上全局扫描（角度步长 $15^\circ$，速度步长 10 m/s，投放延时步长 2 s，起爆延时步长 2 s），第二阶段在最优解附近精细搜索。最优参数为：$\theta = 174^\circ$（略偏向正 $y$ 方向以获得微小 $y$ 向偏移）、$v_d = 130\ \text{m/s}$、$t_{\text{drop}} = 0.5\ \text{s}$、$t_{\text{burst}} = 2.0\ \text{s}$，有效遮蔽时长 4.85 s。
+
+\subsection{问题 3--5：多弹多机协同模型}
+
+\textbf{同机多弹约束：}同架无人机相邻两次投放间隔 $\Delta t \geq 1\ \text{s}$。第 $j$ 枚烟幕弹的投放时刻满足：
+\begin{equation}
+t_{\text{drop}}^{(j+1)} \geq t_{\text{drop}}^{(j)} + 1, \quad j = 1, 2
+\end{equation}
+
+\textbf{多机协同：}不同无人机可独立选择飞行参数，共同贡献遮蔽效果。总有效遮蔽时长为所有烟幕弹联合作用的结果：
+\begin{equation}
+D_{\text{total}} = \int_0^{\max T_m} \mathbb{I}_{\text{any shielded}}(t)\,dt
+\end{equation}
+
+\textbf{求解策略：}先对每架无人机-导弹对进行单目标优化获取最优参数组合，再依据初始位置匹配关系（FY1$\to$M1、FY2$\to$M2、FY3$\to$M3）进行全局分配。对于偏离导弹-目标视线较远的无人机（FY4、FY5），通过延长飞行时间调整 $y$ 向位置，评估其遮蔽贡献。

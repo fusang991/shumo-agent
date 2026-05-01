@@ -1,0 +1,55 @@
+{
+  "problem": 3,
+  "drone": "FY1",
+  "target": "M1",
+  "flight_angle_deg": 174.0,
+  "flight_speed_m_s": 130.0,
+  "bombs": [
+    {
+      "number": 1,
+      "deploy_time_s": 0.5,
+      "burst_delay_s": 2.0,
+      "drop_pos": [
+        17735.36,
+        6.79,
+        1800.0
+      ],
+      "burst_pos": [
+        17735.36,
+        6.79,
+        1780.4
+      ]
+    },
+    {
+      "number": 2,
+      "deploy_time_s": 1.5,
+      "burst_delay_s": 2.0,
+      "drop_pos": [
+        17606.07,
+        20.38,
+        1800.0
+      ],
+      "burst_pos": [
+        17606.07,
+        20.38,
+        1780.4
+      ]
+    },
+    {
+      "number": 3,
+      "deploy_time_s": 2.5,
+      "burst_delay_s": 2.0,
+      "drop_pos": [
+        17476.78,
+        33.97,
+        1800.0
+      ],
+      "burst_pos": [
+        17476.78,
+        33.97,
+        1780.4
+      ]
+    }
+  ],
+  "total_shielding_time_s": 4.5
+}

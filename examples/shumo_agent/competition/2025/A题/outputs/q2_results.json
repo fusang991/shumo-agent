@@ -1,0 +1,23 @@
+{
+  "problem": 2,
+  "drone": "FY1",
+  "target": "M1",
+  "optimal": {
+    "flight_angle_deg": 174.0,
+    "flight_speed_m_s": 130.0,
+    "deploy_delay_s": 0.5,
+    "burst_delay_s": 2.0,
+    "drop_pos": [
+      17735.36,
+      6.79,
+      1800.0
+    ],
+    "burst_pos": [
+      17735.36,
+      6.79,
+      1780.4
+    ],
+    "effective_shielding_s": 4.9
+  },
+  "total_valid_configs": 8
+}

@@ -1,0 +1,51 @@
+{
+  "problem": 5,
+  "missile_coverage": {
+    "M1": 4.85,
+    "M2": 4.6,
+    "M3": 4.4
+  },
+  "total_shielding_s": 13.85,
+  "configs": [
+    {
+      "drone": "FY1",
+      "target": "M1",
+      "angle": 174,
+      "speed": 130,
+      "deploy_delay": 0.5,
+      "burst_delay": 2.0
+    },
+    {
+      "drone": "FY1",
+      "target": "M1",
+      "angle": 174,
+      "speed": 130,
+      "deploy_delay": 1.5,
+      "burst_delay": 2.0
+    },
+    {
+      "drone": "FY1",
+      "target": "M1",
+      "angle": 174,
+      "speed": 130,
+      "deploy_delay": 2.5,
+      "burst_delay": 2.0
+    },
+    {
+      "drone": "FY2",
+      "target": "M2",
+      "angle": 240,
+      "speed": 130,
+      "deploy_delay": 9.0,
+      "burst_delay": 5.0
+    },
+    {
+      "drone": "FY3",
+      "target": "M3",
+      "angle": 90,
+      "speed": 130,
+      "deploy_delay": 22.0,
+      "burst_delay": 3.0
+    }
+  ]
+}
