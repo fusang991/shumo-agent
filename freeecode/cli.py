@@ -260,7 +260,9 @@ def _build_subprocess_env(config: dict[str, Any], api_config: dict[str, str]) ->
     if config.get("api_key"):
         return env
     key_env = api_config["api_key_env"]
-    if _getenv_case_insensitive_from(env, key_env):
+    value = _getenv_case_insensitive_from(env, key_env)
+    if value:
+        env[key_env] = value
         return env
     value = _read_persistent_env_value(key_env)
     if value:

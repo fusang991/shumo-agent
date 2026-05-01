@@ -60,7 +60,7 @@ function buildEnv(config) {
 
   if (config.apiKeyEnv) {
     const apiKeyEnvName = String(config.apiKeyEnv)
-    const apiKeyFromEnv = env[apiKeyEnvName]
+    const apiKeyFromEnv = getEnvCaseInsensitive(env, apiKeyEnvName)
     if (apiKeyFromEnv) env.ANTHROPIC_API_KEY = apiKeyFromEnv
   }
   if (config.apiKey) env.ANTHROPIC_API_KEY = String(config.apiKey)
@@ -71,6 +71,15 @@ function buildEnv(config) {
   }
 
   return env
+}
+
+function getEnvCaseInsensitive(env, name) {
+  if (env[name]) return env[name]
+  const target = String(name).toLowerCase()
+  for (const [key, value] of Object.entries(env)) {
+    if (key.toLowerCase() === target && value) return value
+  }
+  return undefined
 }
 
 runSetupIfNeeded()
