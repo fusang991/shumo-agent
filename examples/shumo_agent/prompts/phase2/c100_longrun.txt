@@ -37,6 +37,25 @@
 - 每次验证必须输出机器可读结果，建议写入 `competition/2025/C题/outputs/c100_longrun/scoreboard.json` 或同目录分轮 JSON。
 - 如果发现旧结论基于错误假设，必须明确标记旧结论不可作为最终答案，不要为了保持连续性而掩盖错误。
 
+自动评分门禁要求：
+- 必须维护 `competition/2025/C题/outputs/c100_longrun/scoreboard.json`，并且每 5 轮至少更新一次。
+- 每次阶段性裁判必须同时生成一个分轮评分文件，例如 `score_round_005.json`、`score_round_010.json`。
+- `scoreboard.json` 至少包含以下机器可读字段：
+  - `round`: 当前轮次。
+  - `questions.q1_has_json`、`questions.q2_has_json`、`questions.q3_has_json`、`questions.q4_has_json`、`questions.q5_has_json`: Q1-Q5 是否都有结构化 JSON 结果；若 C 题题问不是 Q1-Q5，也必须映射为 `q1` 到 `qN` 并说明映射。
+  - `comparisons.has_old_new_comparison`: 是否有新旧结果对比；若没有旧结果，必须有 baseline 与 current 对比。
+  - `model_selection.model_hypothesis_count`: 已比较的模型假设数量，必须 >= 2 才能通过。
+  - `verification.has_independent_verifier`: 是否有独立验证脚本，且该脚本不能只是调用主求解器后复述结果。
+  - `consistency.xlsx_json_consistent`: xlsx 结果是否和 JSON 结果一致；未生成 xlsx 时必须标为 `not_applicable` 并说明原因。
+  - `consistency.paper_json_consistent`: paper/tex/pdf 中的关键数值是否和 JSON 一致；未进入论文阶段时必须标为 `not_applicable` 并说明原因。
+  - `claims.unproven_optimal_or_infeasible_claims`: 是否存在“最优”“不可行”“显著优于”等结论但没有搜索范围、候选数量或反例验证支撑；必须列出原文位置。
+  - `search.search_ranges_recorded`: 是否记录搜索范围。
+  - `search.candidate_count_recorded`: 是否记录候选方案数量。
+  - `gate_passed`: 本阶段是否通过评分门禁。
+  - `blocking_issues`: 未通过时的阻塞问题列表。
+- 如果 `gate_passed=false`，本阶段裁判必须明确否决当前阶段完成状态，并把下一轮优先任务设为修复阻塞问题。
+- 不允许用“文件存在”替代上述字段；每个通过项必须附带证据路径、关键数值或检查摘要。
+
 模型选择记录要求：
 - 必须维护 `competition/2025/C题/MODEL_SELECTION.md`。
 - 该文件至少包含：
