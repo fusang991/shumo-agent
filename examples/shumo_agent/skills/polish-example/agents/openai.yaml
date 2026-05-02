@@ -1,0 +1,4 @@
+interface:
+  display_name: "Polish Example"
+  short_description: "Improve paper prose with before-analysis-after examples"
+  default_prompt: "Polish paper language by showing each issue, a brief analysis, and an improved version."
