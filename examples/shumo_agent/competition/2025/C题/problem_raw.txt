@@ -1,0 +1,112 @@
+2025 
+""
+C  NIPT 
+NIPTNon-invasive Prenatal Test DNA   21 18  13 " DNA """NIPT   XY XX 10 ~25   Y  4% X   NIPT  12 1327  28 
+ Y BMI BMI [20,28)[28,32)[32,36)[36,40)40  NIPT  BMI  NIPT BMI   NIPT 
+ NIPT   BMI NIPT   
+ 1  Y  BMI  
+ 2  BMI  Y   4% BMI  BMI  NIPT 
+ 3  Y ()  Y  4% BMI  NIPT 
+ 4  Y  21 18  13 AB  X  Z GC BMI 
+
+ 1 
+
+
+
+
+
+
+
+
+
+A 
+
+Q 13  Z 
+
+B 
+
+R 18  Z 
+
+C 
+
+S 21  Z 
+
+D 
+
+T X  Z 
+
+E 
+
+U Y  Z 
+
+F 
+
+V Y  Y  DNA 
+
+
+
+G IVF 
+
+W X 
+
+
+
+
+
+H 
+
+X 13  GC 
+
+I 
+
+Y 18  GC 
+
+J +
+
+Z 21  GC 
+
+K  BMI 
+
+AA 
+
+L 
+
+AB  13 18 21 
+
+
+
+M 
+
+AC 
+
+N 
+
+AD 
+
+O 
+
+AE 
+
+P GC  G C 
+
+ GC 
+
+ 40% ~ 60%GC 
+
+
+
+ 2 Z Z-score
+
+Z Z-score
+
+ -   = 
+
+ X  
+
+ NIPT  Z 
+
+
+
+
+
+

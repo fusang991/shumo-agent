@@ -1,0 +1,141 @@
+{
+  "round": 4,
+  "n_women": 260,
+  "方案A_CART": {
+    "best_depth": 2,
+    "thresholds": [
+      29.0,
+      37.1,
+      39.2
+    ],
+    "groups": [
+      {
+        "bmi_range": "[20.7, 29.0)",
+        "bmi_low": 20.703125,
+        "bmi_high": 29.0,
+        "n": 16,
+        "target_median": 13.142857142857142,
+        "target_mean": 14.171141945184647,
+        "target_std": 2.3501681782281616,
+        "avg_risk": 1.875,
+        "recommended_nipt_week": 13.1
+      },
+      {
+        "bmi_range": "[29.0, 37.1)",
+        "bmi_low": 29.0,
+        "bmi_high": 37.1,
+        "n": 223,
+        "target_median": 12.714285714285714,
+        "target_mean": 12.922849185036602,
+        "target_std": 1.49202297945223,
+        "avg_risk": 1.757847533632287,
+        "recommended_nipt_week": 12.7
+      },
+      {
+        "bmi_range": "[37.1, 39.2)",
+        "bmi_low": 37.1,
+        "bmi_high": 39.2,
+        "n": 11,
+        "target_median": 13.571428571428571,
+        "target_mean": 15.306825821010086,
+        "target_std": 3.875771925150553,
+        "avg_risk": 1.9090909090909092,
+        "recommended_nipt_week": 13.6
+      },
+      {
+        "bmi_range": "[39.2, 46.7)",
+        "bmi_low": 39.2,
+        "bmi_high": 46.71428571,
+        "n": 10,
+        "target_median": 14.601165637573331,
+        "target_mean": 15.85401020446098,
+        "target_std": 3.840316327082427,
+        "avg_risk": 1.9,
+        "recommended_nipt_week": 14.6
+      }
+    ],
+    "avg_risk": 1.8604846106807988
+  },
+  "方案B_临床分组": {
+    "groups": [
+      {
+        "bmi_range": "[24.0, 28.0)",
+        "bmi_low": 24.0,
+        "bmi_high": 28.0,
+        "n": 3,
+        "target_median": 13.0,
+        "target_mean": 14.222103713515176,
+        "target_std": 2.360488472540613,
+        "avg_risk": 2.0,
+        "recommended_nipt_week": 13.0
+      },
+      {
+        "bmi_range": "[28.0, 32.0)",
+        "bmi_low": 28.0,
+        "bmi_high": 32.0,
+        "n": 119,
+        "target_median": 12.714285714285714,
+        "target_mean": 13.012469674846932,
+        "target_std": 1.7743627510221593,
+        "avg_risk": 1.73109243697479,
+        "recommended_nipt_week": 12.7
+      },
+      {
+        "bmi_range": "[32.0, 36.0)",
+        "bmi_low": 32.0,
+        "bmi_high": 36.0,
+        "n": 104,
+        "target_median": 12.714285714285714,
+        "target_mean": 12.903341864013385,
+        "target_std": 1.3049847159379107,
+        "avg_risk": 1.7692307692307692,
+        "recommended_nipt_week": 12.7
+      },
+      {
+        "bmi_range": "[36.0, 40.0)",
+        "bmi_low": 36.0,
+        "bmi_high": 40.0,
+        "n": 26,
+        "target_median": 13.5,
+        "target_mean": 14.227312539272088,
+        "target_std": 2.874903807470233,
+        "avg_risk": 1.9615384615384615,
+        "recommended_nipt_week": 13.5
+      },
+      {
+        "bmi_range": "[40.0, 46.7)",
+        "bmi_low": 40.0,
+        "bmi_high": 46.71428571,
+        "n": 7,
+        "target_median": 15.67702672509233,
+        "target_mean": 16.601758010268213,
+        "target_std": 4.334906805774618,
+        "avg_risk": 1.8571428571428572,
+        "recommended_nipt_week": 15.7
+      }
+    ],
+    "avg_risk": 1.8638009049773756
+  },
+  "noise_analysis": {
+    "no_error": {
+      "median_weeks": 12.815317047395915,
+      "mean_risk": 1.7769230769230768,
+      "attainment_rate": 1.0
+    },
+    "pct_5": {
+      "median_weeks": 12.729345650502047,
+      "mean_risk": 1.776061776061776,
+      "attainment_rate": 0.9961538461538462
+    },
+    "pct_10": {
+      "median_weeks": 12.857142857142858,
+      "mean_risk": 1.773076923076923,
+      "attainment_rate": 1.0
+    },
+    "pct_20": {
+      "median_weeks": 12.857142857142858,
+      "mean_risk": 1.7683397683397684,
+      "attainment_rate": 0.9961538461538462
+    }
+  }
+}

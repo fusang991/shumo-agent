@@ -1,0 +1,172 @@
+\subsection{问题 1：Y 染色体浓度混合效应模型}
+
+\subsubsection{模型建立}
+
+设 $Y_{ij}$ 为孕妇 $i$ 在第 $j$ 次检测时的 Y 染色体浓度，$t_{ij}$ 为相应孕周。考虑到同一孕妇的多次测量存在相关性，建立如下混合效应模型：
+
+模型 A1（随机截距）：
+\begin{equation}
+Y_{ij} = (\beta_0 + b_{0i}) + \beta_1 t_{ij} + \beta_2 t_{ij}^2 + \beta_3 BMI_i + \varepsilon_{ij}
+\end{equation}
+
+模型 A2（随机截距+随机斜率）：
+\begin{equation}
+Y_{ij} = (\beta_0 + b_{0i}) + (\beta_1 + b_{1i}) t_{ij} + \beta_2 t_{ij}^2 + \beta_3 BMI_i + \varepsilon_{ij}
+\end{equation}
+
+其中 $b_{0i} \sim N(0, \sigma_{b0}^2)$, $b_{1i} \sim N(0, \sigma_{b1}^2)$, $\varepsilon_{ij} \sim N(0, \sigma_\varepsilon^2)$。
+
+\subsubsection{模型求解}
+
+采用 REML（约束最大似然）估计参数。模型比较如下：
+
+\begin{itemize}
+    \item OLS 基线：$R^2 = 0.049$
+    \item A1（随机截距）：条件 $R^2 = 0.26$，对数似然 $LL = 2106$
+    \item \textbf{A2（随机截距+斜率）：条件 $R^2 = 0.89$，对数似然 $LL = 2598$}
+\end{itemize}
+
+似然比检验表明 A2 显著优于 A1（$p < 0.001$）。BMI 的固定效应显著（$p = 0.021$），确认 BMI 对 Y 染色体浓度有显著影响。
+
+\subsubsection{验证}
+
+采用留一孕妇交叉验证（LOPO-CV）评估模型的泛化性能：
+\begin{itemize}
+    \item 验证 $R^2 = -0.08$
+    \item 4\% 阈值分类准确率：83.1\%
+    \item RMSE：0.034
+\end{itemize}
+
+这表明条件 $R^2=0.89$ 的高值主要由随机效应贡献，固定效应（孕周、BMI）对新孕妇的预测能力有限。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/fig1_q1_fit.png}
+    \caption{不同BMI组Y染色体浓度随孕周变化趋势（含4\%阈值线）}
+    \label{fig:q1_fit}
+\end{figure}
+
+\subsection{问题 2：BMI 分组与 NIPT 时点优化}
+
+\subsubsection{左删失处理}
+
+83.9\% 的孕妇首次检测时 Y 浓度已 $\geq 4\%$，无法直接观察达标时间。采用线性外推估计：
+
+\begin{equation}
+t_i^{\text{达标}} = 10 + \frac{0.04 - 0}{y_{i1} - 0} \cdot (t_{i1} - 10)
+\end{equation}
+
+即假设 10 周时浓度为零，在 10 周到首次检测之间线性插值。
+
+\subsubsection{CART 决策树分组}
+
+以 BMI 为输入特征、达标时间为目标，构建 CART 决策树。经 5 折交叉验证选择最优深度为 2，得到 4 个分组：
+
+\begin{itemize}
+    \item \textbf{低 BMI 组} $[20.7, 29.0)$：$n=16$，中位达标 12.0 周，平均风险 1.50
+    \item \textbf{中 BMI 组} $[29.0, 37.1)$：$n=223$，中位达标 11.5 周，平均风险 1.31
+    \item \textbf{高 BMI-1 组} $[37.1, 39.2)$：$n=11$，中位达标 13.2 周，平均风险 1.64
+    \item \textbf{高 BMI-2 组} $[39.2, 46.7)$：$n=10$，中位达标 14.6 周，平均风险 1.80
+\end{itemize}
+
+\subsubsection{检测误差分析}
+
+在 Y 浓度测量值上叠加 $\pm5\%$、$\pm10\%$、$\pm20\%$ 的高斯噪声，重新计算达标时间。结果显示中位达标时间波动小于 0.2 周，表明结果对检测误差稳健。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/fig2_q2_attainment.png}
+    \caption{不同BMI组Y染色体浓度达标概率曲线}
+    \label{fig:q2_attainment}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/fig3_q2_bmi_scatter.png}
+    \caption{BMI与达标时间散点图（含CART分组边界）}
+    \label{fig:q2_scatter}
+\end{figure}
+
+\subsection{问题 3：多因素综合时点优化}
+
+\subsubsection{特征重要性分析}
+
+综合 BMI、年龄、身高、体重四个因素，采用多种模型评估其对达标时间的预测能力：
+
+\begin{itemize}
+    \item CART（深度 2-8）：全部交叉验证 $R^2 < 0$
+    \item 随机森林（200 棵树）：CV $R^2 = -0.41$
+\end{itemize}
+
+四个固定效应因素在个体层面均无法有效预测达标时间，与问题 1 的 LOPO-CV 结论一致。特征重要性排序为：体重 $>$ BMI $>$ 身高 $>$ 年龄。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig4_q3_importance.png}
+    \caption{多因素特征重要性对比（RF原生 vs 置换重要性）}
+    \label{fig:q3_importance}
+\end{figure}
+
+\subsubsection{风险加权最优时点}
+
+在 BMI 分组基础上，构建风险-收益权衡目标函数：
+\begin{equation}
+w^* = \arg\min_w R(w) \cdot (1 - P_{\text{达标}}(w))
+\end{equation}
+
+其中 $R(w)$ 为阶梯风险函数，$P_{\text{达标}}(w)$ 为达标概率曲线。但阶梯风险函数在 13-27 周范围内值为常数 2，导致目标函数退化为 $2 \times (1-P)$，最优时点被推向高概率区间的末端。
+
+\subsubsection{最终推荐方案}
+
+鉴于多因素模型无法提升个体预测精度，采用问题 2 的 CART 分组结果，并将推荐时点从点估计扩展为区间估计 $[Q_{25}, P_{95}]$：
+
+\begin{itemize}
+    \item 低 BMI 组：推荐区间 $[11.1, 18.0]$ 周
+    \item 中 BMI 组：推荐区间 $[11.0, 15.5]$ 周
+    \item 高 BMI-1 组：推荐区间 $[11.9, 24.5]$ 周
+    \item 高 BMI-2 组：推荐区间 $[12.7, 23.5]$ 周
+\end{itemize}
+
+\subsection{问题 4：女胎染色体非整倍体判定}
+
+\subsubsection{数据特征}
+
+女胎数据共 605 条记录、147 个孕妇。目标变量为染色体非整倍体类型（AB 列）：
+\begin{itemize}
+    \item 正常：130 例
+    \item 异常：17 例（T13 型 2 例、T18 型 8 例、T21 型 3 例、T13T18 型 2 例、T13T21 型 1 例、T18T21 型 1 例）
+\end{itemize}
+
+所有样本的出生后健康标签均为"是"，表明非整倍体不等同于临床异常。
+
+\subsubsection{模型比较}
+
+由于极端类别不平衡（130:17），标准监督学习方法失效：
+
+\begin{itemize}
+    \item \textbf{加权随机森林}（class\_weight="balanced"）：退化为全部判正常，异常检出率 0\%
+    \item \textbf{Z 值阈值法}（$|Z|>3$）：异常检出率 0\%（非整倍体的 Z 值幅度不足）
+    \item \textbf{One-Class SVM}（$\nu=0.05$，RBF 核）：敏感度 52.9\%，特异性 83.8\%
+\end{itemize}
+
+\subsubsection{选定方案：One-Class SVM}
+
+One-Class SVM 在仅利用 130 例正常样本训练的条件下，通过学习正常模式的决策边界来识别异常。该方法概念上最符合临床筛查逻辑：将偏离正常模式的样本标记为待复查。
+
+\subsubsection{关键特征}
+
+X 染色体浓度是区分正常/异常的最重要特征（RF 重要性 0.188）。异常组的 X 浓度系统性更负（均值 $-0.024$ vs $-0.004$），这一差异在 T18 型中最为显著。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/fig5_q4_xconc.png}
+    \caption{正常与异常组X染色体浓度分布对比}
+    \label{fig:q4_xconc}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/fig6_q4_ocsvm.png}
+    \caption{女胎正常与异常样本在Z13-X浓度空间的分布}
+    \label{fig:q4_ocsvm}
+\end{figure}

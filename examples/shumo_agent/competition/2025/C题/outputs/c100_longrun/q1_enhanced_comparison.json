@@ -1,0 +1,44 @@
+{
+  "round": 2,
+  "n_samples": 1081,
+  "n_individuals": 267,
+  "models": {
+    "A1_随机截距": {
+      "log_likelihood": 2513.255504527535,
+      "aic": NaN,
+      "bic": NaN,
+      "n_fe_params": 4,
+      "converged": true
+    },
+    "A2_随机斜率": {
+      "log_likelihood": 2598.088796603505,
+      "aic": NaN,
+      "bic": NaN,
+      "n_fe_params": 4,
+      "converged": true
+    },
+    "C_分段线性": {
+      "log_likelihood": 2516.4866044795444,
+      "aic": NaN,
+      "bic": NaN,
+      "n_fe_params": 6,
+      "converged": true
+    }
+  },
+  "best_model": "A2_随机斜率",
+  "conditional_r2": 0.8898557043683475,
+  "coefficients_a2": {
+    "Intercept": 0.009678966742612765,
+    "wk_c": -0.0047401044969556175,
+    "bmi_c": -0.0012559867665059724,
+    "wk2": 0.0002313225550440496
+  },
+  "coefficients_c": {
+    "Intercept": 0.03518153739380058,
+    "wk": 0.0024133751324976385,
+    "wk_gt_12": 0.0005244114389362257,
+    "wk_gt_16": -0.0020635126931640583,
+    "wk_gt_20": 0.005384677456578775,
+    "bmi_c": -0.0014963076392033989
+  }
+}

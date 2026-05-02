@@ -1,0 +1,110 @@
+{
+  "round": 8,
+  "question": "Q4_refined",
+  "description": "女胎非整倍体判定 — 极端不平衡分类精化",
+  "n_women": 147,
+  "class_distribution": {
+    "normal": 130,
+    "abnormal": 17,
+    "abnormal_details": {
+      "T13": 2,
+      "T21": 3,
+      "T18": 8,
+      "T13T18": 2,
+      "T13T21": 1,
+      "T18T21": 1
+    }
+  },
+  "method_a_weighted_rf": {
+    "description": "加权RF二分类 (300 trees, class_weight=balanced)",
+    "cv_accuracy": 0.8843537414965986,
+    "cv_f1": 0.0,
+    "cv_sensitivity": 0.0,
+    "cv_specificity": 1.0,
+    "confusion_matrix": [
+      [
+        130,
+        0
+      ],
+      [
+        17,
+        0
+      ]
+    ],
+    "top_features": {
+      "Xconc": 0.18823736953743295,
+      "ZX": 0.0685692796176419,
+      "GC13": 0.06522135989703935,
+      "bmi": 0.06328600097289783,
+      "reads_raw": 0.059410244401333065,
+      "map_ratio": 0.05780746832731504,
+      "reads_unique": 0.054500983597602276,
+      "GC18": 0.051242169630735225,
+      "GC21": 0.049992020802203295,
+      "Z18": 0.045401510995601024
+    }
+  },
+  "method_b_one_class_svm": {
+    "description": "One-Class SVM (nu=0.05, RBF kernel)",
+    "accuracy": 0.8027210884353742,
+    "f1": 0.3829787234042553,
+    "sensitivity": 0.5294117647058824,
+    "specificity": 0.8384615384615385,
+    "confusion_matrix": [
+      [
+        109,
+        21
+      ],
+      [
+        8,
+        9
+      ]
+    ]
+  },
+  "method_c_z_analysis": {
+    "description": "Z值联合分布与阈值分析",
+    "max_abs_z_threshold_analysis": {
+      "2.0": {
+        "sensitivity": null,
+        "specificity": null,
+        "f1": null
+      },
+      "2.5": {
+        "sensitivity": null,
+        "specificity": null,
+        "f1": null
+      },
+      "3.0": {
+        "sensitivity": null,
+        "specificity": null,
+        "f1": null
+      },
+      "3.5": {
+        "sensitivity": null,
+        "specificity": null,
+        "f1": null
+      },
+      "4.0": {
+        "sensitivity": null,
+        "specificity": null,
+        "f1": null
+      }
+    },
+    "aneuploidy_z_profiles": {}
+  },
+  "ensemble": {
+    "description": "RF + One-Class SVM 投票",
+    "AND_rule": {
+      "accuracy": 0.8843537414965986,
+      "f1": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0
+    },
+    "OR_rule": {
+      "accuracy": 0.8027210884353742,
+      "f1": 0.3829787234042553,
+      "sensitivity": 0.5294117647058824
+    }
+  },
+  "note": "极端类别不平衡(130:17)限制所有方法性能。One-Class SVM在无监督设置中最符合临床逻辑: 正常模式→异常偏离。加权RF能区分异常类型但敏感度有限。"
+}

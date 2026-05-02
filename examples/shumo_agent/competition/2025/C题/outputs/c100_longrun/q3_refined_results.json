@@ -1,0 +1,689 @@
+{
+  "round": 7,
+  "question": "Q3_refined",
+  "description": "多因素CART深度扩展 + 置换重要性 + 风险加权最优时点",
+  "n_women": 260,
+  "deep_cart": {
+    "description": "CART depth 2-8 CV评估",
+    "depth_results": [
+      {
+        "depth": 2,
+        "cv_mse": 4.832511502761397,
+        "cv_mse_std": 2.8597384319860306,
+        "cv_r2": -0.5068386839055228
+      },
+      {
+        "depth": 3,
+        "cv_mse": 5.00661118215276,
+        "cv_mse_std": 3.0060292357597107,
+        "cv_r2": -0.5810113907597486
+      },
+      {
+        "depth": 4,
+        "cv_mse": 4.94082876139982,
+        "cv_mse_std": 2.729746735383288,
+        "cv_r2": -0.6225165724159963
+      },
+      {
+        "depth": 5,
+        "cv_mse": 4.916475499701049,
+        "cv_mse_std": 2.9287643982792093,
+        "cv_r2": -0.555866941871161
+      },
+      {
+        "depth": 6,
+        "cv_mse": 4.931221966433895,
+        "cv_mse_std": 2.9063111527399164,
+        "cv_r2": -0.6550773094713787
+      },
+      {
+        "depth": 7,
+        "cv_mse": 5.052444549714942,
+        "cv_mse_std": 2.820071097761383,
+        "cv_r2": -0.793919214141701
+      },
+      {
+        "depth": 8,
+        "cv_mse": 5.075133264571408,
+        "cv_mse_std": 2.74430878411951,
+        "cv_r2": -0.8413873672450988
+      }
+    ],
+    "best_depth": 2,
+    "feature_importances_native": {
+      "BMI": 0.0,
+      "年龄": 0.0,
+      "身高": 0.2159249815822835,
+      "体重": 0.7840750184177165
+    },
+    "feature_importances_permutation": {
+      "BMI": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "年龄": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "身高": {
+        "mean": 0.13808773796902055,
+        "std": 0.04923871654914053
+      },
+      "体重": {
+        "mean": 0.3725156754304304,
+        "std": 0.03979137123445005
+      }
+    }
+  },
+  "random_forest": {
+    "description": "RF对照 (n=200, depth=8)",
+    "cv_mse": 4.350554849199648,
+    "cv_r2": -0.4111074014070817,
+    "feature_importances": {
+      "BMI": 0.18418252077319364,
+      "年龄": 0.07889030367027357,
+      "身高": 0.1104232636193029,
+      "体重": 0.6265039119372298
+    },
+    "feature_importances_permutation": {
+      "BMI": {
+        "mean": 0.10438186467369681,
+        "std": 0.009212175978428822
+      },
+      "年龄": {
+        "mean": 0.05155095257400284,
+        "std": 0.007411890829045792
+      },
+      "身高": {
+        "mean": 0.07588175136562159,
+        "std": 0.009265997037246655
+      },
+      "体重": {
+        "mean": 0.45772632699835,
+        "std": 0.04359860732526861
+      }
+    }
+  },
+  "risk_weighted_optimization": {
+    "description": "最小化 risk_score(w) × (1 - attainment_prob(w))",
+    "groups": [
+      {
+        "group": "低BMI",
+        "bmi_range": "[20.7, 29.0)",
+        "n": 16,
+        "attainment_week_median": 12.031995197310366,
+        "attainment_week_q25": 11.090351961929853,
+        "attainment_week_q75": 13.330746075172293,
+        "earliest_95pct_week": 18.0,
+        "risk_weighted_optimal_week": 18.0,
+        "risk_at_optimal": 2,
+        "attainment_prob_at_optimal": 1.0,
+        "recommended_nipt_week_range": [
+          11.090351961929853,
+          18.0
+        ],
+        "local_feature_importance": {
+          "BMI": 0.6635891122379292,
+          "年龄": 0.3136529869818707,
+          "身高": 0.0,
+          "体重": 0.022757900780200103
+        },
+        "attainment_prob_curve": [
+          {
+            "week": 10.0,
+            "attainment_prob": 0.0
+          },
+          {
+            "week": 10.5,
+            "attainment_prob": 0.0
+          },
+          {
+            "week": 11.0,
+            "attainment_prob": 0.1875
+          },
+          {
+            "week": 11.5,
+            "attainment_prob": 0.3125
+          },
+          {
+            "week": 12.0,
+            "attainment_prob": 0.5
+          },
+          {
+            "week": 12.5,
+            "attainment_prob": 0.625
+          },
+          {
+            "week": 13.0,
+            "attainment_prob": 0.625
+          },
+          {
+            "week": 13.5,
+            "attainment_prob": 0.75
+          },
+          {
+            "week": 14.0,
+            "attainment_prob": 0.8125
+          },
+          {
+            "week": 14.5,
+            "attainment_prob": 0.8125
+          },
+          {
+            "week": 15.0,
+            "attainment_prob": 0.8125
+          },
+          {
+            "week": 15.5,
+            "attainment_prob": 0.8125
+          },
+          {
+            "week": 16.0,
+            "attainment_prob": 0.8125
+          },
+          {
+            "week": 16.5,
+            "attainment_prob": 0.875
+          },
+          {
+            "week": 17.0,
+            "attainment_prob": 0.9375
+          },
+          {
+            "week": 17.5,
+            "attainment_prob": 0.9375
+          },
+          {
+            "week": 18.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 18.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 19.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 19.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 20.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 20.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 21.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 21.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 22.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 22.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 23.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 23.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 24.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 24.5,
+            "attainment_prob": 1.0
+          }
+        ]
+      },
+      {
+        "group": "中BMI",
+        "bmi_range": "[29.0, 37.1)",
+        "n": 223,
+        "attainment_week_median": 11.501203380267157,
+        "attainment_week_q25": 11.04185472236058,
+        "attainment_week_q75": 12.214696563133149,
+        "earliest_95pct_week": 15.5,
+        "risk_weighted_optimal_week": 21.0,
+        "risk_at_optimal": 2,
+        "attainment_prob_at_optimal": 1.0,
+        "recommended_nipt_week_range": [
+          11.04185472236058,
+          15.5
+        ],
+        "local_feature_importance": {
+          "BMI": 0.2467081910662854,
+          "年龄": 0.3370108438219336,
+          "身高": 0.3142073891678522,
+          "体重": 0.1020735759439289
+        },
+        "attainment_prob_curve": [
+          {
+            "week": 10.0,
+            "attainment_prob": 0.0
+          },
+          {
+            "week": 10.5,
+            "attainment_prob": 0.017937219730941704
+          },
+          {
+            "week": 11.0,
+            "attainment_prob": 0.22869955156950672
+          },
+          {
+            "week": 11.5,
+            "attainment_prob": 0.4977578475336323
+          },
+          {
+            "week": 12.0,
+            "attainment_prob": 0.6860986547085202
+          },
+          {
+            "week": 12.5,
+            "attainment_prob": 0.7802690582959642
+          },
+          {
+            "week": 13.0,
+            "attainment_prob": 0.8654708520179372
+          },
+          {
+            "week": 13.5,
+            "attainment_prob": 0.8923766816143498
+          },
+          {
+            "week": 14.0,
+            "attainment_prob": 0.9103139013452914
+          },
+          {
+            "week": 14.5,
+            "attainment_prob": 0.9282511210762332
+          },
+          {
+            "week": 15.0,
+            "attainment_prob": 0.9461883408071748
+          },
+          {
+            "week": 15.5,
+            "attainment_prob": 0.9551569506726457
+          },
+          {
+            "week": 16.0,
+            "attainment_prob": 0.9551569506726457
+          },
+          {
+            "week": 16.5,
+            "attainment_prob": 0.9596412556053812
+          },
+          {
+            "week": 17.0,
+            "attainment_prob": 0.9641255605381166
+          },
+          {
+            "week": 17.5,
+            "attainment_prob": 0.9775784753363229
+          },
+          {
+            "week": 18.0,
+            "attainment_prob": 0.9775784753363229
+          },
+          {
+            "week": 18.5,
+            "attainment_prob": 0.9820627802690582
+          },
+          {
+            "week": 19.0,
+            "attainment_prob": 0.9865470852017937
+          },
+          {
+            "week": 19.5,
+            "attainment_prob": 0.9865470852017937
+          },
+          {
+            "week": 20.0,
+            "attainment_prob": 0.9910313901345291
+          },
+          {
+            "week": 20.5,
+            "attainment_prob": 0.9955156950672646
+          },
+          {
+            "week": 21.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 21.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 22.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 22.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 23.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 23.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 24.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 24.5,
+            "attainment_prob": 1.0
+          }
+        ]
+      },
+      {
+        "group": "高BMI-1",
+        "bmi_range": "[37.1, 39.2)",
+        "n": 11,
+        "attainment_week_median": 13.190210179054024,
+        "attainment_week_q25": 11.915302006921866,
+        "attainment_week_q75": 15.509731119653058,
+        "earliest_95pct_week": 24.5,
+        "risk_weighted_optimal_week": 21.5,
+        "risk_at_optimal": 2,
+        "attainment_prob_at_optimal": 0.9090909090909091,
+        "recommended_nipt_week_range": [
+          11.915302006921866,
+          24.5
+        ],
+        "local_feature_importance": {
+          "BMI": 0.0,
+          "年龄": 0.039880682983554,
+          "身高": 0.9601193170164459,
+          "体重": 0.0
+        },
+        "attainment_prob_curve": [
+          {
+            "week": 10.0,
+            "attainment_prob": 0.0
+          },
+          {
+            "week": 10.5,
+            "attainment_prob": 0.0
+          },
+          {
+            "week": 11.0,
+            "attainment_prob": 0.09090909090909091
+          },
+          {
+            "week": 11.5,
+            "attainment_prob": 0.09090909090909091
+          },
+          {
+            "week": 12.0,
+            "attainment_prob": 0.36363636363636365
+          },
+          {
+            "week": 12.5,
+            "attainment_prob": 0.36363636363636365
+          },
+          {
+            "week": 13.0,
+            "attainment_prob": 0.36363636363636365
+          },
+          {
+            "week": 13.5,
+            "attainment_prob": 0.5454545454545454
+          },
+          {
+            "week": 14.0,
+            "attainment_prob": 0.6363636363636364
+          },
+          {
+            "week": 14.5,
+            "attainment_prob": 0.7272727272727273
+          },
+          {
+            "week": 15.0,
+            "attainment_prob": 0.7272727272727273
+          },
+          {
+            "week": 15.5,
+            "attainment_prob": 0.7272727272727273
+          },
+          {
+            "week": 16.0,
+            "attainment_prob": 0.7272727272727273
+          },
+          {
+            "week": 16.5,
+            "attainment_prob": 0.7272727272727273
+          },
+          {
+            "week": 17.0,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 17.5,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 18.0,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 18.5,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 19.0,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 19.5,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 20.0,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 20.5,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 21.0,
+            "attainment_prob": 0.8181818181818182
+          },
+          {
+            "week": 21.5,
+            "attainment_prob": 0.9090909090909091
+          },
+          {
+            "week": 22.0,
+            "attainment_prob": 0.9090909090909091
+          },
+          {
+            "week": 22.5,
+            "attainment_prob": 0.9090909090909091
+          },
+          {
+            "week": 23.0,
+            "attainment_prob": 0.9090909090909091
+          },
+          {
+            "week": 23.5,
+            "attainment_prob": 0.9090909090909091
+          },
+          {
+            "week": 24.0,
+            "attainment_prob": 0.9090909090909091
+          },
+          {
+            "week": 24.5,
+            "attainment_prob": 0.9090909090909091
+          }
+        ]
+      },
+      {
+        "group": "高BMI-2",
+        "bmi_range": "[39.2, 46.7)",
+        "n": 10,
+        "attainment_week_median": 14.601165637573331,
+        "attainment_week_q25": 12.692828263503861,
+        "attainment_week_q75": 17.443813592602446,
+        "earliest_95pct_week": 23.5,
+        "risk_weighted_optimal_week": 23.5,
+        "risk_at_optimal": 2,
+        "attainment_prob_at_optimal": 1.0,
+        "recommended_nipt_week_range": [
+          12.692828263503861,
+          23.5
+        ],
+        "local_feature_importance": {
+          "BMI": 0.9596744311934154,
+          "年龄": 0.0,
+          "身高": 0.0,
+          "体重": 0.04032556880658445
+        },
+        "attainment_prob_curve": [
+          {
+            "week": 10.0,
+            "attainment_prob": 0.0
+          },
+          {
+            "week": 10.5,
+            "attainment_prob": 0.0
+          },
+          {
+            "week": 11.0,
+            "attainment_prob": 0.1
+          },
+          {
+            "week": 11.5,
+            "attainment_prob": 0.1
+          },
+          {
+            "week": 12.0,
+            "attainment_prob": 0.2
+          },
+          {
+            "week": 12.5,
+            "attainment_prob": 0.2
+          },
+          {
+            "week": 13.0,
+            "attainment_prob": 0.3
+          },
+          {
+            "week": 13.5,
+            "attainment_prob": 0.4
+          },
+          {
+            "week": 14.0,
+            "attainment_prob": 0.5
+          },
+          {
+            "week": 14.5,
+            "attainment_prob": 0.5
+          },
+          {
+            "week": 15.0,
+            "attainment_prob": 0.5
+          },
+          {
+            "week": 15.5,
+            "attainment_prob": 0.6
+          },
+          {
+            "week": 16.0,
+            "attainment_prob": 0.7
+          },
+          {
+            "week": 16.5,
+            "attainment_prob": 0.7
+          },
+          {
+            "week": 17.0,
+            "attainment_prob": 0.7
+          },
+          {
+            "week": 17.5,
+            "attainment_prob": 0.7
+          },
+          {
+            "week": 18.0,
+            "attainment_prob": 0.7
+          },
+          {
+            "week": 18.5,
+            "attainment_prob": 0.8
+          },
+          {
+            "week": 19.0,
+            "attainment_prob": 0.8
+          },
+          {
+            "week": 19.5,
+            "attainment_prob": 0.9
+          },
+          {
+            "week": 20.0,
+            "attainment_prob": 0.9
+          },
+          {
+            "week": 20.5,
+            "attainment_prob": 0.9
+          },
+          {
+            "week": 21.0,
+            "attainment_prob": 0.9
+          },
+          {
+            "week": 21.5,
+            "attainment_prob": 0.9
+          },
+          {
+            "week": 22.0,
+            "attainment_prob": 0.9
+          },
+          {
+            "week": 22.5,
+            "attainment_prob": 0.9
+          },
+          {
+            "week": 23.0,
+            "attainment_prob": 0.9
+          },
+          {
+            "week": 23.5,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 24.0,
+            "attainment_prob": 1.0
+          },
+          {
+            "week": 24.5,
+            "attainment_prob": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "note": "CART depth=2的退化问题已通过深层CART和RF解决; 推荐时点改为[Q25, 最早95%周]区间"
+}

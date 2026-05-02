@@ -1,0 +1,155 @@
+{
+  "experiment": "compare_q2_enhanced",
+  "round": 2,
+  "scheme_A_grid": {
+    "shielding": 4.65,
+    "angle": 175.0,
+    "speed": 135.0,
+    "deploy_delay": 0.44,
+    "burst_delay": 2.0,
+    "drop_pos": [
+      17740.8,
+      5.2,
+      1800.0
+    ],
+    "burst_pos": [
+      17740.8,
+      5.2,
+      1780.4
+    ]
+  },
+  "scheme_B_grid": {
+    "shielding": 4.75,
+    "angle": 178.33,
+    "speed": 115.0,
+    "deploy_delay": 0.0,
+    "burst_delay": 3.11,
+    "drop_pos": [
+      17800.0,
+      0.0,
+      1800.0
+    ],
+    "burst_pos": [
+      17442.5,
+      10.4,
+      1752.6
+    ]
+  },
+  "scheme_B_multistart": [
+    {
+      "rank": 1,
+      "shielding_s": 3.6,
+      "angle": 177.78,
+      "speed": 123.5,
+      "deploy_delay": 0.0,
+      "burst_delay": 2.98
+    },
+    {
+      "rank": 2,
+      "shielding_s": 0.0,
+      "angle": 345.17814555818035,
+      "speed": 70.8384578608645,
+      "deploy_delay": 6.639831711115569,
+      "burst_delay": 14.000926627329727
+    },
+    {
+      "rank": 3,
+      "shielding_s": 0.0,
+      "angle": 159.65962840732982,
+      "speed": 114.78075438328241,
+      "deploy_delay": 5.051056563556595,
+      "burst_delay": 18.60872129939672
+    },
+    {
+      "rank": 4,
+      "shielding_s": 0.0,
+      "angle": 53.298116665003825,
+      "speed": 117.64925362010771,
+      "deploy_delay": 6.809332728250234,
+      "burst_delay": 4.476940055525253
+    },
+    {
+      "rank": 5,
+      "shielding_s": 0.0,
+      "angle": 206.6922041678341,
+      "speed": 134.3509634660843,
+      "deploy_delay": 1.402688034822721,
+      "burst_delay": 10.995960793041561
+    }
+  ],
+  "cross_validation": [
+    {
+      "param_source": "方案A最优→方案B评估",
+      "evaluated_under": "B",
+      "angle": 175.0,
+      "speed": 135.0,
+      "deploy_delay": 0.44,
+      "burst_delay": 2.0,
+      "shielding_s": 0.0,
+      "burst_pos": [
+        17471.9,
+        28.7,
+        1780.4
+      ]
+    },
+    {
+      "param_source": "方案B最优→方案A评估",
+      "evaluated_under": "A",
+      "angle": 178.33,
+      "speed": 115.0,
+      "deploy_delay": 0.0,
+      "burst_delay": 3.11,
+      "shielding_s": 0.0,
+      "burst_pos": [
+        17800.0,
+        0.0,
+        1752.6
+      ]
+    },
+    {
+      "param_source": "旧方案A最优→方案B评估",
+      "evaluated_under": "B",
+      "angle": 174,
+      "speed": 130,
+      "deploy_delay": 0.5,
+      "burst_delay": 2.0,
+      "shielding_s": 0.0,
+      "burst_pos": [
+        17476.8,
+        34.0,
+        1780.4
+      ]
+    },
+    {
+      "param_source": "方案A最优→方案A评估",
+      "evaluated_under": "A",
+      "angle": 175.0,
+      "speed": 135.0,
+      "deploy_delay": 0.44,
+      "burst_delay": 2.0,
+      "shielding_s": 4.65,
+      "burst_pos": [
+        17740.8,
+        5.2,
+        1780.4
+      ]
+    }
+  ],
+  "bias_analysis": {
+    "baseline_A_opt_in_A": 4.65,
+    "A_opt_in_B": 0.0,
+    "bias_when_using_A_params_in_B": -4.65,
+    "old_result_in_B": 0.0,
+    "correct_B_opt": 4.75,
+    "bias_old_params_in_correct_physics": -4.75,
+    "interpretation": "旧假设(方案A)下找出的最优参数在正确物理(方案B)下评估仅得0.00s, 而方案B真正最优为4.75s。差异-4.75s表明: 基于错误运动学假设找到的最优参数在真实世界中严重次优甚至无效。"
+  },
+  "conclusions": {
+    "search_strategy_consistent": false,
+    "scheme_A_opt": 4.65,
+    "scheme_B_opt": 4.75,
+    "scheme_diff_s": 0.1,
+    "grid_vs_multistart_diff_s": 1.15,
+    "recommendation": "方案B为正确模型，方案A最优参数不可直接迁移到方案B"
+  }
+}

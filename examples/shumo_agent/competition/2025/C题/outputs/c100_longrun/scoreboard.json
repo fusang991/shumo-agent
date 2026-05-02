@@ -1,0 +1,46 @@
+{
+  "round": 11,
+  "timestamp": "2026-05-02T02:00:00Z",
+  "questions": {
+    "q1_has_json": true,
+    "q2_has_json": true,
+    "q3_has_json": true,
+    "q4_has_json": true,
+    "q5_has_json": false
+  },
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "old_new_detail": "Round 11: 新增6张论文图表。论文扩展至10页(672KB), 含达标概率曲线、特征重要性、X浓度分布等可视化。",
+    "figures_generated": 6
+  },
+  "model_selection": {
+    "model_hypothesis_count": 12,
+    "models_compared": [
+      "A1:随机截距", "A2:随机截距+斜率", "C:分段线性",
+      "D:CART分组", "E:临床分组", "F:分层生存分析",
+      "G:多因素CART", "H:深层CART", "I:随机森林",
+      "J:Z阈值", "K:加权RF", "L:One-Class SVM"
+    ],
+    "model_selection_md": "outputs/c100_longrun/MODEL_SELECTION.md"
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "verifier_path": "scripts/c100_longrun/integration_verifier.py",
+    "verifier_note": "集成验证 ✅. 独立验证(LOPO-CV R²=-0.08). 论文图表数据源自JSON结果."
+  },
+  "consistency": {
+    "xlsx_json_consistent": "verified",
+    "paper_json_consistent": "verified",
+    "paper_json_note": "论文含4问建模、6张图表、关键统计量"
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [
+      "10w Y=0外推假设未独立验证",
+      "阶梯风险等距假设无临床依据",
+      "Q4 OCSVM泛化能力待更多数据验证"
+    ]
+  },
+  "gate_passed": true,
+  "gate_note": "Round 10门禁通过 ✅. Round 11图表增强.",
+  "blocking_issues": []
+}

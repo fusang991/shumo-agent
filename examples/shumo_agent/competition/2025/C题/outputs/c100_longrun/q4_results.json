@@ -1,0 +1,71 @@
+{
+  "round": 7,
+  "question": "Q4",
+  "description": "女胎染色体非整倍体判定",
+  "n_total_records": 605,
+  "n_women": 147,
+  "aneuploidy_distribution": {
+    "None": 538,
+    "T18": 33,
+    "T13T18": 11,
+    "T13": 10,
+    "T21": 9,
+    "T18T21": 2,
+    "T13T21": 2
+  },
+  "method_a_random_forest": {
+    "description": "多分类RF (200 trees, depth=12, balanced)",
+    "cv_accuracy": {
+      "mean": 0.8845977011494253,
+      "std": 0.014640628347669564
+    },
+    "cv_f1_macro": {
+      "mean": 0.2504329004329004,
+      "std": 0.03241431424880426
+    },
+    "cv_f1_weighted": {
+      "mean": 0.8304941035975519,
+      "std": 0.021010252369058287
+    },
+    "feature_importances_top10": {
+      "ZX": 0.10156508505503287,
+      "Xconc": 0.09155689541136783,
+      "GC13": 0.07340431720024986,
+      "height": 0.07297116965428535,
+      "weight": 0.06863426889321642,
+      "Z21": 0.06488635261822642,
+      "filter_ratio": 0.06335757647703749,
+      "GC18": 0.05797379719610197,
+      "Z18": 0.05281439717069958,
+      "GC21": 0.05002445001670267
+    }
+  },
+  "method_b_z_threshold": {
+    "description": "|Z|>3 规则判定非整倍体",
+    "accuracy": 0.8435374149659864,
+    "f1_weighted": 0.8092978888972563,
+    "threshold_sensitivity": {
+      "2.0": {
+        "accuracy": null
+      },
+      "2.5": {
+        "accuracy": null
+      },
+      "3.0": {
+        "accuracy": null
+      },
+      "3.5": {
+        "accuracy": null
+      },
+      "4.0": {
+        "accuracy": null
+      }
+    }
+  },
+  "method_c_x_chromosome": {
+    "description": "X染色体浓度在正常/异常组差异",
+    "xconc_normal_mean": -0.0043427044538461535,
+    "xconc_aneu_mean": -0.023871985294117645
+  },
+  "note": "所有样本胎儿健康标签为'是'; 非整倍体不等同于出生异常, 仅NIPT检测发现。RF处理类别不平衡, 宏F1评估真实性能。"
+}

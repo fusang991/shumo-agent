@@ -1,0 +1,56 @@
+{
+  "experiment": "compare_optimization_strategies",
+  "round": 4,
+  "strategy_A_coarse_grid": {
+    "shielding_s": 4.85,
+    "angle": 178.33,
+    "speed": 98.89,
+    "deploy": 0.0,
+    "burst": 2.91,
+    "time_s": 287.8,
+    "coarse_time_s": 48.5,
+    "refine_time_s": 239.3
+  },
+  "strategy_B_multistart": {
+    "shielding_s": 0.0,
+    "angle": 193.01,
+    "speed": 81.96,
+    "deploy": 2.71,
+    "burst": 18.26,
+    "time_s": 129.2,
+    "sample_time_s": 5.5,
+    "refine_time_s": 123.7
+  },
+  "strategy_C_high_precision": {
+    "shielding_s": 4.9,
+    "angle": 177.5,
+    "speed": 80,
+    "deploy": 0.0,
+    "burst": 2.6,
+    "n_evaluations": 4576,
+    "time_s": 97.6
+  },
+  "strategy_D_adaptive": {
+    "shielding_s": 4.9,
+    "angle": 178.0,
+    "speed": 92.0,
+    "deploy": 0.0,
+    "burst": 2.75,
+    "n_candidates_coarse": 13,
+    "n_refined": 572,
+    "peak_widths_speed": [
+      30,
+      20,
+      25
+    ],
+    "time_s": 70.6
+  },
+  "comparison": {
+    "gold_standard_s": 4.9,
+    "strategy_A_gap": -0.05,
+    "strategy_B_gap": -4.9,
+    "strategy_C_gap": 0.0,
+    "strategy_D_gap": 0.0,
+    "recommendation": "D (adaptive two-pass)"
+  }
+}
