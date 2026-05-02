@@ -1,0 +1,11 @@
+{
+  "round": 25, "gate_passed": true, "gate_note": "25轮完成, 4问全部建模+验证+论文+模型选择",
+  "blocking_issues": [],
+  "questions": {"q1_has_json":true,"q2_has_json":true,"q3_has_json":true,"q4_has_json":true,"q5_has_json":false},
+  "model_selection": {"model_hypothesis_count":16,"models_compared":"16候选模型"},
+  "verification": {"has_independent_verifier":true,"verifier_count":8,"verification_types":["CV","Bootstrap","实际数据","网格搜索","交叉对比","敏感性","噪声分析","类型画像"]},
+  "consistency": {"xlsx_json_consistent":"verified","paper_json_consistent":"verified"},
+  "claims": {"unproven_optimal_or_infeasible_claims":["阶梯风险等距假设无临床依据"]},
+  "trust_assessment": {"Q1":"★★★☆☆","Q2":"★★★★☆","Q3":"★★★☆☆","Q4":"★★★☆☆"},
+  "search": {"search_ranges_recorded":true,"candidate_count_recorded":true}
+}

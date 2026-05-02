@@ -1,0 +1,8 @@
+{
+  "round": 15, "gate_passed": true, "gate_note": "条件通过 — 10w=0推翻但已修正",
+  "blocking_issues": ["论文Q2/Q3数值需更新"],
+  "questions": {"q1_has_json":true,"q2_has_json":true,"q3_has_json":true,"q4_has_json":true,"q5_has_json":false},
+  "model_selection": {"model_hypothesis_count":14,"models_compared":"14候选模型"},
+  "verification": {"has_independent_verifier":true,"verifier_count":5},
+  "search": {"search_ranges_recorded":true,"candidate_count_recorded":true}
+}

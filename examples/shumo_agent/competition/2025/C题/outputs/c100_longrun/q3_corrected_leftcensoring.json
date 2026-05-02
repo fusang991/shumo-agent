@@ -1,0 +1,114 @@
+{
+  "round": 16,
+  "question": "Q3 corrected left-censoring",
+  "description": "基于Round 14-15的Q3区间估计修正",
+  "n_women": 260,
+  "key_finding_round14": "10w=0外推系统性低估达标时间",
+  "cv_results": {
+    "lower_bound_models": {
+      "2": {
+        "r2": null
+      },
+      "4": {
+        "r2": null
+      },
+      "6": {
+        "r2": null
+      },
+      "8": {
+        "r2": null
+      }
+    },
+    "upper_bound_models": {
+      "2": {
+        "r2": null
+      },
+      "4": {
+        "r2": null
+      },
+      "6": {
+        "r2": null
+      },
+      "8": {
+        "r2": null
+      }
+    }
+  },
+  "groups_interval": [
+    {
+      "group": "低BMI",
+      "bmi_range": "[20.7, 29.0)",
+      "n": 16,
+      "lower_estimate": {
+        "median": 12.031995197310366,
+        "q25": 11.090351961929853,
+        "q75": 13.330746075172293,
+        "risk_weighted_optimal": 18.0
+      },
+      "upper_estimate": {
+        "median": 13.142857142857142,
+        "q25": 12.392857142857142,
+        "q75": 16.278620655265456,
+        "risk_weighted_optimal": 20.0
+      },
+      "recommended_nipt_interval": {
+        "lower": 11.090351961929853,
+        "upper": 18.142590498266294,
+        "note": "P25 of lower bound to P95 of upper bound"
+      },
+      "risk_at_optimal_lower": 2,
+      "risk_at_optimal_upper": 2
+    },
+    {
+      "group": "中BMI",
+      "bmi_range": "[29.0, 37.1)",
+      "n": 223,
+      "lower_estimate": {
+        "median": 11.501203380267157,
+        "q25": 11.04185472236058,
+        "q75": 12.214696563133149,
+        "risk_weighted_optimal": 21.0
+      },
+      "upper_estimate": {
+        "median": 12.714285714285714,
+        "q25": 12.142857142857142,
+        "q75": 13.428571428571429,
+        "risk_weighted_optimal": 21.0
+      },
+      "recommended_nipt_interval": {
+        "lower": 11.04185472236058,
+        "upper": 15.163191987028412,
+        "note": "P25 of lower bound to P95 of upper bound"
+      },
+      "risk_at_optimal_lower": 2,
+      "risk_at_optimal_upper": 2
+    },
+    {
+      "group": "高BMI",
+      "bmi_range": "[37.1, 46.7)",
+      "n": 21,
+      "lower_estimate": {
+        "median": 13.751963438734668,
+        "q25": 11.929859649087469,
+        "q75": 16.86207770300084,
+        "risk_weighted_optimal": 23.5
+      },
+      "upper_estimate": {
+        "median": 13.751963438734668,
+        "q25": 13.125464697585645,
+        "q75": 16.86207770300084,
+        "risk_weighted_optimal": 23.5
+      },
+      "recommended_nipt_interval": {
+        "lower": 11.929859649087469,
+        "upper": 23.359679655488875,
+        "note": "P25 of lower bound to P95 of upper bound"
+      },
+      "risk_at_optimal_lower": 2,
+      "risk_at_optimal_upper": 2
+    }
+  ],
+  "comparison_with_old": "Round 7 结果: 推荐时点基于10w=0单点估计(系统性低估)。Round 16 修正: 推荐区间[P25下限, P95上限]。多因素预测力不足的结论不变(全部R²<0)。",
+  "old_results_invalidated": true,
+  "paper_update_required": "Q3结果表、推荐时点区间、达标概率曲线需要更新"
+}

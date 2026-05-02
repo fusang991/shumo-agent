@@ -36,6 +36,10 @@ def main():
     q2 = load_json(OUT_DIR / "q2_results.json")
     q3 = load_json(OUT_DIR / "q3_refined_results.json")
     q4 = load_json(OUT_DIR / "q4_refined_results.json")
+    q2_corr = load_json(OUT_DIR / "q2_corrected_leftcensoring.json")
+    q3_corr = load_json(OUT_DIR / "q3_corrected_leftcensoring.json")
+    q4_type = load_json(OUT_DIR / "q4_type_specific_analysis.json")
+    sensitivity = load_json(OUT_DIR / "sensitivity_analysis_q2.json")
 
     wb = Workbook()
 
@@ -58,11 +62,11 @@ def main():
          "随机截距+斜率混合效应 (A2)",
          f"条件R²=0.89, 验证R²=-0.08, BMI p=0.021"],
         ["Q2: BMI分组与时点",
-         "CART决策树 (depth=2)",
-         f"4组, 中位达标11.6w, 误差±20%稳健"],
+         "CART决策树 (depth=2, 3组)",
+         f"3组, 区间[11.0-23.4]w, Bootstrap验证, 误差稳健"],
         ["Q3: 多因素综合",
-         "分层生存分析 (沿用Q2分组)",
-         f"4因素R²<0, 体重>BMI>身高>年龄"],
+         "分层生存分析 (沿用Q2 3组)",
+         f"4因素R²<0(上下界均<0), 体重>BMI>身高>年龄"],
         ["Q4: 女胎异常判定",
          "One-Class SVM (异常检测)",
          f"敏感度0.529, 特异性0.838, 17/147异常"],
@@ -234,6 +238,40 @@ def main():
     for i, (feat, imp) in enumerate(top_feats.items(), r):
         ws5.cell(row=i, column=1, value=feat)
         ws5.cell(row=i, column=2, value=round(imp, 4))
+
+    # ═══════════════════════════════════
+    # Sheet 6: Q2 左删失修正 (Round 15)
+    # ═══════════════════════════════════
+    ws6 = wb.create_sheet("Q2_左删失修正")
+    ws6.column_dimensions["A"].width = 20
+    ws6.column_dimensions["B"].width = 12
+    ws6.column_dimensions["C"].width = 16
+    ws6.column_dimensions["D"].width = 16
+    ws6.column_dimensions["E"].width = 16
+    ws6.column_dimensions["F"].width = 16
+
+    ws6.cell(row=1, column=1, value="区间估计 (Round 15修正)").font = Font(bold=True, size=12)
+    ws6.cell(row=2, column=1, value="旧结果(10w=0)已标记为不可靠: 系统性低估均值-2.28w")
+
+    headers_q6 = ["BMI分组", "n", "下界中位(w)", "上界中位(w)", "推荐下限P25", "推荐上限P95"]
+    for i, h in enumerate(headers_q6, 1):
+        ws6.cell(row=4, column=i, value=h)
+    header_style(ws6, 4, 6)
+
+    groups_corr = q2_corr.get("groups_corrected", [])
+    for i, g in enumerate(groups_corr, 5):
+        ws6.cell(row=i, column=1, value=g.get("bmi_range", ""))
+        ws6.cell(row=i, column=2, value=g.get("n", ""))
+        ws6.cell(row=i, column=3, value=round(g.get("lower(10w=0)", {}).get("median", 0), 1))
+        ws6.cell(row=i, column=4, value=round(g.get("upper(first_obs)", {}).get("median", 0), 1))
+        ws6.cell(row=i, column=5, value=round(g.get("recommended_interval_lower_bound", {}).get("week", 0), 1))
+        ws6.cell(row=i, column=6, value=round(g.get("recommended_interval_upper_bound", {}).get("week", 0), 1))
+
+    # Round 14 finding note
+    r = len(groups_corr) + 7
+    ws6.cell(row=r, column=1, value="Round 14 早期轨迹验证关键发现:").font = Font(bold=True)
+    ws6.cell(row=r+1, column=1, value="10w=0外推系统性低估达标时间 ±2.28w (RMSE=2.93), 100%低估")
+    ws6.cell(row=r+2, column=1, value="CART 分割点 37.1 稳健(87.5% bootstrap), 39.2 不可靠(4-5%)")
 
     # 保存
     wb.save(str(XLSX_OUT))

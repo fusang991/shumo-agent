@@ -1,0 +1,133 @@
+{
+  "round": 15,
+  "question": "Q2 corrected left-censoring",
+  "description": "基于Round 14轨迹验证的左删失修正",
+  "key_finding_round14": "10w=0外推系统性低估达标时间 mean=-2.28w, RMSE=2.93w",
+  "n_women": 260,
+  "n_left_censored": 217,
+  "comparison_by_method": {
+    "lower_10w0": {
+      "median": 11.627455470962925,
+      "q25": 11.093343834090291,
+      "q75": 12.608604341416887,
+      "mean": 12.305757232289677,
+      "note": "Original method — systematically underestimates"
+    },
+    "growth_based": {
+      "median": 10.0,
+      "q25": 10.0,
+      "q75": 11.19913189484127,
+      "mean": 11.229158320762865,
+      "growth_rate_used": 0.0036,
+      "note": "Based on actual median growth rate from non-censored women"
+    },
+    "upper_first_obs": {
+      "median": 12.815317047395915,
+      "q25": 12.142857142857142,
+      "q75": 13.571428571428571,
+      "mean": 13.213264713314759,
+      "note": "Conservative upper bound (first observation time)"
+    }
+  },
+  "groups_corrected": [
+    {
+      "bmi_range": "[20.7, 29.0)",
+      "n": 16,
+      "lower(10w=0)": {
+        "median": 12.031995197310366,
+        "q25": 11.090351961929853,
+        "q75": 13.330746075172293
+      },
+      "upper(first_obs)": {
+        "median": 13.142857142857142,
+        "q25": 12.392857142857142,
+        "q75": 16.278620655265456
+      },
+      "growth_based": {
+        "median": 10.0,
+        "q25": 10.0,
+        "q75": 12.497663115079366
+      },
+      "recommended_interval_lower_bound": {
+        "method": "P25 of lower estimate",
+        "week": 11.090351961929853
+      },
+      "recommended_interval_upper_bound": {
+        "method": "P95 of upper estimate",
+        "week": 18.142590498266294
+      },
+      "recommended_interval_growth": {
+        "method": "P25-P95 of growth estimate",
+        "lower": 10.0,
+        "upper": 16.799069973820412
+      }
+    },
+    {
+      "bmi_range": "[29.0, 37.1)",
+      "n": 223,
+      "lower(10w=0)": {
+        "median": 11.501203380267157,
+        "q25": 11.04185472236058,
+        "q75": 12.214696563133149
+      },
+      "upper(first_obs)": {
+        "median": 12.714285714285714,
+        "q25": 12.142857142857142,
+        "q75": 13.428571428571429
+      },
+      "growth_based": {
+        "median": 10.0,
+        "q25": 10.0,
+        "q75": 10.300456091269844
+      },
+      "recommended_interval_lower_bound": {
+        "method": "P25 of lower estimate",
+        "week": 11.04185472236058
+      },
+      "recommended_interval_upper_bound": {
+        "method": "P95 of upper estimate",
+        "week": 15.163191987028412
+      },
+      "recommended_interval_growth": {
+        "method": "P25-P95 of growth estimate",
+        "lower": 10.0,
+        "upper": 15.024879315976765
+      }
+    },
+    {
+      "bmi_range": "[37.1, 46.7)",
+      "n": 21,
+      "lower(10w=0)": {
+        "median": 13.751963438734668,
+        "q25": 11.929859649087469,
+        "q75": 16.86207770300084
+      },
+      "upper(first_obs)": {
+        "median": 13.751963438734668,
+        "q25": 13.125464697585645,
+        "q75": 16.86207770300084
+      },
+      "growth_based": {
+        "median": 13.751963438734668,
+        "q25": 10.236891507936509,
+        "q75": 16.86207770300084
+      },
+      "recommended_interval_lower_bound": {
+        "method": "P25 of lower estimate",
+        "week": 11.929859649087469
+      },
+      "recommended_interval_upper_bound": {
+        "method": "P95 of upper estimate",
+        "week": 23.359679655488875
+      },
+      "recommended_interval_growth": {
+        "method": "P25-P95 of growth estimate",
+        "lower": 10.236891507936509,
+        "upper": 23.359679655488875
+      }
+    }
+  ],
+  "recommendation": "报告 NIPT 推荐时点时应使用区间 [P25_lower, P95_upper], 而非单点估计. 总体中位达标在 11.6~12.8w 之间, 基于增长率的最佳估计为 10.0w.",
+  "paper_update_required": "Q2和Q3的结果表、论文中的达标时间数字需要更新为区间估计",
+  "previous_round5_results_invalidated": true
+}

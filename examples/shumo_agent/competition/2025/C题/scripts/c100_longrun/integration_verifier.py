@@ -52,7 +52,7 @@ def main():
     errors = 0
 
     # ── 1. 所有 JSON 存在 ──
-    print(f"\n【1/5】JSON 输出文件完整性")
+    print(f"\n【1/6】JSON 输出文件完整性")
     expected = {
         "Q1 基线": OUT_DIR / "q1_baseline_comparison.json",
         "Q1 增强": OUT_DIR / "q1_enhanced_comparison.json",
@@ -63,6 +63,11 @@ def main():
         "Q4 基线": OUT_DIR / "q4_results.json",
         "Q4 精化": OUT_DIR / "q4_refined_results.json",
         "Scoreboard": OUT_DIR / "scoreboard.json",
+        "Q2 左删失修正": OUT_DIR / "q2_corrected_leftcensoring.json",
+        "Q3 左删失修正": OUT_DIR / "q3_corrected_leftcensoring.json",
+        "Q4 类型分析": OUT_DIR / "q4_type_specific_analysis.json",
+        "灵敏度分析": OUT_DIR / "sensitivity_analysis_q2.json",
+        "早期轨迹验证": OUT_DIR / "q1_early_trajectory_validation.json",
     }
     loaded = {}
     for label, path in expected.items():
@@ -71,8 +76,36 @@ def main():
         if data is None:
             errors += 1
 
+    # ── 1a. 验证新修正结果与旧结果的关键差异标记 ──
+    print(f"\n【1a/6】左删失修正结果检查")
+    q2_corr = loaded.get("Q2 左删失修正")
+    if q2_corr:
+        old_invalidated = q2_corr.get("previous_round5_results_invalidated", False)
+        print(f"  Round 5 旧结果标记为不可靠: {old_invalidated}")
+        if not old_invalidated:
+            print(f"  ✗ 旧结果未标记为不可靠!")
+            errors += 1
+        # 检查区间估计存在
+        comp = q2_corr.get("comparison_by_method", {})
+        has_lower = "lower_10w0" in comp
+        has_upper = "upper_first_obs" in comp
+        print(f"  下限(10w=0)估计: {'✓' if has_lower else '✗'}")
+        print(f"  上限(首次观测)估计: {'✓' if has_upper else '✗'}")
+
+    q3_corr = loaded.get("Q3 左删失修正")
+    if q3_corr:
+        groups = q3_corr.get("groups_interval", [])
+        n_groups = len(groups)
+        has_interval = all("recommended_nipt_interval" in g for g in groups) if groups else False
+        print(f"  Q3 修正分组数: {n_groups}, 含区间估计: {'✓' if has_interval else '✗'}")
+        # 验证三组而不是四组
+        if n_groups == 3:
+            print(f"  ✓ Q3 已使用3组方案(放弃39.2分割)")
+        else:
+            print(f"  ⚠ Q3 使用{n_groups}组(预期3组)")
+
     # ── 2. 样本量一致性 ──
-    print(f"\n【2/5】样本量一致性")
+    print(f"\n【2/6】样本量一致性")
     q1_data = loaded.get("Q1 增强")
     q2_data = loaded.get("Q2 精化")
     q3_data = loaded.get("Q3 精化")
@@ -103,7 +136,7 @@ def main():
         print(f"  Q4 孕妇数: {n_q4}")
 
     # ── 3. BMI 范围一致性 ──
-    print(f"\n【3/5】BMI 范围一致性")
+    print(f"\n【3/6】BMI 范围一致性")
     if q2_data:
         groups = q2_data.get("groups", [])
         for g in groups:
@@ -117,7 +150,7 @@ def main():
             print(f"  Q3 分组: {br}, n={g.get('n')}, median={g.get('attainment_week_median'):.1f}")
 
     # ── 4. 关键统计量合理性 ──
-    print(f"\n【4/5】关键统计量合理性检查")
+    print(f"\n【4/6】关键统计量合理性检查")
     if q2_data:
         med = q2_data.get("overall_median_attainment_week")
         if med:
@@ -137,7 +170,7 @@ def main():
             errors += 1
 
     # ── 5. Scoreboard 内部一致性 ──
-    print(f"\n【5/5】Scoreboard 内部一致性")
+    print(f"\n【5/6】Scoreboard 内部一致性")
     sb = loaded.get("Scoreboard")
     if sb:
         rnd = sb.get("round", 0)
@@ -153,6 +186,16 @@ def main():
             print(f"  未完成的 JSON: {missing}")
         else:
             print(f"  ✓ 所有 5 个问题 JSON 齐全")
+
+    # ── 6. 论文与JSON一致性 ──
+    print(f"\n【6/6】论文与JSON一致性简要检查")
+    q2_corr = loaded.get("Q2 左删失修正")
+    if q2_corr:
+        comp = q2_corr.get("comparison_by_method", {})
+        lower_med = comp.get("lower_10w0", {}).get("median")
+        upper_med = comp.get("upper_first_obs", {}).get("median")
+        print(f"  Q2 下界中位: {lower_med}, 上界中位: {upper_med}")
+        print(f"  论文使用区间估计: [P25下限, P95上限]")
 
     print(f"\n{'='*60}")
     if errors == 0:

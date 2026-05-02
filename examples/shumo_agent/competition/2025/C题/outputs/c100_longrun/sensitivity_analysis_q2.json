@@ -1,0 +1,247 @@
+{
+  "round": 12,
+  "question": "Q2 sensitivity analysis",
+  "part1_cart_bootstrap": {
+    "n_bootstrap": 1000,
+    "n_women": 260,
+    "top15_split_points": [
+      [
+        36.9,
+        402
+      ],
+      [
+        37.0,
+        191
+      ],
+      [
+        34.7,
+        189
+      ],
+      [
+        37.6,
+        171
+      ],
+      [
+        29.0,
+        134
+      ],
+      [
+        28.9,
+        99
+      ],
+      [
+        37.7,
+        91
+      ],
+      [
+        28.6,
+        75
+      ],
+      [
+        30.4,
+        72
+      ],
+      [
+        39.6,
+        64
+      ],
+      [
+        36.0,
+        64
+      ],
+      [
+        34.6,
+        64
+      ],
+      [
+        39.4,
+        54
+      ],
+      [
+        30.9,
+        41
+      ],
+      [
+        39.2,
+        40
+      ]
+    ],
+    "original_splits": [
+      29.0,
+      37.1,
+      39.2
+    ],
+    "original_splits_stability": {
+      "29.0": {
+        "count_within_1p0": 405,
+        "pct_within_1p0": 40.5
+      },
+      "37.1": {
+        "count_within_1p0": 875,
+        "pct_within_1p0": 87.5
+      },
+      "39.2": {
+        "count_within_1p0": 371,
+        "pct_within_1p0": 37.1
+      }
+    }
+  },
+  "part2_left_censor_sensitivity": {
+    "linear_10w_0": {
+      "label": "Y(10w)=0 (当前默认)",
+      "n": 260,
+      "n_left_censored": 217,
+      "median_weeks": 11.627455470962925,
+      "q25": 11.093343834090291,
+      "q75": 12.608604341416887,
+      "mean": 12.305757232289677,
+      "std": 2.166698299461178
+    },
+    "linear_10w_1pct": {
+      "label": "Y(10w)=0.01",
+      "n": 260,
+      "n_left_censored": 217,
+      "median_weeks": 11.44683014535781,
+      "q25": 10.929718770396454,
+      "q75": 12.452765611158316,
+      "mean": 12.172734136322614,
+      "std": 2.2005725842766415
+    },
+    "linear_10w_2pct": {
+      "label": "Y(10w)=0.02",
+      "n": 260,
+      "n_left_censored": 217,
+      "median_weeks": 11.155568070769544,
+      "q25": 10.724394391962182,
+      "q75": 12.222298612404284,
+      "mean": 11.986242576595197,
+      "std": 2.248298549946341
+    },
+    "first_obs": {
+      "label": "首次观测时间 (保守上限)",
+      "n": 260,
+      "n_left_censored": 217,
+      "median_weeks": 12.815317047395915,
+      "q25": 12.142857142857142,
+      "q75": 13.571428571428571,
+      "mean": 13.213264713314759,
+      "std": 2.0085922014428874
+    },
+    "linear_0w_0": {
+      "label": "从受孕线性增长 (Y(0w)=0)",
+      "n": 260,
+      "n_left_censored": 217,
+      "median_weeks": 10.0,
+      "q25": 10.0,
+      "q75": 11.188244221844293,
+      "mean": 11.22263416666054,
+      "std": 2.5190726470717744
+    }
+  },
+  "part3_noise_joint": {
+    "noise_0.00": {
+      "top5_splits": [
+        [
+          36.9,
+          85
+        ],
+        [
+          34.7,
+          48
+        ],
+        [
+          37.0,
+          41
+        ],
+        [
+          28.9,
+          37
+        ],
+        [
+          37.6,
+          36
+        ]
+      ]
+    },
+    "noise_0.05": {
+      "top5_splits": [
+        [
+          36.9,
+          91
+        ],
+        [
+          37.0,
+          46
+        ],
+        [
+          29.0,
+          36
+        ],
+        [
+          37.7,
+          30
+        ],
+        [
+          34.7,
+          28
+        ]
+      ]
+    },
+    "noise_0.10": {
+      "top5_splits": [
+        [
+          36.9,
+          71
+        ],
+        [
+          37.0,
+          38
+        ],
+        [
+          29.0,
+          37
+        ],
+        [
+          37.6,
+          33
+        ],
+        [
+          28.6,
+          28
+        ]
+      ]
+    },
+    "noise_0.20": {
+      "top5_splits": [
+        [
+          36.9,
+          53
+        ],
+        [
+          37.0,
+          32
+        ],
+        [
+          34.7,
+          29
+        ],
+        [
+          28.6,
+          29
+        ],
+        [
+          29.0,
+          27
+        ]
+      ]
+    }
+  },
+  "key_findings": {
+    "cart_split_stability": "Top splits: [(np.float64(36.9), 402), (np.float64(37.0), 191), (np.float64(34.7), 189), (np.float64(37.6), 171), (np.float64(29.0), 134)]. Original split 29.0: 29.0 in top15.",
+    "left_censor_sensitivity": "Median attainment ranges from 10.0w to 12.8w across assumptions. Group-level median shifts up to 2.0w."
+  },
+  "unverified_claims_status": [
+    "10w Y=0 assumption shifts median by ±1.6w across tested alternatives",
+    "CART split 29.0 stable within ±1.0 BMI in 40% of bootstraps"
+  ]
+}

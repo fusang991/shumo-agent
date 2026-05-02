@@ -1,0 +1,51 @@
+{
+  "round": 5,
+  "timestamp": "2026-05-02T00:00:00Z",
+  "gate_passed": false,
+  "blocking_issues": [
+    "Q3 模型未实现",
+    "Q4 模型未实现",
+    "MODEL_SELECTION.md 未创建",
+    "无 xlsx 输出",
+    "无论文产出"
+  ],
+  "questions": {
+    "q1_has_json": true,
+    "q2_has_json": true,
+    "q3_has_json": false,
+    "q4_has_json": false,
+    "q5_has_json": false,
+    "note": "C题共4问, q1-q4; q5=N/A"
+  },
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "old_new_detail": "Q1: 混合效应(条件R²=0.89) vs OLS(R²=0.05). Q2: CART分组(4组) vs 临床分组(5组). LOPO-CV R²=-0.08表明固定效应预测力弱."
+  },
+  "model_selection": {
+    "model_hypothesis_count": 6,
+    "models_compared": ["A1:随机截距", "A2:随机截距+斜率", "C:分段线性", "D:CART分组", "E:临床分组", "F:分层生存分析"],
+    "model_selection_md": "outputs/c100_longrun/MODEL_SELECTION.md"
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "verifier_path": "scripts/c100_longrun/independent_verifier.py",
+    "verification_detail": "LOPO-CV R²=-0.08 (Q1独立验证). 集成验证器未创建."
+  },
+  "consistency": {
+    "xlsx_json_consistent": "not_applicable",
+    "xlsx_json_note": "xlsx未生成",
+    "paper_json_consistent": "not_applicable",
+    "paper_json_note": "论文未编写"
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [
+      "条件R²=0.89未经独立验证(LOPO-CV后续发现不可靠)",
+      "10w Y=0外推假设未验证",
+      "阶梯风险等距假设无临床依据"
+    ]
+  },
+  "search": {
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true
+  }
+}

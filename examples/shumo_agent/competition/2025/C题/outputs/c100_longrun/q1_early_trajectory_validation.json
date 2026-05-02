@@ -1,0 +1,28 @@
+{
+  "round": 14,
+  "question": "Q1 early trajectory validation",
+  "n_women": 267,
+  "early_below_12w_count": 11,
+  "left_censored_early_count": 58,
+  "early_trajectory_validation": {
+    "n_with_actual_vs_estimate": 9,
+    "actual_median_attainment": 13.807834518181508,
+    "estimate_10w_0_rmse": 2.9291454321680943,
+    "estimate_10w_0_mean_bias": -2.282381968158555,
+    "estimate_10w_0_median_bias": -2.0717010046184186,
+    "estimate_10w_1pct_mean_bias": -2.024652436016603,
+    "pct_overestimated_10w_0": 0.0
+  },
+  "growth_rate_analysis": {
+    "n_with_growth_estimate": 43,
+    "median_growth_per_week": 0.0036470220913621264,
+    "mean_growth_per_week": 0.004568549569081463,
+    "std_growth_per_week": 0.0038796192015092676
+  },
+  "key_findings": [
+    "早期非达标(首次<12w且Y<4%)孕妇: 11人 — 可用于验证早期轨迹",
+    "10w=0外推偏差: mean=-2.28w, RMSE=2.93w",
+    "实际增长率中位: 0.0036/w"
+  ],
+  "verdict": "10w=0外推假设在可验证的数据点上偏差较大"
+}

@@ -1,0 +1,9 @@
+{
+  "round": 20, "gate_passed": true, "gate_note": "路线复盘通过 — 无重复劳动",
+  "blocking_issues": [],
+  "questions": {"q1_has_json":true,"q2_has_json":true,"q3_has_json":true,"q4_has_json":true,"q5_has_json":false},
+  "model_selection": {"model_hypothesis_count":14,"models_compared":"14候选模型"},
+  "verification": {"has_independent_verifier":true,"verifier_count":6},
+  "route_review": {"reviewed":true,"conclusions_overturned":4,"conclusions_confirmed":3},
+  "search": {"search_ranges_recorded":true,"candidate_count_recorded":true}
+}

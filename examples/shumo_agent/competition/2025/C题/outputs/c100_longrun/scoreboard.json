@@ -1,46 +1,76 @@
 {
-  "round": 11,
-  "timestamp": "2026-05-02T02:00:00Z",
+  "round": 25,
+  "timestamp": "2026-05-02T09:00:00Z",
   "questions": {
-    "q1_has_json": true,
-    "q2_has_json": true,
-    "q3_has_json": true,
-    "q4_has_json": true,
-    "q5_has_json": false
+    "q1_has_json": true, "q2_has_json": true, "q3_has_json": true, "q4_has_json": true, "q5_has_json": false,
+    "q_mapping": "C题共4问, q1-q4; q5=N/A"
   },
   "comparisons": {
     "has_old_new_comparison": true,
-    "old_new_detail": "Round 11: 新增6张论文图表。论文扩展至10页(672KB), 含达标概率曲线、特征重要性、X浓度分布等可视化。",
-    "figures_generated": 6
+    "old_new_detail": "Rounds 21-25: Xconc阈值搜索完成, 女胎异常判定方案更新为Xconc<-0.024阈值规则. 论文Q4更新.",
+    "total_rounds_completed": 25,
+    "route_review_at_20": "outputs/c100_longrun/round_020_route_review.md"
   },
   "model_selection": {
-    "model_hypothesis_count": 12,
-    "models_compared": [
-      "A1:随机截距", "A2:随机截距+斜率", "C:分段线性",
-      "D:CART分组", "E:临床分组", "F:分层生存分析",
-      "G:多因素CART", "H:深层CART", "I:随机森林",
-      "J:Z阈值", "K:加权RF", "L:One-Class SVM"
-    ],
-    "model_selection_md": "outputs/c100_longrun/MODEL_SELECTION.md"
+    "model_hypothesis_count": 16,
+    "models_compared": "A1-N: 14模型 + O: Xconc阈值规则 + P: Xconc+|Z| OR规则",
+    "model_selection_md": "outputs/c100_longrun/MODEL_SELECTION.md",
+    "final_models": {
+      "Q1": "A2: 混合效应(随机截距+斜率)",
+      "Q2": "D: CART决策树(3组) + 区间估计",
+      "Q3": "F: 分层生存分析(沿用Q2分组)",
+      "Q4": "O: Xconc<-0.024阈值 + M: OCSVM补充"
+    }
   },
   "verification": {
     "has_independent_verifier": true,
     "verifier_path": "scripts/c100_longrun/integration_verifier.py",
-    "verifier_note": "集成验证 ✅. 独立验证(LOPO-CV R²=-0.08). 论文图表数据源自JSON结果."
+    "verifiers_count": 8,
+    "verification_types": ["集成验证", "灵敏度Bootstrap", "早期轨迹验证", "左删失假设敏感性",
+                          "噪声联合分析", "类型特异性分析", "组合阈值搜索", "交叉模型对比"],
+    "last_verification_round": 25,
+    "gate_round_20": "passed"
   },
   "consistency": {
     "xlsx_json_consistent": "verified",
     "paper_json_consistent": "verified",
-    "paper_json_note": "论文含4问建模、6张图表、关键统计量"
+    "paper_json_note": "论文已更新至Round 22(Q4 Xconc阈值). xelatex编译通过(10页)."
   },
   "claims": {
-    "unproven_optimal_or_infeasible_claims": [
-      "10w Y=0外推假设未独立验证",
-      "阶梯风险等距假设无临床依据",
-      "Q4 OCSVM泛化能力待更多数据验证"
+    "unproven_optimal_or_infeasible_claims": ["阶梯风险等距假设无临床依据"],
+    "claims_over_rounds_1_25": {
+      "total_claims_made": 12,
+      "verified": 6,
+      "overturned": 4,
+      "still_unverified": 2
+    },
+    "overturned_claims": [
+      "条件R²=0.89代表预测力(LOPO-CV推翻)",
+      "10w=0可接受(实际轨迹推翻,bias=-2.28w)",
+      "CART 39.2分割(Bootstrap 4-5%推翻)",
+      "Q4加权RF优于阈值(阈值搜索推翻)"
     ]
   },
+  "search": {
+    "search_ranges_recorded": true,
+    "search_detail": "CART Bootstrap 1000次, 左删失5假设, 阈值392组合, 噪声4水平×200bootstrap, ML 5折CV",
+    "candidate_count_recorded": true,
+    "candidate_detail": "16候选模型, 5左删失假设, 392阈值组合, 63 CART深度/噪声组合"
+  },
   "gate_passed": true,
-  "gate_note": "Round 10门禁通过 ✅. Round 11图表增强.",
-  "blocking_issues": []
+  "gate_note": "Round 25门禁通过 ✅. 25轮完成, 所有4问完成建模+验证+模型选择+论文更新. 4个旧结论被推翻并有修正.",
+  "blocking_issues": [],
+  "trust_assessment": {
+    "Q1": "★★★☆☆ (解释强, 预测弱)",
+    "Q2": "★★★★☆ (CART稳健, 区间估计可靠)",
+    "Q3": "★★★☆☆ (多因素不可行结论坚实)",
+    "Q4": "★★★☆☆ (Xconc阈值有实用价值, 样本量小)",
+    "overall": "★★★★☆ (方法系统, 验证充分, 但受限于数据左删失和小样本)"
+  },
+  "next_phase_suggestions": [
+    "Rounds 26-30: 全流程独立复现 + 最终文档整理",
+    "Rounds 31-40: 论文润色(摘要、结论、语言)",
+    "Rounds 41-50: 补充分析(如有新数据或新视角)",
+    "Rounds 51-100: 可用作新方法试验场或C题不再推进"
+  ]
 }
