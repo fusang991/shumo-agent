@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import time
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,44 +42,80 @@ def sync_project_skills(
         return []
 
     destination_root = project_root / ".claude" / "skills"
-    _validate_source_roots(source_roots, destination_root)
-    desired = _collect_source_skills(source_roots)
-    if not desired:
-        _remove_stale_managed_skills(destination_root, source_roots, desired)
-        return []
+    with _skill_sync_lock(project_root):
+        _validate_source_roots(source_roots, destination_root)
+        desired = _collect_source_skills(source_roots)
+        if not desired:
+            _remove_stale_managed_skills(destination_root, source_roots, desired)
+            return []
 
-    destination_root.mkdir(parents=True, exist_ok=True)
-    synced: list[Path] = []
-    for skill_name, source_dir in desired.items():
-        destination_dir = destination_root / skill_name
-        signature = _skill_signature(source_dir)
-        marker = _read_marker(destination_dir)
+        destination_root.mkdir(parents=True, exist_ok=True)
+        synced: list[Path] = []
+        for skill_name, source_dir in desired.items():
+            destination_dir = destination_root / skill_name
+            signature = _skill_signature(source_dir)
+            marker = _read_marker(destination_dir)
 
-        if destination_dir.exists() and marker is None:
-            raise RuntimeError(
-                f"Refusing to overwrite unmanaged Claude skill: {destination_dir}"
+            if destination_dir.exists() and marker is None:
+                raise RuntimeError(
+                    f"Refusing to overwrite unmanaged Claude skill: {destination_dir}"
+                )
+            if marker and marker.get("signature") == signature:
+                synced.append(destination_dir)
+                continue
+
+            if destination_dir.exists():
+                shutil.rmtree(destination_dir)
+            _copy_skill_dir(source_dir, destination_dir)
+            _write_marker(
+                destination_dir,
+                {
+                    "managed_by": "freeecode",
+                    "source": _relative_or_absolute(source_dir, project_root),
+                    "source_root": _relative_or_absolute(source_dir.parent, project_root),
+                    "signature": signature,
+                    "updated_at": datetime.now(timezone.utc).isoformat(),
+                },
             )
-        if marker and marker.get("signature") == signature:
             synced.append(destination_dir)
-            continue
 
-        if destination_dir.exists():
-            shutil.rmtree(destination_dir)
-        _copy_skill_dir(source_dir, destination_dir)
-        _write_marker(
-            destination_dir,
-            {
-                "managed_by": "freeecode",
-                "source": _relative_or_absolute(source_dir, project_root),
-                "source_root": _relative_or_absolute(source_dir.parent, project_root),
-                "signature": signature,
-                "updated_at": datetime.now(timezone.utc).isoformat(),
-            },
-        )
-        synced.append(destination_dir)
+        _remove_stale_managed_skills(destination_root, source_roots, desired)
+        return synced
 
-    _remove_stale_managed_skills(destination_root, source_roots, desired)
-    return synced
+
+class _skill_sync_lock:
+    def __init__(self, project_root: Path, timeout_seconds: float = 60.0) -> None:
+        self._lock_dir = project_root / ".claude"
+        self._lock_path = self._lock_dir / ".freeecode-skills.lock"
+        self._timeout_seconds = timeout_seconds
+        self._fd: int | None = None
+
+    def __enter__(self) -> None:
+        self._lock_dir.mkdir(parents=True, exist_ok=True)
+        start = time.monotonic()
+        while True:
+            try:
+                self._fd = os.open(
+                    self._lock_path,
+                    os.O_CREAT | os.O_EXCL | os.O_WRONLY,
+                )
+                os.write(self._fd, str(os.getpid()).encode("ascii"))
+                return
+            except FileExistsError:
+                if time.monotonic() - start >= self._timeout_seconds:
+                    raise RuntimeError(
+                        f"Timed out waiting for Freeecode skill sync lock: {self._lock_path}"
+                    )
+                time.sleep(0.1)
+
+    def __exit__(self, exc_type: object, exc: object, tb: object) -> None:
+        if self._fd is not None:
+            os.close(self._fd)
+            self._fd = None
+        try:
+            self._lock_path.unlink()
+        except FileNotFoundError:
+            pass
 
 
 def _resolve_skill_roots(project_root: Path, skills: SkillConfig) -> list[Path]:
