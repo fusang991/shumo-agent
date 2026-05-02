@@ -1,0 +1,19 @@
+{
+  "problem": 4,
+  "kinematic_scheme": "B (继承水平速度, 物理正确)",
+  "target": "M1",
+  "total_shielding_time_s": 14.90,
+  "contribution_breakdown": {
+    "FY1": {"shielding_s": 4.90, "params": {"angle": 178.0, "speed": 87.0, "deploy": 0.0, "burst": 2.62}},
+    "FY2": {"shielding_s": 4.40, "params": {"angle": 260.0, "speed": 80.0, "deploy": 11.0, "burst": 6.5}},
+    "FY3": {"shielding_s": 7.50, "params": {"angle": 95.0, "speed": 140.0, "deploy": 17.5, "burst": 4.75}},
+    "note": "FY1覆盖早期(t~3-23s), FY2覆盖中期(t~18-38s), FY3覆盖中后期(t~22-42s), 部分重叠"
+  },
+  "old_result": {"scheme_A": 5.00, "note": "旧结果FY1贡献4.85s, FY2/FY3离LOS过远(基于错误运动学假设)"},
+  "improvement": "14.90s vs 5.00s (旧方案A), FY2/FY3在方案B下因继承水平速度可以飞向LOS并有效遮蔽",
+  "drones": [
+    {"drone_id": "FY1", "flight_angle_deg": 178.0, "flight_speed_m_s": 87.0, "deploy_delay_s": 0.0, "burst_delay_s": 2.62},
+    {"drone_id": "FY2", "flight_angle_deg": 260.0, "flight_speed_m_s": 80.0, "deploy_delay_s": 11.0, "burst_delay_s": 6.5},
+    {"drone_id": "FY3", "flight_angle_deg": 95.0, "flight_speed_m_s": 140.0, "deploy_delay_s": 17.5, "burst_delay_s": 4.75}
+  ]
+}

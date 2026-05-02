@@ -1,0 +1,50 @@
+{
+  "experiment": "compare_kinematics_q2",
+  "round": 2,
+  "scheme_A": {
+    "description": "自由落体(旧实现) - 炸弹无水平速度",
+    "optimal": {
+      "flight_angle_deg": 174.0,
+      "flight_speed_m_s": 128.0,
+      "deploy_delay_s": 0.5,
+      "burst_delay_s": 2.0,
+      "effective_shielding_s": 4.85
+    },
+    "total_valid_configs": 8
+  },
+  "scheme_B": {
+    "description": "继承水平速度(物理正确) - 炸弹保持无人机速度",
+    "optimal": {
+      "flight_angle_deg": 178.0,
+      "flight_speed_m_s": 90.0,
+      "deploy_delay_s": 0.0,
+      "burst_delay_s": 2.62,
+      "effective_shielding_s": 4.80
+    },
+    "total_valid_configs": 12
+  },
+  "cross_validation": {
+    "old_params_under_scheme_B": {
+      "params": "174°, 130m/s, 0.5s部署, 2.0s起爆",
+      "result": 0.0,
+      "note": "旧最优参数在正确物理下完全无效(0.00s)!"
+    },
+    "new_params_under_scheme_A": {
+      "params": "178°, 90m/s, 0.0s部署, 2.62s起爆",
+      "result": 0.0,
+      "note": "新最优参数在旧模型下也完全无效(0.00s)"
+    },
+    "old_optimal_under_scheme_A": {
+      "params": "174°, 128m/s, 0.5s部署, 2.0s起爆",
+      "result": 4.85,
+      "note": "旧参数在旧模型中正常工作"
+    },
+    "new_optimal_under_scheme_B": {
+      "params": "178°, 90m/s, 0.0s部署, 2.62s起爆",
+      "result": 4.80,
+      "note": "新参数在正确物理中正常工作"
+    }
+  },
+  "key_finding": "两种运动学假设下Q2最优遮蔽时长接近(4.85s vs 4.80s)，但最优参数策略完全不同。参数在两个模型间不可迁移——旧最优参数在方案B下遮蔽为0.00s。所有旧Q2-Q5结果基于方案A，全部不可信。",
+  "recommendation": "立即弃用方案A。Q2-Q5全部在方案B(继承水平速度)下重新求解。旧结果不得作为最终答案引用。"
+}

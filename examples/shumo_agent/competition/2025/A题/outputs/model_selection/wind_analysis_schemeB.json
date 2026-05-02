@@ -1,0 +1,330 @@
+{
+  "Q2_FY1_M1": {
+    "baseline": 4.9,
+    "wind_results": [
+      {
+        "wind_name": "无风",
+        "wind_vx": 0.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.9,
+        "delta_s": 0.0
+      },
+      {
+        "wind_name": "顺风(+x)",
+        "wind_vx": 5.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.5,
+        "delta_s": -0.4
+      },
+      {
+        "wind_name": "逆风(-x)",
+        "wind_vx": -5.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.1,
+        "delta_s": 0.2
+      },
+      {
+        "wind_name": "侧风+y",
+        "wind_vx": 0.0,
+        "wind_vy": 5.0,
+        "shielding_s": 2.2,
+        "delta_s": -2.7
+      },
+      {
+        "wind_name": "侧风-y",
+        "wind_vx": 0.0,
+        "wind_vy": -5.0,
+        "shielding_s": 0.0,
+        "delta_s": -4.9
+      },
+      {
+        "wind_name": "强顺风(+x)",
+        "wind_vx": 10.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.0,
+        "delta_s": -0.9
+      },
+      {
+        "wind_name": "强逆风(-x)",
+        "wind_vx": -10.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.1,
+        "delta_s": 0.2
+      },
+      {
+        "wind_name": "强侧风+y",
+        "wind_vx": 0.0,
+        "wind_vy": 10.0,
+        "shielding_s": 1.3,
+        "delta_s": -3.6
+      },
+      {
+        "wind_name": "强侧风-y",
+        "wind_vx": 0.0,
+        "wind_vy": -10.0,
+        "shielding_s": 0.0,
+        "delta_s": -4.9
+      },
+      {
+        "wind_name": "斜风(3,4)",
+        "wind_vx": 3.0,
+        "wind_vy": 4.0,
+        "shielding_s": 2.6,
+        "delta_s": -2.3
+      },
+      {
+        "wind_name": "强斜风(7,7)",
+        "wind_vx": 7.0,
+        "wind_vy": 7.0,
+        "shielding_s": 1.7,
+        "delta_s": -3.2
+      }
+    ]
+  },
+  "Q4_FY2_M1": {
+    "baseline": 4.4,
+    "wind_results": [
+      {
+        "wind_name": "无风",
+        "wind_vx": 0.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.4,
+        "delta_s": 0.0
+      },
+      {
+        "wind_name": "顺风(+x)",
+        "wind_vx": 5.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.1,
+        "delta_s": -0.3
+      },
+      {
+        "wind_name": "逆风(-x)",
+        "wind_vx": -5.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.5,
+        "delta_s": 0.1
+      },
+      {
+        "wind_name": "侧风+y",
+        "wind_vx": 0.0,
+        "wind_vy": 5.0,
+        "shielding_s": 1.5,
+        "delta_s": -2.9
+      },
+      {
+        "wind_name": "侧风-y",
+        "wind_vx": 0.0,
+        "wind_vy": -5.0,
+        "shielding_s": 0.0,
+        "delta_s": -4.4
+      },
+      {
+        "wind_name": "强顺风(+x)",
+        "wind_vx": 10.0,
+        "wind_vy": 0.0,
+        "shielding_s": 3.8,
+        "delta_s": -0.6
+      },
+      {
+        "wind_name": "强逆风(-x)",
+        "wind_vx": -10.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.3,
+        "delta_s": -0.1
+      },
+      {
+        "wind_name": "强侧风+y",
+        "wind_vx": 0.0,
+        "wind_vy": 10.0,
+        "shielding_s": 0.0,
+        "delta_s": -4.4
+      },
+      {
+        "wind_name": "强侧风-y",
+        "wind_vx": 0.0,
+        "wind_vy": -10.0,
+        "shielding_s": 0.0,
+        "delta_s": -4.4
+      },
+      {
+        "wind_name": "斜风(3,4)",
+        "wind_vx": 3.0,
+        "wind_vy": 4.0,
+        "shielding_s": 2.0,
+        "delta_s": -2.4
+      },
+      {
+        "wind_name": "强斜风(7,7)",
+        "wind_vx": 7.0,
+        "wind_vy": 7.0,
+        "shielding_s": 1.2,
+        "delta_s": -3.2
+      }
+    ]
+  },
+  "Q5_FY3_M1": {
+    "baseline": 5.8,
+    "wind_results": [
+      {
+        "wind_name": "无风",
+        "wind_vx": 0.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.8,
+        "delta_s": 0.0
+      },
+      {
+        "wind_name": "顺风(+x)",
+        "wind_vx": 5.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.9,
+        "delta_s": 0.1
+      },
+      {
+        "wind_name": "逆风(-x)",
+        "wind_vx": -5.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.2,
+        "delta_s": -0.6
+      },
+      {
+        "wind_name": "侧风+y",
+        "wind_vx": 0.0,
+        "wind_vy": 5.0,
+        "shielding_s": 0.0,
+        "delta_s": -5.8
+      },
+      {
+        "wind_name": "侧风-y",
+        "wind_vx": 0.0,
+        "wind_vy": -5.0,
+        "shielding_s": 0.0,
+        "delta_s": -5.8
+      },
+      {
+        "wind_name": "强顺风(+x)",
+        "wind_vx": 10.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.6,
+        "delta_s": -0.2
+      },
+      {
+        "wind_name": "强逆风(-x)",
+        "wind_vx": -10.0,
+        "wind_vy": 0.0,
+        "shielding_s": 3.8,
+        "delta_s": -2.0
+      },
+      {
+        "wind_name": "强侧风+y",
+        "wind_vx": 0.0,
+        "wind_vy": 10.0,
+        "shielding_s": 0.0,
+        "delta_s": -5.8
+      },
+      {
+        "wind_name": "强侧风-y",
+        "wind_vx": 0.0,
+        "wind_vy": -10.0,
+        "shielding_s": 0.0,
+        "delta_s": -5.8
+      },
+      {
+        "wind_name": "斜风(3,4)",
+        "wind_vx": 3.0,
+        "wind_vy": 4.0,
+        "shielding_s": 0.0,
+        "delta_s": -5.8
+      },
+      {
+        "wind_name": "强斜风(7,7)",
+        "wind_vx": 7.0,
+        "wind_vy": 7.0,
+        "shielding_s": 0.0,
+        "delta_s": -5.8
+      }
+    ]
+  },
+  "Q5_FY2_M2": {
+    "baseline": 5.1,
+    "wind_results": [
+      {
+        "wind_name": "无风",
+        "wind_vx": 0.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.1,
+        "delta_s": 0.0
+      },
+      {
+        "wind_name": "顺风(+x)",
+        "wind_vx": 5.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.8,
+        "delta_s": -0.3
+      },
+      {
+        "wind_name": "逆风(-x)",
+        "wind_vx": -5.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.4,
+        "delta_s": 0.3
+      },
+      {
+        "wind_name": "侧风+y",
+        "wind_vx": 0.0,
+        "wind_vy": 5.0,
+        "shielding_s": 2.4,
+        "delta_s": -2.7
+      },
+      {
+        "wind_name": "侧风-y",
+        "wind_vx": 0.0,
+        "wind_vy": -5.0,
+        "shielding_s": 1.4,
+        "delta_s": -3.7
+      },
+      {
+        "wind_name": "强顺风(+x)",
+        "wind_vx": 10.0,
+        "wind_vy": 0.0,
+        "shielding_s": 4.4,
+        "delta_s": -0.7
+      },
+      {
+        "wind_name": "强逆风(-x)",
+        "wind_vx": -10.0,
+        "wind_vy": 0.0,
+        "shielding_s": 5.5,
+        "delta_s": 0.4
+      },
+      {
+        "wind_name": "强侧风+y",
+        "wind_vx": 0.0,
+        "wind_vy": 10.0,
+        "shielding_s": 1.5,
+        "delta_s": -3.6
+      },
+      {
+        "wind_name": "强侧风-y",
+        "wind_vx": 0.0,
+        "wind_vy": -10.0,
+        "shielding_s": 0.2,
+        "delta_s": -4.9
+      },
+      {
+        "wind_name": "斜风(3,4)",
+        "wind_vx": 3.0,
+        "wind_vy": 4.0,
+        "shielding_s": 2.8,
+        "delta_s": -2.3
+      },
+      {
+        "wind_name": "强斜风(7,7)",
+        "wind_vx": 7.0,
+        "wind_vy": 7.0,
+        "shielding_s": 2.0,
+        "delta_s": -3.1
+      }
+    ]
+  }
+}

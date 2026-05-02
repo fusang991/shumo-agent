@@ -1,0 +1,51 @@
+{
+  "experiment": "compare_kinematics_q1",
+  "round": 1,
+  "schemes": {
+    "A_free_fall": {
+      "scheme": "A",
+      "drone": "FY1",
+      "target": "M1",
+      "drone_angle_deg": 180.0,
+      "drone_speed": 120.0,
+      "task_to_deploy": 1.5,
+      "deploy_to_burst": 3.6,
+      "drop_pos": [17620.0, 0.0, 1800.0],
+      "burst_pos": [17620.0, 0.0, 1736.5],
+      "burst_time": 5.1,
+      "missile_flight_time": 67.0,
+      "effective_shielding_time": 0.0
+    },
+    "B_projectile": {
+      "scheme": "B",
+      "drone": "FY1",
+      "target": "M1",
+      "drone_angle_deg": 180.0,
+      "drone_speed": 120.0,
+      "task_to_deploy": 1.5,
+      "deploy_to_burst": 3.6,
+      "drop_pos": [17620.0, 0.0, 1800.0],
+      "burst_pos": [17188.0, 0.0, 1736.5],
+      "burst_time": 5.1,
+      "missile_flight_time": 67.0,
+      "effective_shielding_time": 1.45
+    }
+  },
+  "difference_s": 1.45,
+  "q1_gate_passed": false,
+  "geometry_analysis": {
+    "scheme_A": {
+      "min_perp_distance_m": 27.03,
+      "min_perp_time_s": 5.10,
+      "reason": "burst_x=17620, M1-LOS在x=17620处y≠0而烟幕y=0, 水平偏距>有效半径"
+    },
+    "scheme_B": {
+      "min_perp_distance_m": 4.75,
+      "min_perp_time_s": 9.41,
+      "reason": "burst_x=17188(继承速度多飞432m), 烟幕更靠近M1飞行末端, LOS垂距4.75m<10m遮蔽有效"
+    }
+  },
+  "conclusion": "方案A(自由落体)下Q1遮蔽=0.00s，方案B(继承水平速度)下Q1遮蔽=1.45s。差异1.45s远>0.5s门限，Q1门禁触发。方案B中炸弹继承120m/s水平速度多飞432m，burst点从x=17620移至x=17188，在M1飞行末端(t~9.4s)使LOS垂距降至4.75m(<10m)，产生有效遮蔽。旧结论0.00s基于错误运动学假设，不可作为最终答案。",
+  "q1_gate_verdict": "Q1门禁触发 — 旧结果0.00s基于方案A，不可作为最终答案",
+  "recommendation": "方案B(继承水平速度)为物理正确模型。旧Q2-Q5结果全部基于方案A，必须用方案B重新求解。先对Q1参数在方案B下做精细验证(更高时间分辨率)，然后进入Q2-Q5全量重算。"
+}

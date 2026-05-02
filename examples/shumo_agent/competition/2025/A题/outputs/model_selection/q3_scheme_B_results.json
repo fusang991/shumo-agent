@@ -1,0 +1,26 @@
+{
+  "problem": 3,
+  "drone": "FY1",
+  "target": "M1",
+  "kinematic_scheme": "B (继承水平速度, 物理正确)",
+  "flight_angle_deg": 178.0,
+  "flight_speed_m_s": 87.0,
+  "bombs": [
+    {
+      "bomb_id": 1,
+      "deploy_delay_s": 0.0,
+      "burst_delay_s": 2.62,
+      "burst_time_s": 2.62,
+      "burst_pos": [17572.2, 7.95, 1766.36]
+    }
+  ],
+  "total_shielding_time_s": 4.90,
+  "additional_bombs_improve": false,
+  "reason_no_improvement": "相对速度约束：M1以300m/s飞行，无人机以~87m/s飞行，有效时间窗口仅约13s。单弹最优已覆盖主要窗口。额外弹投放时无人机位置已前移，起爆点在M1后方，无法有效遮蔽LOS。",
+  "old_result_comparison": {
+    "old_scheme_A_result": 4.85,
+    "new_scheme_B_result": 4.90,
+    "difference": 0.05,
+    "note": "数值相近但物理机制不同。旧结果基于错误运动学假设，最优参数不可迁移。"
+  }
+}

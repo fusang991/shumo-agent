@@ -1,0 +1,46 @@
+{
+  "problem": 5,
+  "kinematic_scheme": "B (继承水平速度, 物理正确)",
+  "strategy": "Strategy A: 最大化M1和M2覆盖",
+  "missile_coverage": {
+    "M1": {
+      "total_s": 10.75,
+      "contributions": [
+        {"drone": "FY1", "angle": 178.0, "speed": 87.0, "deploy": 0.0, "burst": 2.62, "shielding_s": 4.90},
+        {"drone": "FY3", "angle": 100.0, "speed": 131.0, "deploy": 19.0, "burst": 5.0, "shielding_s": 5.85}
+      ]
+    },
+    "M2": {
+      "total_s": 8.80,
+      "contributions": [
+        {"drone": "FY2", "angle": 225.0, "speed": 102.0, "deploy": 8.0, "burst": 6.0, "shielding_s": 5.20},
+        {"drone": "FY5", "angle": 130.0, "speed": 140.0, "deploy": 18.0, "burst": 4.0, "shielding_s": 3.60}
+      ]
+    },
+    "M3": {
+      "total_s": 0.0,
+      "reason": "无可用无人机。FY2可覆盖M3(3.90s)但需放弃M2覆盖(8.80s)，权衡后选择集中覆盖M2"
+    }
+  },
+  "total_shielding_time_s": 19.55,
+  "alternative_strategies": {
+    "Strategy_B": {
+      "description": "平衡分配FY2→M3",
+      "M1": {"FY1+FY3": 10.75},
+      "M2": {"FY5_only": 3.60},
+      "M3": {"FY2": 3.90},
+      "total": 18.25
+    }
+  },
+  "unusable_drones": {
+    "FY4": "全部导弹0.00s — 几何位置(y=2000)过偏，即使继承速度也无法到达LOS",
+    "FY1_M2_M3": "0.00s — FY1只能覆盖M1",
+    "FY3_M2_M3": "0.00s — FY3只能覆盖M1",
+    "FY5_M3": "0.00s — FY5只能覆盖M2"
+  },
+  "old_result": {
+    "scheme_A": 13.85,
+    "note": "旧方案A: FY1→M1:4.85s, FY2→M2:4.60s, FY3→M3:4.40s"
+  },
+  "improvement": "19.55s vs 13.85s (旧), 关键原因: FY3在方案B下可覆盖M1(旧假设下不行), FY5可覆盖M2(旧假设下不行)"
+}
