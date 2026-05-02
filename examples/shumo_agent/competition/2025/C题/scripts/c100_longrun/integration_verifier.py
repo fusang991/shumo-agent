@@ -202,7 +202,7 @@ def main():
         if missing:
             print(f"  未完成的 JSON: {missing}")
         else:
-            print(f"  ✓ 所有 5 个问题 JSON 齐全")
+            print(f"  ✓ 所有 {len(q_questions)} 个问题 JSON 齐全")
 
     # ── 6. 论文与JSON一致性 ──
     print(f"\n【6/7】论文与JSON一致性简要检查")

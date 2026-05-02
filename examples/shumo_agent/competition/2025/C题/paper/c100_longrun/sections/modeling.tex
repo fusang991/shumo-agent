@@ -62,7 +62,7 @@ Y_{ij} = (\beta_0 + b_{0i}) + (\beta_1 + b_{1i}) t_{ij} + \beta_2 t_{ij}^2 + \be
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{figures/fig1_q1_fit.png}
-    \caption{不同BMI组Y染色体浓度随孕周变化趋势（含4\%阈值线）}
+    \caption{不同BMI组Y染色体浓度随孕周变化趋势（含4\%阈值线）。高BMI组在相同孕周时浓度显著低于中低BMI组，达标时间相应延迟。}
     \label{fig:q1_fit}
 \end{figure}
 
@@ -104,7 +104,7 @@ t_i^{\text{上限}} = t_{i1}
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{figures/fig2_q2_attainment.png}
-    \caption{不同BMI组Y染色体浓度达标概率曲线}
+    \caption{不同BMI组Y染色体浓度达标概率曲线。中BMI组最早达到90\%达标概率（13.8周），高BMI组延迟至21.3周。}
     \label{fig:q2_attainment}
 \end{figure}
 
@@ -151,7 +151,7 @@ w^* = \min\{ w : P_{\text{达标}}(w) \geq \theta \}
 
 选定阈值 $\theta = 0.90$，理由：$\theta = 0.85$ 太激进（15\%孕妇可能未达标），$\theta = 0.95$ 太保守（将检测推至晚期窗口），$\theta = 0.90$ 是临床可接受的最优平衡。同时报告 $\theta = 0.95$ 作为推荐区间上界。
 
-此前曾考虑 $w^* = \arg\min R(w) \cdot (1-P(w))$ 的风险-收益权衡框架，但该框架存在根本性缺陷：当 $\lim_{w \to w_0} P(w) = 1$ 时目标值趋于 0，无论风险函数形式如何，最优时点总被推向 $P=1$ 的窗口末端。因此采用达标概率阈值法作为最终方案。
+作为对比，还曾考虑 $w^* = \arg\min R(w) \cdot (1-P(w))$ 的风险-收益权衡框架。但该框架存在根本性缺陷：当 $P(w) \to 1$ 时目标值趋于 0，无论风险函数形式如何，最优时点总被推向 $P=1$ 的窗口末端（见 6.3 节敏感性分析），不具有临床可操作性。因此采用达标概率阈值法作为最终方案。
 
 \subsubsection{最终推荐方案}
 
@@ -249,7 +249,7 @@ One-Class SVM 在仅利用 130 例正常样本训练的条件下，通过学习�
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/fig5_q4_xconc.png}
-    \caption{正常与异常组X染色体浓度分布对比}
+    \caption{正常与异常组X染色体浓度分布对比。异常组X浓度系统性偏负（均值$-0.024$ vs $-0.004$），为阈值规则提供区分基础。}
     \label{fig:q4_xconc}
 \end{figure}
 

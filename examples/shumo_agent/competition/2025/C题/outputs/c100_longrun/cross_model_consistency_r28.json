@@ -95,7 +95,7 @@
         "  ✓ Q1 LOPO-CV R²(仅FE) = -0.0807 (不同含义, 不直接比较)",
         "  ✓ Q2/Q3 CART 分割点完全一致 (4组)",
         "  ✓ Q4 Xconc 最优阈值 -0.0240 ≈ -0.024",
-        "  ✓ Scoreboard round=157",
+        "  ✓ Scoreboard round=177",
         "  ✓ 0/0 门禁通过"
       ]
     }
