@@ -39,13 +39,55 @@ for ($Segment = 1; $Segment -le $Runs; $Segment++) {
     Write-Host "[freeecode-batch] config: $Config"
     Write-Host "[freeecode-batch] log: $LogPath"
 
-    $Args = @("run", ".\phase2\freeecode.py", "--config", $Config)
+    $CommandArgs = @("run", ".\phase2\freeecode.py", "--config", $Config)
     if ($DryRun) {
-        $Args += "--dry-run"
+        $CommandArgs += "--dry-run"
     }
 
-    & uv @Args 2>&1 | Tee-Object -FilePath $LogPath
-    $ExitCode = $LASTEXITCODE
+    $StdoutPath = "$LogPath.stdout"
+    $StderrPath = "$LogPath.stderr"
+    Remove-Item -LiteralPath $StdoutPath, $StderrPath -ErrorAction SilentlyContinue
+
+    $Process = Start-Process `
+        -FilePath "uv" `
+        -ArgumentList $CommandArgs `
+        -WorkingDirectory $ProjectRoot `
+        -NoNewWindow `
+        -Wait `
+        -PassThru `
+        -RedirectStandardOutput $StdoutPath `
+        -RedirectStandardError $StderrPath
+    $ExitCode = $Process.ExitCode
+
+    $StdoutText = if (Test-Path $StdoutPath) {
+        Get-Content -LiteralPath $StdoutPath -Raw -Encoding UTF8
+    } else {
+        ""
+    }
+    $StderrText = if (Test-Path $StderrPath) {
+        Get-Content -LiteralPath $StderrPath -Raw -Encoding UTF8
+    } else {
+        ""
+    }
+
+    $Combined = @()
+    if ($StdoutText) {
+        $Combined += "[stdout]"
+        $Combined += $StdoutText.TrimEnd()
+    }
+    if ($StderrText) {
+        $Combined += "[stderr]"
+        $Combined += $StderrText.TrimEnd()
+    }
+    $Combined -join [Environment]::NewLine | Set-Content -LiteralPath $LogPath -Encoding UTF8
+    Remove-Item -LiteralPath $StdoutPath, $StderrPath -ErrorAction SilentlyContinue
+
+    if ($StdoutText) {
+        Write-Host $StdoutText.TrimEnd()
+    }
+    if ($StderrText) {
+        Write-Host $StderrText.TrimEnd() -ForegroundColor Yellow
+    }
 
     $Timestamp = Get-Date -Format "o"
     "$Timestamp`t$Segment`t$Mode`t$ExitCode`t$LogPath" | Add-Content -Encoding UTF8 $SummaryPath
