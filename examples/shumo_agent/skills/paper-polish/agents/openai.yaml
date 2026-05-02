@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Polish"
+  short_description: "Turn modeling artifacts into polished contest-paper prose"
+  default_prompt: "Polish the paper using verified results and preserve numeric consistency."

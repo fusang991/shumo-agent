@@ -1,0 +1,4 @@
+interface:
+  display_name: "Judge Review"
+  short_description: "Review a math modeling paper like a contest judge"
+  default_prompt: "Review the paper as a contest judge and list blocking issues before praise."
