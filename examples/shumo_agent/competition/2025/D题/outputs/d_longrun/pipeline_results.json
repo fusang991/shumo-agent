@@ -1,0 +1,170 @@
+{
+  "mine1_q1": {
+    "use_gravity": false,
+    "nodes_reached": 663
+  },
+  "mine1_q2": [
+    {
+      "worker": 1,
+      "position": [
+        5808.18,
+        5367.75,
+        10.0
+      ],
+      "exit_node": "P0393",
+      "escape_time": 14.85,
+      "path_length": 42,
+      "safe": true
+    },
+    {
+      "worker": 2,
+      "position": [
+        5194.0,
+        4785.31,
+        10.0
+      ],
+      "exit_node": "P0393",
+      "escape_time": 11.23,
+      "path_length": 30,
+      "safe": true
+    },
+    {
+      "worker": 3,
+      "position": [
+        6190.81,
+        3434.29,
+        10.0
+      ],
+      "exit_node": "P0393",
+      "escape_time": 16.94,
+      "path_length": 40,
+      "safe": true
+    }
+  ],
+  "mine1_q3": {
+    "use_gravity": false,
+    "nodes_reached": 663
+  },
+  "mine1_q4": [
+    {
+      "worker": 1,
+      "position": [
+        5808.18,
+        5367.75,
+        10.0
+      ],
+      "exit_node": "P0393",
+      "escape_time": 14.85,
+      "path_length": 42,
+      "safe": true
+    },
+    {
+      "worker": 2,
+      "position": [
+        5194.0,
+        4785.31,
+        10.0
+      ],
+      "exit_node": "P0393",
+      "escape_time": 11.23,
+      "path_length": 30,
+      "safe": true
+    },
+    {
+      "worker": 3,
+      "position": [
+        6190.81,
+        3434.29,
+        10.0
+      ],
+      "exit_node": "P0393",
+      "escape_time": 16.94,
+      "path_length": 40,
+      "safe": true
+    }
+  ],
+  "mine2_q1": {
+    "use_gravity": true,
+    "nodes_reached": 663
+  },
+  "mine2_q2": [
+    {
+      "worker": 1,
+      "position": [
+        4395.15,
+        4614.53,
+        6.59
+      ],
+      "exit_node": "P0393",
+      "escape_time": 11.26,
+      "path_length": 30,
+      "safe": true
+    },
+    {
+      "worker": 2,
+      "position": [
+        3398.34,
+        5965.56,
+        1.31
+      ],
+      "exit_node": "P0393",
+      "escape_time": 16.97,
+      "path_length": 40,
+      "safe": true
+    },
+    {
+      "worker": 3,
+      "position": [
+        3879.44,
+        4125.47,
+        6.22
+      ],
+      "exit_node": "P0393",
+      "escape_time": 14.58,
+      "path_length": 32,
+      "safe": true
+    }
+  ],
+  "mine2_q3": {
+    "use_gravity": true,
+    "nodes_reached": 663
+  },
+  "mine2_q4": [
+    {
+      "worker": 1,
+      "position": [
+        4395.15,
+        4614.53,
+        6.59
+      ],
+      "exit_node": "P0393",
+      "escape_time": 11.26,
+      "path_length": 30,
+      "safe": true
+    },
+    {
+      "worker": 2,
+      "position": [
+        3398.34,
+        5965.56,
+        1.31
+      ],
+      "exit_node": "P0393",
+      "escape_time": 16.97,
+      "path_length": 40,
+      "safe": true
+    },
+    {
+      "worker": 3,
+      "position": [
+        3879.44,
+        4125.47,
+        6.22
+      ],
+      "exit_node": "P0393",
+      "escape_time": 14.58,
+      "path_length": 32,
+      "safe": true
+    }
+  ]
+}

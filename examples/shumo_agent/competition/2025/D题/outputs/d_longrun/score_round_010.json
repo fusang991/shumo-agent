@@ -1,0 +1,45 @@
+{
+  "round": 10,
+  "round_type": "paper_optimization",
+  "block": 3,
+  "round_in_block": 1,
+  "paper_state": "updated_from_round5_to_block2_results",
+  "sections_updated": [
+    "01_introduction: added two-model strategy description",
+    "02_assumptions: walking speed 4/1/2 m/s, dynamic flooding, new symbol table",
+    "03_q1: added R3 Manning gravity model, updated tables (3117/4048 min, +32%)",
+    "04_q2: full rewrite — dynamic flooding, problem speed rules, correct exits, 11-17 min",
+    "05_q3q4: updated numbers, dual-source merge strategy",
+    "06_validation: 34→45 items, gravity effect verification, clarified R1 sensitivity table",
+    "07_limitations: removed gravity-not-modeled, added R3 parameter sensitivity",
+    "08_conclusion: new numbers throughout, gravity quantification (M2/M1=1.324)",
+    "main.tex abstract: full rewrite with new numbers and two-model strategy"
+  ],
+  "verification": {
+    "latex_compile": "pass (13 pages, 0 errors)",
+    "numeric_consistency": "pass (paper-vs-JSON automated grep)",
+    "old_numbers_remaining": 0,
+    "validation_items": 55
+  },
+  "key_numeric_updates": [
+    "Q1 M1 max: 3038.29 → 3117.51 min",
+    "Q1 M2 max: 3038.39 → 4048.50 min (+32% gravity effect)",
+    "Q2 escape time: 2-11 → 11-17 min",
+    "Q2 walking speed: 1.5 m/s → 4/1/2 m/s (problem-stated)",
+    "Q3 M1 max: 3174.43 → 3046.97 min",
+    "Q3 M2 max: 3296.14 → 4048.50 min",
+    "Validation: 34 → 45 items"
+  ],
+  "judge_deductions_fixed": [
+    "BLOCKING: Old numbers throughout (replaced all sections)",
+    "BLOCKING: Walking speed 1.5 m/s contradicts problem (fixed to 4/1/2 m/s)",
+    "MAJOR: Exit P0355 contradicts problem coords (fixed to problem-stated exits)",
+    "MAJOR: Gravity listed as limitation (R3 now implemented, §7 updated)",
+    "MAJOR: §3 claimed both mines same (now shows +32% difference)",
+    "MAJOR: Dynamic flooding model missing (added to §4 + §6)"
+  ],
+  "remaining_judge_concerns": [
+    "Gravity_strength (α) parameter not systematically scanned",
+    "All escapes 11-17 min — may lack disaster urgency for judges"
+  ]
+}

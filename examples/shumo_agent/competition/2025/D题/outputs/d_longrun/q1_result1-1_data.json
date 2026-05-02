@@ -1,0 +1,15 @@
+{
+  "mine_id": 1,
+  "use_gravity": false,
+  "gravity_strength": 1.0,
+  "source_node": "P0358",
+  "source_coord": [
+    5349.03,
+    4931.9,
+    10.0
+  ],
+  "nodes_count": 663,
+  "max_arrival_time": 3117.51,
+  "mean_arrival_time": 1184.86,
+  "min_arrival_time": 79.22
+}

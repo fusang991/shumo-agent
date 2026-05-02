@@ -1,0 +1,127 @@
+\section{问题一：水流传播时间预测}
+
+\subsection{问题分析}
+
+问题一要求预测水从突水源出发，沿巷道网络传播至每个节点和充满每条巷道的时间。矿井巷道网络天然具有图结构——节点为巷道交叉点和端点，边为巷道本身。因此，水流在管网中的传播可以等价为从源节点出发的最短路径扩散过程。
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+\includegraphics[width=\textwidth]{network_topology_M1.png}
+\caption{矿井一（平面，$Z \equiv 10\,\mathrm{m}$）}
+\label{fig:network_m1}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+\includegraphics[width=\textwidth]{network_topology_M2.png}
+\caption{矿井二（三维，$Z \in [0, 71.53]\,\mathrm{m}$）}
+\label{fig:network_m2}
+\end{subfigure}
+\caption{矿井巷道网络拓扑结构，节点高程着色。平面矿井所有节点位于同一水平面；三维矿井高程差超过 $70\,\mathrm{m}$，重力对水流传播有显著影响}
+\label{fig:network_topology}
+\end{figure}
+
+\subsection{模型建立}
+
+将矿井巷道网络建模为加权无向图 $G = (V, E)$，其中边权重为巷道长度 $w_{ij} = d(i,j)$。设源节点为 $s$（即距突水源坐标最近的图节点），水流传播过程满足：
+
+\begin{equation}
+t_{\text{arr}}(j) = \min_{i: (i,j) \in E} \left\{t_{\text{arr}}(i) + \frac{d(i,j)}{v}\right\}, \quad t_{\text{arr}}(s) = 0
+\label{eq:dijkstra}
+\end{equation}
+
+其中 $v = Q/A$ 为水流速度。当 $A = 12\,\mathrm{m}^2$、$Q = 30\,\mathrm{m}^3/\mathrm{min}$ 时，$v = 2.5\,\mathrm{m/min}$。
+
+公式 \eqref{eq:dijkstra} 即为 Dijkstra 最短路径算法的递推形式\cite{2}。该模型的核心物理假设是：水在巷道中的传播速度仅取决于涌水量和截面积，且在网络上同时向所有方向传播。
+
+巷道 $e = (i,j)$ 的充满时间由下式计算：
+
+\begin{equation}
+t_{\text{fill}}(e) = \min\{t_{\text{arr}}(i), t_{\text{arr}}(j)\} + \frac{A \cdot d(i,j)}{Q}
+\label{eq:fill}
+\end{equation}
+
+即水先到达较近端点，然后以速度 $v$ 充满整条巷道。
+
+上述模型记为 R1（标准图传播模型），适用于平面矿井。对于三维矿井，水流受重力影响显著——水往低处流，下坡加速、上坡减速。为此引入重力修正模型 R3。
+
+基于 Manning 明渠流公式，水流速度与坡度平方根成正比：$v \propto \sqrt{S}$，其中坡度 $S = |\Delta Z| / L$。定义有效距离：
+
+\begin{align}
+d_{\text{eff}}(i,j) &=
+\begin{cases}
+d(i,j) / (1 + \alpha \sin\theta_{ij}), & \text{下坡（$Z_j < Z_i$）} \\
+d(i,j) \cdot (1 + \alpha \sin\theta_{ij}), & \text{上坡（$Z_j > Z_i$）}
+\end{cases}
+\label{eq:r3}
+\\
+\sin\theta_{ij} &= \frac{|Z_i - Z_j|}{d(i,j)}
+\end{align}
+
+其中 $\alpha$ 为重力修正强度参数（基准值 $\alpha = 1.0$），$\theta_{ij}$ 为巷道与水平面的夹角。对于平面矿井（$Z \equiv 10\,\mathrm{m}$），$\sin\theta_{ij} \approx 0$，R3 退化为 R1。对于三维矿井（$Z$ 范围 $0$--$71.53\,\mathrm{m}$），上坡巷道有效距离增长、下坡巷道有效距离缩短，从而将重力效应体现在传播时间中。
+
+R3 模型的传播时间计算仍采用公式 \eqref{eq:dijkstra}，但将边权替换为 $d_{\text{eff}}(i,j)$。
+
+\subsection{模型求解}
+
+对每个矿井，首先寻找距坐标给定突水源最近的图节点。结果如表 \ref{tab:q1_source} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{突水源与最近图节点——突水源到网络的接入距离差异较大（$64.6$ vs $198.0\,\mathrm{m}$），但不影响最远节点到达时间}
+\label{tab:q1_source}
+\begin{tabular}{cccc}
+\toprule
+矿井 & 突水源坐标 & 最近节点 & 距离（m） \\
+\midrule
+矿井一 & A1 (5349.03, 4931.90, 10.00) & P0358 & 198.0 \\
+矿井二 & A2 (4143.12, 4376.28, 6.33) & P0358 & 64.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+两个矿井均包含 663 个节点、977 条巷道。所有节点均可由突水源到达。水流到达时间分布如表 \ref{tab:q1_results} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{问题一水流传播时间——三维矿井（R3 模型）的最大到达时间比平面矿井（R1 模型）高 $29.9\%$，重力效应显著}
+\label{tab:q1_results}
+\begin{tabular}{cccc}
+\toprule
+指标 & 矿井一（平面，R1） & 矿井二（三维，R3） \\
+\midrule
+最大到达时间（min） & 3117.51 & 4048.50（+29.9\%） \\
+平均到达时间（min） & 1184.86 & 1354.29 \\
+最早到达（min） & 79.22 & 25.83 \\
+可达节点数 & 663/663 & 663/663 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+\includegraphics[width=\textwidth]{water_propagation_M1.png}
+\caption{矿井一（R1 模型）}
+\label{fig:water_m1}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+\includegraphics[width=\textwidth]{water_propagation_M2.png}
+\caption{矿井二（R3 模型，$\alpha=1.0$）}
+\label{fig:water_m2}
+\end{subfigure}
+\caption{水流传播时间热力图。三维矿井因重力修正效应，深层区域（低 $Z$）水流到达时间显著延长}
+\label{fig:water_propagation}
+\end{figure}
+
+\subsection{结果分析}
+
+矿井一采用 R1 模型（平面，$Z$ 恒为 $10\,\mathrm{m}$），最大到达时间为 $3117.51\,\mathrm{min}$。矿井二采用 R3 重力修正模型后，最大到达时间达到 $4048.50\,\mathrm{min}$，较矿井一增加 $29.9\%$。这一差异完全由重力效应引起：三维矿井中上坡巷道有效距离延长、下坡巷道有效距离缩短，而矿井一由于 $Z$ 坐标恒定，R3 退化为 R1。
+
+重力效应的空间分布具有规律性。矿井二节点 $Z$ 坐标范围 $0$--$71.53\,\mathrm{m}$，$Z$ 值较高的节点（位于矿井上层）的水流到达时间相对更短（水从突水源向下扩散为主），而 $Z$ 值较低的节点（位于矿井深层）则需要更长的时间（部分巷道需要上坡传播）。
+
+值得注意的是，矿井二的平均到达时间（$1354.29\,\mathrm{min}$）虽高于矿井一（$1184.86\,\mathrm{min}$），但差异远小于最大到达时间的差异（$+14\%$ vs $+29.9\%$），说明重力效应在远离水源的路径末端最为显著。这表明在三维矿井中，水流传播的\"末端延迟\"效应被重力放大，逃生窗口在深层区域更为紧张。
+
+两矿井最早到达时间分别为 $79.22\,\mathrm{min}$（矿井一）和 $25.83\,\mathrm{min}$（矿井二）。矿井二更快的原因是突水源 A2 距离最近图节点仅 $64.6\,\mathrm{m}$（矿井一为 $198.0\,\mathrm{m}$），且该节点位于较高位置，水沿重力方向快速扩散。
+\

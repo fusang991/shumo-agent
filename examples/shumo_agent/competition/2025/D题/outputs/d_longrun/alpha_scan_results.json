@@ -1,0 +1,91 @@
+{
+  "scan_type": "gravity_strength_alpha",
+  "alpha_values": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "runs": {
+    "alpha_0.5": {
+      "gravity_strength": 0.5,
+      "mine1_q1_max": 3117.51,
+      "mine1_q1_mean": 1184.86,
+      "mine2_q1_max": 3725.63,
+      "mine2_q1_mean": 1295.3,
+      "mine1_q3_max": 3046.97,
+      "mine1_q3_mean": 1105.85,
+      "mine2_q3_max": 3725.63,
+      "mine2_q3_mean": 1202.65,
+      "mine1_q2_w1_escape": 14.85,
+      "mine1_q2_w2_escape": 11.23,
+      "mine1_q2_w3_escape": 16.94,
+      "mine2_q2_w1_escape": 11.26,
+      "mine2_q2_w2_escape": 16.97,
+      "mine2_q2_w3_escape": 14.58
+    },
+    "alpha_1.0": {
+      "gravity_strength": 1.0,
+      "mine1_q1_max": 3117.51,
+      "mine1_q1_mean": 1184.86,
+      "mine2_q1_max": 4048.5,
+      "mine2_q1_mean": 1354.29,
+      "mine1_q3_max": 3046.97,
+      "mine1_q3_mean": 1105.85,
+      "mine2_q3_max": 4048.5,
+      "mine2_q3_mean": 1262.89,
+      "mine1_q2_w1_escape": 14.85,
+      "mine1_q2_w2_escape": 11.23,
+      "mine1_q2_w3_escape": 16.94,
+      "mine2_q2_w1_escape": 11.26,
+      "mine2_q2_w2_escape": 16.97,
+      "mine2_q2_w3_escape": 14.58
+    },
+    "alpha_2.0": {
+      "gravity_strength": 2.0,
+      "mine1_q1_max": 3117.51,
+      "mine1_q1_mean": 1184.86,
+      "mine2_q1_max": 4315.97,
+      "mine2_q1_mean": 1396.45,
+      "mine1_q3_max": 3046.97,
+      "mine1_q3_mean": 1105.85,
+      "mine2_q3_max": 4263.85,
+      "mine2_q3_mean": 1306.43,
+      "mine1_q2_w1_escape": 14.85,
+      "mine1_q2_w2_escape": 11.23,
+      "mine1_q2_w3_escape": 16.94,
+      "mine2_q2_w1_escape": 11.26,
+      "mine2_q2_w2_escape": 16.97,
+      "mine2_q2_w3_escape": 14.58
+    }
+  },
+  "summary": {
+    "alpha_0.5": {
+      "m1_q1_max_min": 3117.51,
+      "m2_q1_max_min": 3725.63,
+      "m2_m1_ratio": 1.1951,
+      "gravity_effect_pct": 19.5,
+      "m2_max_vs_baseline_pct": -8.0
+    },
+    "alpha_1.0": {
+      "m1_q1_max_min": 3117.51,
+      "m2_q1_max_min": 4048.5,
+      "m2_m1_ratio": 1.2986,
+      "gravity_effect_pct": 29.9
+    },
+    "alpha_2.0": {
+      "m1_q1_max_min": 3117.51,
+      "m2_q1_max_min": 4315.97,
+      "m2_m1_ratio": 1.3844,
+      "gravity_effect_pct": 38.4,
+      "m2_max_vs_baseline_pct": 6.6
+    }
+  },
+  "mine_info": {
+    "mine1_nodes": 663,
+    "mine1_edges": 977,
+    "mine1_z_range_m": 0.0,
+    "mine2_nodes": 663,
+    "mine2_edges": 977,
+    "mine2_z_range_m": 71.53
+  }
+}

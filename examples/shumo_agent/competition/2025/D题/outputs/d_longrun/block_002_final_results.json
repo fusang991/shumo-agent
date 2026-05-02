@@ -1,0 +1,118 @@
+{
+  "block": 2,
+  "rounds_completed": "6-9",
+  "verification": {
+    "passed": 45,
+    "failed": 0,
+    "total": 45
+  },
+  "q1_water_flow": {
+    "mine1": {
+      "model": "R1 Dijkstra (flat, no gravity)",
+      "max_arrival_min": 3117.51,
+      "mean_arrival_min": 1184.86,
+      "source": "A1 (5349.03, 4931.90, 10.00)",
+      "nodes_reached": 663
+    },
+    "mine2": {
+      "model": "R3 Manning gravity correction",
+      "max_arrival_min": 4048.5,
+      "mean_arrival_min": 1354.29,
+      "source": "A2 (4143.12, 4376.28, 6.33)",
+      "nodes_reached": 663,
+      "gravity_effect_pct": 32.4
+    }
+  },
+  "q2_escape": {
+    "mine1": {
+      "worker1": {
+        "escape_time_min": 14.85,
+        "path_length_edges": 42,
+        "safe": true
+      },
+      "worker2": {
+        "escape_time_min": 11.23,
+        "path_length_edges": 30,
+        "safe": true
+      },
+      "worker3": {
+        "escape_time_min": 16.94,
+        "path_length_edges": 40,
+        "safe": true
+      }
+    },
+    "mine2": {
+      "worker1": {
+        "escape_time_min": 11.26,
+        "path_length_edges": 30,
+        "safe": true
+      },
+      "worker2": {
+        "escape_time_min": 16.97,
+        "path_length_edges": 40,
+        "safe": true
+      },
+      "worker3": {
+        "escape_time_min": 14.58,
+        "path_length_edges": 32,
+        "safe": true
+      }
+    }
+  },
+  "q3_water_flow": {
+    "mine1": {
+      "model": "R1 + dual-source merge (A1 at t=0, B1 at t=4min)",
+      "max_arrival_min": 3046.97,
+      "mean_arrival_min": 1105.85
+    },
+    "mine2": {
+      "model": "R3 + dual-source merge (A2 at t=0, B2 at t=5min)",
+      "max_arrival_min": 4048.5,
+      "mean_arrival_min": 1262.89
+    }
+  },
+  "q4_escape": {
+    "mine1": {
+      "worker1": {
+        "escape_time_min": 14.85,
+        "path_length_edges": 42,
+        "safe": true
+      },
+      "worker2": {
+        "escape_time_min": 11.23,
+        "path_length_edges": 30,
+        "safe": true
+      },
+      "worker3": {
+        "escape_time_min": 16.94,
+        "path_length_edges": 40,
+        "safe": true
+      }
+    },
+    "mine2": {
+      "worker1": {
+        "escape_time_min": 11.26,
+        "path_length_edges": 30,
+        "safe": true
+      },
+      "worker2": {
+        "escape_time_min": 16.97,
+        "path_length_edges": 40,
+        "safe": true
+      },
+      "worker3": {
+        "escape_time_min": 14.58,
+        "path_length_edges": 32,
+        "safe": true
+      }
+    }
+  },
+  "escape_model": {
+    "walking_speed_dry": "4 m/s (240 m/min)",
+    "walking_speed_with_flow": "2 m/s (120 m/min)",
+    "walking_speed_against_flow": "1 m/s (60 m/min)",
+    "depth_threshold": "0.3 m",
+    "flooding_model": "linear interpolation (entry_time to fill_time)",
+    "exit_selection": "problem-stated coordinates"
+  }
+}

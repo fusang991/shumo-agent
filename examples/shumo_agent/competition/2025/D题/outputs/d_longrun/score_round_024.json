@@ -1,0 +1,137 @@
+{
+  "round": 24,
+  "round_type": "modeling",
+  "block": 8,
+  "round_in_block": 4,
+  "questions": {
+    "q1": "frozen (R1 for M1 / R3 for M2)",
+    "q2": "frozen (dynamic flooding + problem speed rules)",
+    "q3": "frozen (R1/R3 per mine, dual-source merge)",
+    "q4": "frozen (same model as Q2 with Q3 water data)",
+    "question_mapping": "q1=\u6c34\u5230\u8fbe\u65f6\u95f4(Q1), q2=\u9003\u751f\u8def\u5f84(Q2), q3=\u6c34\u6d41(Q3,\u4e0d\u540c\u6e90), q4=\u9003\u751f(Q4,Q3\u573a\u666f)"
+  },
+  "main_route": {
+    "route_candidates_count": 3,
+    "gate_passed": true,
+    "champion": "R1 for flat (Mine1) / R3 for 3D (Mine2)",
+    "challenger": "R2: Volume-based BFS filling (theoretical upper bound, ~2.89-2.92x R1)",
+    "candidate": "None"
+  },
+  "model_selection": {
+    "model_hypothesis_count": 6,
+    "champion_by_question": {
+      "q1": "R1(M1)/R3(M2)",
+      "q2": "Time-dependent Dijkstra + dynamic flooding + problem speeds (4/1/2 m/s)",
+      "q3": "R1(M1)/R3(M2)",
+      "q4": "Time-dependent Dijkstra + dynamic flooding + problem speeds (4/1/2 m/s)"
+    },
+    "frozen_by_question": {
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "q4": true
+    }
+  },
+  "block_8_fixes": {
+    "round_21_sensitivity_offset_fix": {
+      "status": "completed",
+      "description": "Fixed sensitivity_analysis.py and depth_threshold.py to include source-to-graph-node offset in water arrival times",
+      "affected_files": [
+        "sensitivity_analysis.py",
+        "depth_threshold.py"
+      ],
+      "before": "M1 A=12 Q1 max = 3038.29 min (no offset)",
+      "after": "M1 A=12 Q1 max = 3117.51 min (with offset, matches pipeline)",
+      "judge_concern_resolved": "tab:sensitivity now consistent with \u00a73 Q1 values"
+    },
+    "round_22_pipeline_offset_unification": {
+      "status": "completed",
+      "description": "Unified source offset handling in stress_tests.py volume-weighted flow distribution",
+      "affected_files": [
+        "stress_tests.py"
+      ],
+      "before": "Equal dist had offset, volume-weighted did not \u2014 table comparison inconsistent",
+      "after": "Both equal and volume-weighted use same source offset \u2014 table now consistent",
+      "judge_concern_resolved": "Flow distribution JSON offset inconsistency fixed"
+    },
+    "round_23_walking_speed_validation": {
+      "status": "completed",
+      "description": "Added walking speed sensitivity analysis (6 scenarios from 0.5x to 8x baseline speeds)",
+      "new_script": "walking_speed_sensitivity.py",
+      "key_result": "All workers safe across ALL walking speed scenarios including crawl_0.5 m/s (8x slower than problem-stated)"
+    }
+  },
+  "papers_sections_updated": [],
+  "new_documents": [
+    "walking_speed_sensitivity.py \u2014 walking speed scenario validation"
+  ],
+  "validation_added_this_round": [
+    "Walking speed sensitivity: 6 scenarios \u00d7 2 mines \u00d7 2 questions \u00d7 3 workers = 72 escape tests",
+    "All 49 existing verification checks re-verified and passing",
+    "Sensitivity table source offset fix validated against pipeline values"
+  ],
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "has_cross_model_comparison": true
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "verification_types": [
+      "numerical_consistency",
+      "boundary_conditions",
+      "cross_model_comparison",
+      "cross_mine_comparison",
+      "exit_reachability",
+      "output_integrity",
+      "gravity_effect",
+      "escape_safety",
+      "paper_vs_json_consistency",
+      "alpha_parameter_sensitivity",
+      "r2_upper_bound",
+      "walking_speed_sensitivity"
+    ],
+    "last_verification": "round_024",
+    "passed": 49,
+    "failed": 0,
+    "total": 49
+  },
+  "consistency": {
+    "xlsx_json_consistent": "pass",
+    "xlsx_json_note": "Pipeline results consistent across rounds 6-24",
+    "paper_json_consistent": "not_applicable",
+    "paper_json_note": "No paper updates in this modeling block"
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [],
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true,
+    "blocking_issues": [
+      "tab:sensitivity source offset \u2014 FIXED (Round 21)",
+      "Flow distribution JSON offset inconsistency \u2014 FIXED (Round 22)",
+      "Walking speed assumption sensitivity \u2014 VALIDATED (Round 23)"
+    ]
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "block_summary": {
+    "block": 8,
+    "type": "modeling",
+    "global_rounds": "21-24",
+    "total_rounds_completed": 4,
+    "fixes_applied": [
+      "Sensitivity table source offset (P0)",
+      "Pipeline offset unification (P1)",
+      "Walking speed sensitivity validation"
+    ],
+    "new_scripts": [
+      "walking_speed_sensitivity.py"
+    ],
+    "new_figures": 0,
+    "verification_consistency": "49/49 passed, unchanged from Block 7",
+    "remaining_issues": [
+      "Secondary disaster discussion in \u00a77 remains qualitative (no additional data available)",
+      "Paper absolute language ('\u4efb\u4f55' \u2192 '\u9898\u8bbe\u6761\u4ef6\u4e0b') \u2014 to be addressed in next paper block"
+    ],
+    "next_block_suggestion": "\u4e0b\u4e00\u5757\u8bba\u6587\u4f18\u5316\u5757 (Block 9, Round 25): \u4fee\u590d\u654f\u611f\u6027\u8868\u6570\u503c\u4e00\u81f4\u6027\uff08\u8bba\u6587\u5185\u5f15\u7528\uff09\u3001\u8f6f\u5316\u7edd\u5bf9\u5316\u8868\u8ff0\u3001\u5c06 \u00a76.2/\u00a76.3 \u8868\u79fb\u81f3\u9644\u5f55"
+  }
+}

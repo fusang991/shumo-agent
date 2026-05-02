@@ -1,0 +1,75 @@
+\section{问题三与问题四：不同水源下的水流与逃生}
+
+\subsection{问题三：B1/B2 水源的水流传播}
+
+问题三将突水源位置改变为 B1（矿井一，$(3760.40, 3808.33, 10.00)$）和 B2（矿井二，$(5883.14, 5643.35, 40.37)$）。与问题一不同的是，本题中每个矿井有两个突水源先后发生——A1/A2 在 $t=0$ 时刻突水，B1/B2 分别在 $t=4\,\mathrm{min}$（矿井一）和 $t=5\,\mathrm{min}$（矿井二）后突水。
+
+水流传播模型与问题一一致：矿井一采用 R1（图最短路径），矿井二采用 R3（重力修正）。双源合并时，每个节点/巷道的水到达时间取两个源中较早者：
+
+\begin{equation}
+t_{\text{arr}}(i) = \min\{t_{\text{arr}}^A(i),\; t_{\text{arr}}^B(i) + \Delta t_B\}
+\label{eq:dual_merge}
+\end{equation}
+
+其中 $\Delta t_B$ 为 B 源相对于 A 源的延迟（矿井一 $4\,\mathrm{min}$，矿井二 $5\,\mathrm{min}$）。
+
+\begin{table}[htbp]
+\centering
+\caption{问题三水流传播时间（双源合并）——矿井二最大时间由 A2 主导，与问题一一致}
+\label{tab:q3}
+\begin{tabular}{cccc}
+\toprule
+指标 & 矿井一（B1 水源，R1） & 矿井二（B2 水源，R3） \\
+\midrule
+最大到达时间（min） & 3046.97 & 4048.50 \\
+平均到达时间（min） & 1105.85 & 1262.89 \\
+可达节点数 & 663/663 & 663/663 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+与问题一相比，矿井一的最大到达时间从 $3117.51\,\mathrm{min}$ 降至 $3046.97\,\mathrm{min}$（$-2.3\%$），这是因为 B1 水源位于网络中部，到最远节点的距离略短于 A1。矿井二的最大到达时间与问题一完全相同（$4048.50\,\mathrm{min}$），说明该最远节点由 A2 水源主导。
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+\includegraphics[width=\textwidth]{dual_source_comparison_M1.png}
+\caption{矿井一双源对比}
+\label{fig:dual_m1}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+\includegraphics[width=\textwidth]{dual_source_comparison_M2.png}
+\caption{矿井二双源对比}
+\label{fig:dual_m2}
+\end{subfigure}
+\caption{双源与单源水流传播时间对比。矿井一 B1 水源位于网络中部使最大时间略降 $-2.3\%$；矿井二最远节点由 A2 主导，双源效果完全一致}
+\label{fig:dual_comparison}
+\end{figure}
+
+\subsection{问题四：B1/B2 水源下的逃生路径}
+
+基于问题三的水流时间，使用与问题二相同的动态水位逃生模型重新规划路径。结果如表 \ref{tab:q4} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{问题四逃生路径——水源位置改变后逃生时间与问题二一致，双源突水不影响逃生安全性}
+\label{tab:q4}
+\begin{tabular}{cccccc}
+\toprule
+矿井 & 工人 & 逃生时间（min） & 路径长度 & 安全 & 与 Q2 差异 \\
+\midrule
+\multirow{3}{*}{一} & 1 & 14.85 & 42 & 是 & 无 \\
+& 2 & 11.23 & 30 & 是 & 无 \\
+& 3 & 16.94 & 40 & 是 & 无 \\
+\cmidrule{1-6}
+\multirow{3}{*}{二} & 1 & 11.26 & 30 & 是 & 无 \\
+& 2 & 16.97 & 40 & 是 & 无 \\
+& 3 & 14.58 & 32 & 是 & 无 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+水源位置改变后，所有工人的逃生时间与问题二完全相同。这是因为水流到达时间（$> 3000\,\mathrm{min}$）仍然远大于逃生时间（$< 17\,\mathrm{min}$），水位在工人通过时尚未达到 $0.3\,\mathrm{m}$ 阈值。即使增加第二个突水源，水流传播时间仍然在 $3000\,\mathrm{min}$ 量级，对逃生路径规划没有实质影响。
+
+\textbf{关键发现}：在本题设定的涌水量（$30\,\mathrm{m}^3/\mathrm{min}$）和巷道尺寸（$12\,\mathrm{m}^2$）下，水流传播速度（$2.5\,\mathrm{m/min}$）远慢于人员步行速度（$240\,\mathrm{m/min}$ 干燥巷道），因此，在本文测试的参数范围内，水流均未在逃生窗口期内阻断关键路径。

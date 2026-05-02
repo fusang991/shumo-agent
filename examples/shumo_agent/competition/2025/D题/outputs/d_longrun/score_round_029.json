@@ -1,0 +1,88 @@
+{
+  "round": 29,
+  "round_type": "modeling",
+  "block": 10,
+  "questions": {
+    "q1": "frozen (R1 for M1 / R3 for M2, Manning challenger quantified)",
+    "q2": "frozen (dynamic flooding + problem speed rules)",
+    "q3": "frozen (R1/R3 per mine, dual-source merge)",
+    "q4": "frozen (same model as Q2 with Q3 water data)",
+    "question_mapping": "q1=水到达时间(Q1), q2=逃生路径(Q2), q3=水流(Q3,不同源), q4=逃生(Q4,Q3场景)"
+  },
+  "main_route": {
+    "route_candidates_count": 3,
+    "gate_passed": true,
+    "champion": "R1 for flat (Mine1) / R3 for 3D (Mine2)",
+    "challenger": "R2: Volume-based BFS filling (~2.89-2.92x R1); Manning: physical flow model (1.066x R1 for M2)",
+    "candidate": "None"
+  },
+  "model_selection": {
+    "model_hypothesis_count": 7,
+    "new_this_block": "Manning physical flow model as challenger (model structure uncertainty quantified)",
+    "champion_by_question": {
+      "q1": "R1(M1)/R3(M2)",
+      "q2": "Time-dependent Dijkstra + dynamic flooding + problem speeds (4/1/2 m/s)",
+      "q3": "R1(M1)/R3(M2)",
+      "q4": "Time-dependent Dijkstra + dynamic flooding + problem speeds (4/1/2 m/s)"
+    },
+    "frozen_by_question": {
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "q4": true
+    }
+  },
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "has_cross_model_comparison": true,
+    "has_manning_comparison": true,
+    "manning_vs_r3_summary": "R3 α=1.0 M2 max=4048.50min vs Manning M2 max=3263.55min. Manning gives +6.6% gravity effect (R3 gives +29.9%). R3 is conservative/safe-side. Manning downhill velocity up to 172x base at 10% slope."
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "verification_types": [
+      "numerical_consistency",
+      "boundary_conditions",
+      "cross_model_comparison",
+      "cross_mine_comparison",
+      "exit_reachability",
+      "output_integrity",
+      "gravity_effect",
+      "escape_safety",
+      "paper_vs_json_consistency",
+      "alpha_parameter_sensitivity",
+      "r2_upper_bound",
+      "walking_speed_sensitivity",
+      "manning_cross_validation",
+      "latex_compilation"
+    ],
+    "last_verification": "round_029",
+    "passed": 59,
+    "failed": 0,
+    "total": 59
+  },
+  "consistency": {
+    "xlsx_json_consistent": "pass",
+    "xlsx_json_note": "Pipeline results consistent across rounds 6-29",
+    "paper_json_consistent": "pass",
+    "paper_json_note": "All numerical values in paper match pipeline outputs"
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [],
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true,
+    "blocking_issues": []
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "block_10_achievements": {
+    "manning_calibration": "Manning-based physical flow model implemented as challenger",
+    "structural_uncertainty": "R3 vs Manning structural differences quantified (~14% max time difference)",
+    "escape_robustness": "All workers safe under Manning model — cross-structural robustness confirmed",
+    "verification_expansion": "Verification suite expanded from 49→59 checks; Manning cross-model checks added",
+    "model_selection_updated": "MODEL_SELECTION.md updated with Manning findings",
+    "paper_storyline_updated": "PAPER_STORYLINE.md updated with Manning narrative",
+    "alpha_risk_closed": "α parameter physical calibration risk closed (Manning bounds quantified)"
+  },
+  "next_suggestion": "Block 11 (Paper Block, Rounds 30-30): Integrate Manning structural uncertainty into paper §6, update gravity effect range, final verification run."
+}

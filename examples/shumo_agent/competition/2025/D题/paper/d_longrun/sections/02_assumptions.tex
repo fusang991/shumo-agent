@@ -1,0 +1,54 @@
+\section{模型假设与符号说明}
+
+\subsection{基本假设}
+
+\begin{assumption}[巷道截面均匀]
+    所有巷道具有相同的矩形截面，宽 $4\,\mathrm{m}$、高 $3\,\mathrm{m}$，截面积 $A = 12\,\mathrm{m}^2$。该假设基于题目中提到的巷道尺寸\"$4\,\mathrm{m}\times 3\,\mathrm{m}$\"。
+\end{assumption}
+
+\begin{assumption}[水流为连续不可压缩流体]
+    水从突水源以恒定流量 $Q = 30\,\mathrm{m}^3/\mathrm{min}$ 涌入，忽略水的可压缩性和温度变化。
+\end{assumption}
+
+\begin{assumption}[同时传播]
+    水流在巷道交叉点同时向所有分支传播，不受分流系数影响。水流速度 $v = Q/A$ 在整条巷道中保持不变。
+\end{assumption}
+
+\begin{assumption}[巷道充满即阻断]
+    当巷道被水完全充满时，人员无法通行。在 $0.3\,\mathrm{m}$ 水深阈值分析中，水深超过 $0.3\,\mathrm{m}$ 即视为阻断。
+\end{assumption}
+
+\begin{assumption}[步行速度规则]
+    人员逃生速度遵循题面给定的规则：干燥巷道中步行速度为 $4\,\mathrm{m/s}$；顺水行进时（水深 $\leq 0.3\,\mathrm{m}$）速度为 $2\,\mathrm{m/s}$；逆水行进时（水深 $\leq 0.3\,\mathrm{m}$）速度为 $1\,\mathrm{m/s}$。水深超过 $0.3\,\mathrm{m}$ 时巷道不可通行。
+\end{assumption}
+
+\begin{assumption}[水位渐进上升]
+    水进入巷道后，水深从 $0$ 线性上升至巷道高度（$3\,\mathrm{m}$）。水深超过 $0.3\,\mathrm{m}$ 时巷道对逃生人员视为不可通行。该假设基于题目中\"积水深度超过 $0.3\,\mathrm{m}$ 即无法通行\"的描述。
+\end{assumption}
+
+\subsection{符号说明}
+
+\begin{table}[htbp]
+\centering
+\caption{主要符号及其含义}
+\label{tab:notation}
+\begin{tabularx}{\textwidth}{cX}
+\toprule
+符号 & 含义 \\
+\midrule
+$G = (V,E)$ & 巷道网络图，$V$ 为节点集（663个），$E$ 为边集（977条） \\
+$d(u,v)$ & 节点 $u$ 与 $v$ 之间的巷道长度（m） \\
+$A$ & 巷道截面积（$\mathrm{m}^2$），基准值 $12\,\mathrm{m}^2$ \\
+$Q$ & 涌水量（$\mathrm{m}^3/\mathrm{min}$），$30\,\mathrm{m}^3/\mathrm{min}$ \\
+$v$ & 水流速度（$\mathrm{m/min}$），$v = Q/A$ \\
+$t_{\text{arr}}(i)$ & 水到达节点 $i$ 的时刻（$\mathrm{min}$） \\
+$t_{\text{fill}}(e)$ & 巷道 $e$ 被水完全充满的时刻（$\mathrm{min}$） \\
+$v_d$ & 人员干燥巷道步行速度，$240\,\mathrm{m/min}$（$4\,\mathrm{m/s}$） \\
+$v_f$ & 人员顺水步行速度，$120\,\mathrm{m/min}$（$2\,\mathrm{m/s}$） \\
+$v_a$ & 人员逆水步行速度，$60\,\mathrm{m/min}$（$1\,\mathrm{m/s}$） \\
+$h_{\text{max}}$ & 通行最大水深，$0.3\,\mathrm{m}$ \\
+$\alpha$ & 重力修正系数（R3 模型），基准值 $1.0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\

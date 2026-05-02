@@ -1,0 +1,147 @@
+{
+  "round": 4,
+  "timestamp": "2026-05-02T18:24:21.272902",
+  "verifications": {
+    "Mine1_exits_connected": {
+      "passed": true,
+      "detail": "Disconnected exits: []"
+    },
+    "Mine1_graph_connected": {
+      "passed": true,
+      "detail": "Visited 663/663 nodes"
+    },
+    "Mine2_exits_connected": {
+      "passed": true,
+      "detail": "Disconnected exits: []"
+    },
+    "Mine2_graph_connected": {
+      "passed": true,
+      "detail": "Visited 663/663 nodes"
+    },
+    "Q1_Mine1_monotonic": {
+      "passed": true,
+      "detail": "Monotonicity violations: 0/975"
+    },
+    "Q1_Mine1_source_min_time": {
+      "passed": true,
+      "detail": "Min time node: P0358 = 79.22"
+    },
+    "Q1_Mine2_monotonic": {
+      "passed": false,
+      "detail": "Monotonicity violations: 122/975"
+    },
+    "Q1_Mine2_source_min_time": {
+      "passed": true,
+      "detail": "Min time node: P0358 = 25.83"
+    },
+    "Q2_Mine1_Worker1_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-1_worker1.xlsx"
+    },
+    "Q2_Mine1_Worker1_has_exit": {
+      "passed": true,
+      "detail": ""
+    },
+    "Q2_Mine1_Worker2_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-1_worker2.xlsx"
+    },
+    "Q2_Mine1_Worker2_has_exit": {
+      "passed": true,
+      "detail": ""
+    },
+    "Q2_Mine1_Worker3_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-1_worker3.xlsx"
+    },
+    "Q2_Mine1_Worker3_has_exit": {
+      "passed": true,
+      "detail": ""
+    },
+    "Q2_Mine2_Worker1_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-2_worker1.xlsx"
+    },
+    "Q2_Mine2_Worker1_has_exit": {
+      "passed": true,
+      "detail": ""
+    },
+    "Q2_Mine2_Worker2_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-2_worker2.xlsx"
+    },
+    "Q2_Mine2_Worker2_has_exit": {
+      "passed": true,
+      "detail": ""
+    },
+    "Q2_Mine2_Worker3_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-2_worker3.xlsx"
+    },
+    "Q2_Mine2_Worker3_has_exit": {
+      "passed": true,
+      "detail": ""
+    },
+    "Q3_Mine1_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q3_result3-1_output.xlsx"
+    },
+    "Q3_Mine1_has_data": {
+      "passed": true,
+      "detail": "662 nodes have times"
+    },
+    "Q3_Mine1_max_time_reasonable": {
+      "passed": true,
+      "detail": "Max time: 3046.97 min"
+    },
+    "Q3_Mine2_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q3_result3-2_output.xlsx"
+    },
+    "Q3_Mine2_has_data": {
+      "passed": true,
+      "detail": "662 nodes have times"
+    },
+    "Q3_Mine2_max_time_reasonable": {
+      "passed": true,
+      "detail": "Max time: 4048.50 min"
+    },
+    "Q4_Mine1_Worker1_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-1_worker1.xlsx"
+    },
+    "Q4_Mine1_Worker2_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-1_worker2.xlsx"
+    },
+    "Q4_Mine1_Worker3_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-1_worker3.xlsx"
+    },
+    "Q4_Mine2_Worker1_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-2_worker1.xlsx"
+    },
+    "Q4_Mine2_Worker2_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-2_worker2.xlsx"
+    },
+    "Q4_Mine2_Worker3_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-2_worker3.xlsx"
+    },
+    "Cross_Q1vQ3_Mine1_different": {
+      "passed": true,
+      "detail": "Q1 mean: 1188.73, Q3 mean: 1112.16"
+    },
+    "Cross_Q1vQ3_Mine2_different": {
+      "passed": true,
+      "detail": "Q1 mean: 1349.72, Q3 mean: 1258.32"
+    }
+  },
+  "summary": {
+    "passed": 33,
+    "failed": 1,
+    "total": 34
+  }
+}

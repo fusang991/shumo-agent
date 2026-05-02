@@ -1,0 +1,342 @@
+{
+  "slope_analysis": {
+    "mine1": {
+      "mine_id": 1,
+      "edges": 977,
+      "mean_slope": 0.0,
+      "median_slope": 0.0,
+      "max_slope": 0.0,
+      "p95_slope": 0.0,
+      "p99_slope": 0.0,
+      "downhill_pct": 0.0,
+      "uphill_pct": 0.0,
+      "flat_pct": 100.0,
+      "gentle_0_0.1%_pct": 0.0,
+      "moderate_0.1_1%_pct": 0.0,
+      "steep_1_5%_pct": 0.0,
+      "very_steep>5%_pct": 0.0,
+      "Manning_velocity_s0.001_m_min": 42.8,
+      "speedup_vs_base_s0.001": 17.1,
+      "Manning_velocity_s0.01_m_min": 135.4,
+      "speedup_vs_base_s0.01": 54.1,
+      "Manning_velocity_s0.05_m_min": 302.7,
+      "speedup_vs_base_s0.05": 121.1,
+      "Manning_velocity_s0.10_m_min": 428.0,
+      "speedup_vs_base_s0.10": 171.2
+    },
+    "mine2": {
+      "mine_id": 2,
+      "edges": 977,
+      "mean_slope": 0.018182,
+      "median_slope": 0.003143,
+      "max_slope": 0.714253,
+      "p95_slope": 0.084039,
+      "p99_slope": 0.200445,
+      "downhill_pct": 39.1,
+      "uphill_pct": 38.1,
+      "flat_pct": 22.8,
+      "gentle_0_0.1%_pct": 16.9,
+      "moderate_0.1_1%_pct": 28.9,
+      "steep_1_5%_pct": 22.1,
+      "very_steep>5%_pct": 9.3,
+      "Manning_velocity_s0.001_m_min": 42.8,
+      "speedup_vs_base_s0.001": 17.1,
+      "Manning_velocity_s0.01_m_min": 135.4,
+      "speedup_vs_base_s0.01": 54.1,
+      "Manning_velocity_s0.05_m_min": 302.7,
+      "speedup_vs_base_s0.05": 121.1,
+      "Manning_velocity_s0.10_m_min": 428.0,
+      "speedup_vs_base_s0.10": 171.2
+    }
+  },
+  "model_comparison": {
+    "mine1": {
+      "mine_id": 1,
+      "source_node": "P0358",
+      "source_distance_m": 198.04,
+      "n_manning": 0.04,
+      "models": {
+        "R1": {
+          "max_min": 3038.29,
+          "mean_min": 1105.64,
+          "nodes": 663
+        },
+        "Manning_full": {
+          "max_min": 3038.29,
+          "mean_min": 1105.64,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0
+        },
+        "Manning_downhill": {
+          "max_min": 3038.29,
+          "mean_min": 1105.64,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0
+        },
+        "R3_α=0.0": {
+          "max_min": 3038.29,
+          "mean_min": 1105.64,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0
+        },
+        "R3_α=0.5": {
+          "max_min": 3038.29,
+          "mean_min": 1105.64,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0
+        },
+        "R3_α=1.0": {
+          "max_min": 3038.29,
+          "mean_min": 1105.64,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0
+        },
+        "R3_α=1.5": {
+          "max_min": 3038.29,
+          "mean_min": 1105.64,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0
+        },
+        "R3_α=2.0": {
+          "max_min": 3038.29,
+          "mean_min": 1105.64,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0
+        }
+      },
+      "calibration": {
+        "vs_Manning_full": {
+          "against": "Manning_full",
+          "common_nodes": 663,
+          "alphas": {
+            "α=0.0": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            },
+            "α=0.5": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            },
+            "α=1.0": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            },
+            "α=1.5": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            },
+            "α=2.0": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            }
+          },
+          "best_alpha": 0.0,
+          "best_mae_min": 0.0
+        },
+        "vs_Manning_downhill": {
+          "against": "Manning_downhill",
+          "common_nodes": 663,
+          "alphas": {
+            "α=0.0": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            },
+            "α=0.5": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            },
+            "α=1.0": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            },
+            "α=1.5": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            },
+            "α=2.0": {
+              "mae_min": 0.0,
+              "mre_pct": 0.0,
+              "max_re_pct": 0.0
+            }
+          },
+          "best_alpha": 0.0,
+          "best_mae_min": 0.0
+        }
+      }
+    },
+    "mine2": {
+      "mine_id": 2,
+      "source_node": "P0358",
+      "source_distance_m": 64.58,
+      "n_manning": 0.04,
+      "models": {
+        "R1": {
+          "max_min": 3038.39,
+          "mean_min": 1106.16,
+          "nodes": 663
+        },
+        "Manning_full": {
+          "max_min": 3237.72,
+          "mean_min": 984.43,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0656
+        },
+        "Manning_downhill": {
+          "max_min": 2316.48,
+          "mean_min": 668.08,
+          "nodes": 663,
+          "vs_R1_max_ratio": 0.7624
+        },
+        "R3_α=0.0": {
+          "max_min": 3038.39,
+          "mean_min": 1106.16,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.0
+        },
+        "R3_α=0.5": {
+          "max_min": 3699.79,
+          "mean_min": 1269.47,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.2177
+        },
+        "R3_α=1.0": {
+          "max_min": 4022.67,
+          "mean_min": 1328.46,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.3239
+        },
+        "R3_α=1.5": {
+          "max_min": 4210.66,
+          "mean_min": 1359.65,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.3858
+        },
+        "R3_α=2.0": {
+          "max_min": 4290.13,
+          "mean_min": 1370.62,
+          "nodes": 663,
+          "vs_R1_max_ratio": 1.412
+        }
+      },
+      "calibration": {
+        "vs_Manning_full": {
+          "against": "Manning_full",
+          "common_nodes": 663,
+          "alphas": {
+            "α=0.0": {
+              "mae_min": 269.39,
+              "mre_pct": 39.1,
+              "max_re_pct": 617.0
+            },
+            "α=0.5": {
+              "mae_min": 315.66,
+              "mre_pct": 44.4,
+              "max_re_pct": 617.0
+            },
+            "α=1.0": {
+              "mae_min": 372.29,
+              "mre_pct": 49.0,
+              "max_re_pct": 617.0
+            },
+            "α=1.5": {
+              "mae_min": 404.44,
+              "mre_pct": 50.3,
+              "max_re_pct": 617.0
+            },
+            "α=2.0": {
+              "mae_min": 415.41,
+              "mre_pct": 50.6,
+              "max_re_pct": 617.0
+            }
+          },
+          "best_alpha": 0.0,
+          "best_mae_min": 269.39
+        },
+        "vs_Manning_downhill": {
+          "against": "Manning_downhill",
+          "common_nodes": 663,
+          "alphas": {
+            "α=0.0": {
+              "mae_min": 438.09,
+              "mre_pct": 74.0,
+              "max_re_pct": 617.0
+            },
+            "α=0.5": {
+              "mae_min": 601.39,
+              "mre_pct": 96.4,
+              "max_re_pct": 617.0
+            },
+            "α=1.0": {
+              "mae_min": 660.39,
+              "mre_pct": 104.1,
+              "max_re_pct": 617.0
+            },
+            "α=1.5": {
+              "mae_min": 691.57,
+              "mre_pct": 106.6,
+              "max_re_pct": 617.0
+            },
+            "α=2.0": {
+              "mae_min": 702.54,
+              "mre_pct": 107.2,
+              "max_re_pct": 617.0
+            }
+          },
+          "best_alpha": 0.0,
+          "best_mae_min": 438.09
+        }
+      }
+    }
+  },
+  "escape_check": {
+    "mine1": [
+      {
+        "worker": 1,
+        "escape_time_no_water_min": 14.85,
+        "water_at_worker_min": 192.66,
+        "safe_ratio": 13.0
+      },
+      {
+        "worker": 2,
+        "escape_time_no_water_min": 11.23,
+        "water_at_worker_min": 158.44,
+        "safe_ratio": 14.1
+      },
+      {
+        "worker": 3,
+        "escape_time_no_water_min": 16.94,
+        "water_at_worker_min": 917.49,
+        "safe_ratio": 54.2
+      }
+    ],
+    "mine2": [
+      {
+        "worker": 1,
+        "escape_time_no_water_min": 11.26,
+        "water_at_worker_min": 162.68,
+        "safe_ratio": 14.4
+      },
+      {
+        "worker": 2,
+        "escape_time_no_water_min": 16.97,
+        "water_at_worker_min": 449.17,
+        "safe_ratio": 26.5
+      },
+      {
+        "worker": 3,
+        "escape_time_no_water_min": 14.58,
+        "water_at_worker_min": 22.26,
+        "safe_ratio": 1.5
+      }
+    ]
+  }
+}

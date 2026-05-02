@@ -1,0 +1,59 @@
+\documentclass[withoutpreface]{cumcmthesis}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, longtable, tabularx}
+\usepackage{graphicx}
+\graphicspath{{../../outputs/d_longrun/figures/}}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{array}
+
+\title{矿井突水水流传播与安全逃生路径建模分析}
+
+\tihao{D}
+\baominghao{登记号}
+\schoolname{学校名称}
+\membera{队员1}
+\memberb{队员2}
+\memberc{队员3}
+\supervisor{指导教师}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文针对矿井突水灾害中的水流传播与人员逃生路径规划问题，建立了差异化图传播模型框架：平面矿井采用 Dijkstra 最短路径传播模型（R1），三维矿井引入基于 Manning 明渠流公式的重力修正传播模型（R3），并在此基础上建立了时间依赖的动态水位逃生路径规划模型。
+
+针对问题一（水流传播时间预测），平面矿井最大水流到达时间约 $3117.51\,\mathrm{min}$（约 $52\,\mathrm{h}$）。三维矿井经 R3 重力修正后最大到达时间约 $4048.50\,\mathrm{min}$（约 $67\,\mathrm{h}$），重力效应使传播时间增加 $29.9\%$。$\alpha$ 参数敏感性分析显示，$\alpha \in [0.5, 2.0]$ 时重力效应范围为 $+19.5\%$ 至 $+38.4\%$；联合参数 Monte Carlo 不确定性分析（$200$ 样本 LHS）给出 $90\%$ 置信区间 $[22.7\%, 38.1\%]$。基于 Manning 明渠公式的物理水流模型验证表明，重力效应实际下界约为 $+6.6\%$，R3 模型为安全侧保守估计。
+
+针对问题二（逃生路径规划），建立时间依赖 Dijkstra 模型，引入动态水位线性上升模型和题面给定速度规则（干燥 $4\,\mathrm{m/s}$、顺水 $2\,\mathrm{m/s}$、逆水 $1\,\mathrm{m/s}$、$0.3\,\mathrm{m}$ 水深阈值）。所有 $6$ 名工人在 $11.23$--$16.97\,\mathrm{min}$ 内安全撤离，远小于最早水到达时间（$25.83\,\mathrm{min}$）。极端场景压力测试（$Q=10$--$300\,\mathrm{m}^3/\mathrm{min}$）确认所有工人在完整参数范围内均能安全逃生。
+
+针对问题三和问题四（不同水源位置），采用双源合并策略（取较早到达时间）重新计算，最大水流到达时间分别为 $3046.97\,\mathrm{min}$ 和 $4048.50\,\mathrm{min}$。分流假设验证表明：等分分流与体积加权分流差异 $<2.5\%$，等分分流为安全侧估计。
+
+本文通过 $59$ 项验证检查（数值单调性 $0/975$ 违规、重力效应量化、$\alpha$ 参数敏感性、R2 物理上界交叉验证 $2.89$--$2.92\times$、Manning 物理模型结构验证、联合参数不确定性分析和极端场景压力测试）确认了模型稳健性。水流传播与逃生路径的跨模型一致性进一步确认逃生结论不依赖于单一的模型结构选择。
+
+\keywords{矿井突水\quad Dijkstra算法\quad 重力修正模型\quad 时间依赖最短路径\quad 动态水位}
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/01_introduction}
+\input{sections/02_assumptions}
+\input{sections/03_q1}
+\input{sections/04_q2}
+\input{sections/05_q3q4}
+\input{sections/06_validation}
+\input{sections/07_limitations}
+\input{sections/08_conclusion}
+\appendix
+\input{sections/09_appendix}
+
+\begin{thebibliography}{9}
+\bibitem{1} 全国大学生数学建模竞赛组委会. 2025年D题: 矿井突水逃生 [EB/OL]. 2025.
+\bibitem{2} Dijkstra E W. A note on two problems in connexion with graphs [J]. Numerische Mathematik, 1959, 1(1): 269--271.
+\bibitem{3} Cormen T H, Leiserson C E, Rivest R L, et al. Introduction to Algorithms [M]. 3rd ed. MIT Press, 2009.
+\end{thebibliography}
+
+\end{document}

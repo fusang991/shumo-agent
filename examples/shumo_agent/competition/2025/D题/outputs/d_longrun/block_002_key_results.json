@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "verification_passed": "45/45",
+    "models_developed": [
+      "R1",
+      "R2 (challenger)",
+      "R3 (gravity, champion for M2)"
+    ],
+    "escape_speed_rule": "Problem-stated: 4/1/2 m/s + dynamic flooding",
+    "block_2_rounds": "6-9 (4 modeling rounds)",
+    "next_block_type": "paper_optimization (Round 10)"
+  },
+  "q1_comparison": {
+    "mine1": {
+      "z_range": "10.00 to 10.00 m",
+      "r1_max_time": 3038.29,
+      "r1_mean_time": 1105.64,
+      "r3_max_time": 3038.29,
+      "r3_mean_time": 1105.64,
+      "r2_max_time": 8926.84,
+      "r3_vs_r1_ratio": 1.0,
+      "use_gravity": false
+    },
+    "mine2": {
+      "z_range": "0.00 to 71.53 m",
+      "r1_max_time": 3038.39,
+      "r1_mean_time": 1106.16,
+      "r3_max_time": 4022.67,
+      "r3_mean_time": 1328.46,
+      "r2_max_time": 8926.93,
+      "r3_vs_r1_ratio": 1.3239,
+      "use_gravity": true
+    }
+  },
+  "q2_escape_times": {
+    "mine1": {
+      "worker1": 3.67,
+      "worker2": 1.0,
+      "worker3": 1.4
+    },
+    "mine2": {
+      "worker1": 1.0,
+      "worker2": 1.4,
+      "worker3": 3.61
+    }
+  },
+  "model_comparison": {},
+  "gravity_quantification": {
+    "mine1_z_range": 0.0,
+    "mine2_z_range": 71.53,
+    "mine1_flat": true,
+    "mine2_3d": true,
+    "gravity_effect_ratio": 1.3239,
+    "gravity_effect_pct": 32.4
+  }
+}

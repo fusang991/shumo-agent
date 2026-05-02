@@ -1,0 +1,62 @@
+{
+  "Q1_Mine1_Worker1": {
+    "escape_possible": true,
+    "escape_time_min": 10.95,
+    "exit_node": "P0355"
+  },
+  "Q1_Mine1_Worker2": {
+    "escape_possible": true,
+    "escape_time_min": 1.83,
+    "exit_node": "P0355"
+  },
+  "Q1_Mine1_Worker3": {
+    "escape_possible": true,
+    "escape_time_min": 8.78,
+    "exit_node": "P0600"
+  },
+  "Q1_Mine2_Worker1": {
+    "escape_possible": true,
+    "escape_time_min": 1.83,
+    "exit_node": "P0355"
+  },
+  "Q1_Mine2_Worker2": {
+    "escape_possible": true,
+    "escape_time_min": 8.79,
+    "exit_node": "P0600"
+  },
+  "Q1_Mine2_Worker3": {
+    "escape_possible": true,
+    "escape_time_min": 10.64,
+    "exit_node": "P0355"
+  },
+  "Q3_Mine1_Worker1": {
+    "escape_possible": true,
+    "escape_time_min": 10.95,
+    "exit_node": "P0355"
+  },
+  "Q3_Mine1_Worker2": {
+    "escape_possible": true,
+    "escape_time_min": 1.83,
+    "exit_node": "P0355"
+  },
+  "Q3_Mine1_Worker3": {
+    "escape_possible": true,
+    "escape_time_min": 8.78,
+    "exit_node": "P0600"
+  },
+  "Q3_Mine2_Worker1": {
+    "escape_possible": true,
+    "escape_time_min": 1.83,
+    "exit_node": "P0355"
+  },
+  "Q3_Mine2_Worker2": {
+    "escape_possible": true,
+    "escape_time_min": 8.79,
+    "exit_node": "P0600"
+  },
+  "Q3_Mine2_Worker3": {
+    "escape_possible": true,
+    "escape_time_min": 10.64,
+    "exit_node": "P0355"
+  }
+}

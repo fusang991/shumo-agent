@@ -1,0 +1,101 @@
+\section{问题二：逃生路径规划}
+
+\subsection{问题分析}
+
+问题二要求在已知水流到达时间的基础上，为每个矿井中的 3 名工人规划安全逃生路径。核心难点在于：每条巷道的水位随时间上升，逃生人员的步行速度随水深和行进方向变化，且出口位置由题目给定。
+
+\subsection{模型建立}
+
+\subsubsection{动态水位模型}
+
+对于每条巷道 $e = (u,v)$，水在 $t_{\text{entry}}(e)$ 时刻到达较近端点，在 $t_{\text{fill}}(e)$ 时刻充满整条巷道。在 $t_{\text{entry}}$ 到 $t_{\text{fill}}$ 期间，水深 $h_e(t)$ 线性上升：
+
+\begin{equation}
+h_e(t) = \min\left\{ H, \frac{Q \cdot (t - t_{\text{entry}}(e))}{w \cdot L_e} \right\}, \quad t_{\text{entry}} \leq t \leq t_{\text{fill}}
+\label{eq:depth_linear}
+\end{equation}
+
+其中 $H = 3\,\mathrm{m}$ 为巷道高度，$w = 4\,\mathrm{m}$ 为巷道宽度，$L_e$ 为巷道长度。当 $h_e(t) \geq 0.3\,\mathrm{m}$ 时，该巷道对逃生人员视为不可通行。
+
+\subsubsection{步行速度规则}
+
+遵循题面给定的速度规则：
+\begin{itemize}
+    \item 干燥巷道（$h_e(t) = 0$）：$v = 4\,\mathrm{m/s}$（$240\,\mathrm{m/min}$）
+    \item 顺水行进（$0 < h_e(t) \leq 0.3\,\mathrm{m}$）：$v = 2\,\mathrm{m/s}$（$120\,\mathrm{m/min}$）
+    \item 逆水行进（$0 < h_e(t) \leq 0.3\,\mathrm{m}$）：$v = 1\,\mathrm{m/s}$（$60\,\mathrm{m/min}$）
+    \item 水深 $> 0.3\,\mathrm{m}$：不可通行
+\end{itemize}
+
+顺水/逆水的判定通过比较水流方向与人员行进方向实现：若 $t_{\text{arr}}(u) < t_{\text{arr}}(v)$，则水流从 $u$ 流向 $v$，人员从 $u$ 向 $v$ 行进时为顺水，反之为逆水。
+
+\subsubsection{逃生时间计算}
+
+采用时间依赖 Dijkstra 算法求解安全逃生路径。设人员在节点 $u$ 的时刻为 $t$，考虑沿巷道 $e = (u,v)$ 向 $v$ 移动。该巷道的通行速度由当前水深 $h_e(t)$ 和行进方向决定：
+
+\begin{equation}
+v_w(t, e, \text{dir}) =
+\begin{cases}
+240, & h_e(t) = 0 \;\text{(干燥)} \\
+120, & 0 < h_e(t) \leq 0.3 \land \text{顺水} \\
+60,  & 0 < h_e(t) \leq 0.3 \land \text{逆水}
+\end{cases}
+\label{eq:walk_speed}
+\end{equation}
+
+路径 $P = (s = v_0, v_1, \dots, v_k = \text{exit})$ 的总逃生时间满足：
+
+\begin{equation}
+t_{i+1} = t_i + \frac{d(v_i, v_{i+1})}{v_w(t_i, e_i, \text{dir}_i)}, \quad t_0 = 0
+\label{eq:escape_iter}
+\end{equation}
+
+目标是在所有满足 $h_{e_i}(t_i) < 0.3\,\mathrm{m}$ 的安全路径中，最小化到达出口 $e \in \mathcal{E}$ 的时间。出口节点 $\mathcal{E}$ 由题目给定的出口坐标确定。
+
+\subsection{求解结果}
+
+每个矿井中 3 名工人的逃生路径规划结果如表 \ref{tab:q2} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{问题二逃生路径——所有工人在 $11.23$--$16.97\,\mathrm{min}$ 内安全撤离，逃生时间远小于最早水到达时间}
+\label{tab:q2}
+\begin{tabular}{cccccc}
+\toprule
+矿井 & 工人 & 起点坐标 & 逃生时间（min） & 路径长度 & 安全 \\
+\midrule
+\multirow{3}{*}{一} & 1 & (5808.18, 5367.75) & 14.85 & 42 & 是 \\
+& 2 & (5194.00, 4785.31) & 11.23 & 30 & 是 \\
+& 3 & (6190.81, 3434.29) & 16.94 & 40 & 是 \\
+\cmidrule{1-6}
+\multirow{3}{*}{二} & 1 & (4395.15, 4614.53) & 11.26 & 30 & 是 \\
+& 2 & (3398.34, 5965.56) & 16.97 & 40 & 是 \\
+& 3 & (3879.44, 4125.47) & 14.58 & 32 & 是 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+\includegraphics[width=\textwidth]{escape_paths_M1_Q2.png}
+\caption{矿井一逃生路径}
+\label{fig:escape_m1}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+\includegraphics[width=\textwidth]{escape_paths_M2_Q2.png}
+\caption{矿井二逃生路径}
+\label{fig:escape_m2}
+\end{subfigure}
+\caption{问题二逃生路径规划。所有工人在水到达前通过干燥巷道安全撤离，路径均避开早期淹没区域}
+\label{fig:escape_paths}
+\end{figure}
+
+\subsection{结果分析}
+
+所有 6 名工人都能在水阻断逃生路径之前安全撤离。逃生时间在 $11.23$ 至 $16.97\,\mathrm{min}$ 之间，路径长度为 $30$--$42$ 条巷道。
+
+所有逃生时间远小于最早的水流到达时间（$25.83\,\mathrm{min}$），安全裕度充足。这是因为水流传播速度（$2.5\,\mathrm{m/min}$）比步行速度（$240\,\mathrm{m/min}$）慢两个数量级——工人在巷道水深显著上升之前即可通过。
+
+值得注意的是，矿井二工人 1 和工人 3 的路径长度（30 和 32 条边）短于矿井一的对应工人（42 和 40 条边），说明三维矿井的出口位置相对工人起点更为集中。

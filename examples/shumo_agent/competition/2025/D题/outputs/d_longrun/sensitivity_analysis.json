@@ -1,0 +1,92 @@
+{
+  "Mine1_A=4.0": {
+    "cross_section": 4.0,
+    "q1_max_arrival_min": 1039.17,
+    "q1_mean_arrival_min": 394.95,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 1078.18,
+    "q3_mean_arrival_min": 452.29,
+    "q3_nodes_reached": 663
+  },
+  "Mine1_A=8.0": {
+    "cross_section": 8.0,
+    "q1_max_arrival_min": 2078.34,
+    "q1_mean_arrival_min": 789.91,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 2156.35,
+    "q3_mean_arrival_min": 904.59,
+    "q3_nodes_reached": 663
+  },
+  "Mine1_A=12.0": {
+    "cross_section": 12.0,
+    "q1_max_arrival_min": 3117.51,
+    "q1_mean_arrival_min": 1184.86,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 3234.53,
+    "q3_mean_arrival_min": 1356.88,
+    "q3_nodes_reached": 663
+  },
+  "Mine1_A=16.0": {
+    "cross_section": 16.0,
+    "q1_max_arrival_min": 4156.67,
+    "q1_mean_arrival_min": 1579.81,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 4312.7,
+    "q3_mean_arrival_min": 1809.18,
+    "q3_nodes_reached": 663
+  },
+  "Mine1_A=20.0": {
+    "cross_section": 20.0,
+    "q1_max_arrival_min": 5195.84,
+    "q1_mean_arrival_min": 1974.77,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 5390.88,
+    "q3_mean_arrival_min": 2261.47,
+    "q3_nodes_reached": 663
+  },
+  "Mine2_A=4.0": {
+    "cross_section": 4.0,
+    "q1_max_arrival_min": 1021.41,
+    "q1_mean_arrival_min": 377.33,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 1108.85,
+    "q3_mean_arrival_min": 477.07,
+    "q3_nodes_reached": 663
+  },
+  "Mine2_A=8.0": {
+    "cross_section": 8.0,
+    "q1_max_arrival_min": 2042.82,
+    "q1_mean_arrival_min": 754.66,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 2217.7,
+    "q3_mean_arrival_min": 954.15,
+    "q3_nodes_reached": 663
+  },
+  "Mine2_A=12.0": {
+    "cross_section": 12.0,
+    "q1_max_arrival_min": 3064.23,
+    "q1_mean_arrival_min": 1131.99,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 3326.54,
+    "q3_mean_arrival_min": 1431.22,
+    "q3_nodes_reached": 663
+  },
+  "Mine2_A=16.0": {
+    "cross_section": 16.0,
+    "q1_max_arrival_min": 4085.63,
+    "q1_mean_arrival_min": 1509.32,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 4435.39,
+    "q3_mean_arrival_min": 1908.3,
+    "q3_nodes_reached": 663
+  },
+  "Mine2_A=20.0": {
+    "cross_section": 20.0,
+    "q1_max_arrival_min": 5107.04,
+    "q1_mean_arrival_min": 1886.66,
+    "q1_nodes_reached": 663,
+    "q3_max_arrival_min": 5544.24,
+    "q3_mean_arrival_min": 2385.37,
+    "q3_nodes_reached": 663
+  }
+}

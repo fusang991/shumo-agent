@@ -1,0 +1,34 @@
+{
+  "round": 25,
+  "type": "paper_optimization",
+  "score": {
+    "overall": 8.3,
+    "problem_understanding": 8,
+    "model_appropriateness": 8,
+    "solution_completeness": 9,
+    "validation_robustness": 9,
+    "result_clarity": 8,
+    "structure_writing": 8
+  },
+  "improvements_since_round_20": {
+    "overall": "+0.5 (7.8 → 8.3)",
+    "key_fixes": [
+      "Sensitivity table values now consistent with §3 (3038.29 → 3117.51)",
+      "Absolute language softened (任何实际场景 → 本文测试范围内)",
+      "Walking speed sensitivity cited in §6.7",
+      "Language polish (49/49 → 全部 49 项)"
+    ]
+  },
+  "blocking_issues_closed": [
+    "tab:sensitivity numerical inconsistency with §3",
+    "Absolute language in §5 (任何实际场景)",
+    "Walking speed validation not cited in paper"
+  ],
+  "blocking_issues_remaining": [],
+  "minor_issues_remaining": [
+    "§6.2/§6.3 tables could be moved to appendix",
+    "Conclusion is list-style rather than narrative",
+    "Secondary disaster discussion is qualitative only"
+  ],
+  "next_action": "Block 10 modeling (Rounds 26-29): paper finalization or supplementary validation"
+}
