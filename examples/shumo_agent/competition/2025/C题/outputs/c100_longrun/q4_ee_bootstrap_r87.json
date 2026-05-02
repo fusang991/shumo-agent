@@ -1,0 +1,68 @@
+{
+  "round": 87,
+  "n_bootstrap": 1000,
+  "n_samples": 146,
+  "n_abnormal": 12,
+  "baseline": {
+    "xconc": {
+      "f1": 0.4117647058823529,
+      "sens": 0.5833333333333334,
+      "spec": 0.8880597014925373,
+      "tp": 7,
+      "fp": 15,
+      "fn": 5,
+      "tn": 119
+    },
+    "elliptic_envelope": {
+      "f1": 0.4444444444444445,
+      "sens": 0.5,
+      "spec": 0.9328358208955224,
+      "tp": 6,
+      "fp": 9,
+      "fn": 6,
+      "tn": 125
+    }
+  },
+  "bootstrap_statistics": {
+    "xconc": {
+      "f1_mean": 0.403316979517446,
+      "f1_std": 0.10932758860488552,
+      "f1_median": 0.4,
+      "f1_ci95": [
+        0.18181818181818182,
+        0.6112179487179487
+      ],
+      "sens_mean": 0.5823832053429139,
+      "spec_mean": 0.8881907732447367
+    },
+    "elliptic_envelope": {
+      "f1_mean": 0.4372541594419972,
+      "f1_std": 0.1377441279036539,
+      "f1_median": 0.4375,
+      "f1_ci95": [
+        0.18181818181818182,
+        0.6956521739130435
+      ],
+      "sens_mean": 0.5037299063781151,
+      "spec_mean": 0.9333454150839707
+    },
+    "difference": {
+      "ee_minus_xconc_mean": 0.03393717992455126,
+      "ee_minus_xconc_std": 0.16600148913028986,
+      "ee_minus_xconc_ci95": [
+        -0.28333333333333327,
+        0.3714575289575291
+      ],
+      "p_ee_better": 0.559
+    }
+  },
+  "conclusion": {
+    "significant_difference": "none",
+    "interpretation": "EE F1=0.4444 vs Xconc F1=0.4118. Bootstrap 95% CI: EE [0.1818, 0.6957], Xconc [0.1818, 0.6112]. 差异 95% CI: [-0.2833, 0.3715]. EE 与 Xconc 的 F1 范围高度重叠，不可声明任一显著优于另一。"
+  },
+  "parameters": {
+    "contamination": 0.1,
+    "support_fraction": 0.7,
+    "xconc_threshold": -0.024
+  }
+}

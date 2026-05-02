@@ -1,0 +1,42 @@
+{
+  "round": 125,
+  "segment": "118-137",
+  "timestamp": "2026-05-02T17:00:00Z",
+  "questions": {
+    "q1_has_json": true, "q2_has_json": true, "q3_has_json": true, "q4_has_json": true, "q5_has_json": false,
+    "q_mapping": "C题共4问, q1-q4; q5=N/A"
+  },
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "old_new_detail": "R121: 9/9独立复现(bit-exact). R122: 57/57 JSON有效. R123: 9/9图有效. R124: Q4 Spec 87.7%→89.2%修复.",
+    "total_rounds_completed": 125
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "verifier_path": "scripts/c100_longrun/integration_verifier.py",
+    "verifiers_count": 31,
+    "reproduction_r121": "9/9 passed (bit-exact)",
+    "last_verification_round": 125,
+    "gate_round_125": "passed",
+    "gate_round_121": "passed",
+    "gate_round_122": "passed",
+    "gate_round_123": "passed",
+    "gate_round_124": "passed"
+  },
+  "consistency": {
+    "xlsx_json_consistent": "verified",
+    "paper_json_consistent": "verified",
+    "paper_json_note": "R124: Q4 Spec修复后重新编译确认. 全部核心数值一致."
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [],
+    "discrepancies_resolved": ["Q4 Spec 87.7% → 89.2%（已修复，已验证）"]
+  },
+  "search": {
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true
+  },
+  "gate_passed": true,
+  "gate_note": "R125: 5轮门禁通过。Q4 Spec修复完成。9/9复现bit-exact。",
+  "blocking_issues": []
+}

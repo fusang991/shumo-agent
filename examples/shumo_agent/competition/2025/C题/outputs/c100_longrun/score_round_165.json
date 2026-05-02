@@ -1,0 +1,28 @@
+{
+  "round": 165,
+  "timestamp": "2026-05-03T00:25:00Z",
+  "segment": "R158-R177 (深度验证归档段, 8/20轮完成)",
+  "segment_status": "运行中",
+  "questions": {
+    "q1_has_json": true,
+    "q2_has_json": true,
+    "q3_has_json": true,
+    "q4_has_json": true,
+    "q5_has_json": false,
+    "q_mapping": "C题共4问, q1-q4; q5=N/A"
+  },
+  "paper_fixes": {
+    "r161_fixes": [
+      "modeling.tex: Xconc Spec 87.7%→89.2%",
+      "abstract_en.tex: specificity 87.7%→89.2%"
+    ],
+    "paper_json_after_fix": "20/20"
+  },
+  "verification": {
+    "last_verification_round": 165,
+    "scripts_verified_in_segment": 20
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "clean_room_confirmed": true
+}

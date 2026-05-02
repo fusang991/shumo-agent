@@ -1,0 +1,121 @@
+{
+  "round": 56,
+  "question": "left_censoring_depth",
+  "n_total": 260,
+  "n_left_censored_total": 217,
+  "lc_by_bmi_group": {
+    "低BMI": {
+      "n": 16,
+      "n_left_censored": 13,
+      "pct": 81.2,
+      "median_attainment": 12.0,
+      "median_first_week": 12.9,
+      "median_first_yconc": 0.0724
+    },
+    "中BMI": {
+      "n": 223,
+      "n_left_censored": 194,
+      "pct": 87.0,
+      "median_attainment": 11.5,
+      "median_first_week": 12.6,
+      "median_first_yconc": 0.0685
+    },
+    "高BMI": {
+      "n": 21,
+      "n_left_censored": 10,
+      "pct": 47.6,
+      "median_attainment": 13.8,
+      "median_first_week": 13.0,
+      "median_first_yconc": 0.0394
+    }
+  },
+  "cox_stratified_by_lc": {
+    "fitted": true,
+    "results": {
+      "BMI": {
+        "hr": 1.7465360964208918,
+        "ci_lower": 0.9856914661874849,
+        "ci_upper": 3.094668505044075,
+        "p": 0.05605786920678454
+      },
+      "年龄": {
+        "hr": 0.9679113818691372,
+        "ci_lower": 0.9348154567734602,
+        "ci_upper": 1.0021790251365688,
+        "p": 0.06615931371406593
+      },
+      "身高": {
+        "hr": 1.2623966611629802,
+        "ci_lower": 1.0053591124404928,
+        "ci_upper": 1.5851503312551596,
+        "p": 0.04485871747393585
+      },
+      "体重": {
+        "hr": 0.7968056655377356,
+        "ci_lower": 0.642634571953512,
+        "ci_upper": 0.9879631385268238,
+        "p": 0.038420389506413404
+      }
+    },
+    "lr_vs_nostrat": {
+      "stat": 221.92863707140077,
+      "p": 0.0
+    }
+  },
+  "extrapolation_sensitivity": {
+    "8": {
+      "n": 260,
+      "bmi_hr": 0.9444448824550796,
+      "bmi_p": 0.0005398786702350187,
+      "group_medians": {
+        "低BMI": 11.5,
+        "中BMI": 10.7,
+        "高BMI": 13.8
+      }
+    },
+    "9": {
+      "n": 260,
+      "bmi_hr": 0.945430629521669,
+      "bmi_p": 0.000668489275424274,
+      "group_medians": {
+        "低BMI": 11.8,
+        "中BMI": 11.1,
+        "高BMI": 13.8
+      }
+    },
+    "10": {
+      "n": 260,
+      "bmi_hr": 0.9465150987832699,
+      "bmi_p": 0.0008638029353507568,
+      "group_medians": {
+        "低BMI": 12.0,
+        "中BMI": 11.5,
+        "高BMI": 13.8
+      }
+    },
+    "11": {
+      "n": 260,
+      "bmi_hr": 0.9486808936069163,
+      "bmi_p": 0.0014045506493524315,
+      "group_medians": {
+        "低BMI": 12.3,
+        "中BMI": 11.9,
+        "高BMI": 13.8
+      }
+    },
+    "12": {
+      "n": 260,
+      "bmi_hr": 0.9513036361155576,
+      "bmi_p": 0.002536170388826687,
+      "group_medians": {
+        "低BMI": 12.7,
+        "中BMI": 12.4,
+        "高BMI": 13.8
+      }
+    }
+  },
+  "not_left_censored_analysis": {
+    "n": 43,
+    "note": "已拟合"
+  }
+}

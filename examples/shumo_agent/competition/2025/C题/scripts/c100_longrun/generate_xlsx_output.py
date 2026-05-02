@@ -89,29 +89,30 @@ def main():
         ws2.cell(row=1, column=i, value=h)
     header_style(ws2, 1, 4)
 
-    # 从q1结果提取 — 结构可能不同
+    # 从q1结果提取 — 使用顶层系数和模型内的拟合统计
     models = q1.get("models", {})
-    a2 = models.get("A2_rand_intercept_slope", {})
-    params = a2.get("params", {})
-    pvals = a2.get("pvalues", {})
+    a2 = models.get("A2_随机斜率", {})
+    coeffs = q1.get("coefficients_a2", {})
 
+    # 注意: q1_enhanced_comparison.json 不存储p值, 留空
     param_rows = [
-        ["截距", params.get("Intercept"), pvals.get("Intercept")],
-        ["孕周", params.get("孕周"), pvals.get("孕周")],
-        ["孕周²", params.get("孕周_sq"), pvals.get("孕周_sq")],
-        ["BMI", params.get("BMI"), pvals.get("BMI")],
+        ["截距", coeffs.get("Intercept")],
+        ["孕周(中心化)", coeffs.get("wk_c")],
+        ["孕周²", coeffs.get("wk2")],
+        ["BMI(中心化)", coeffs.get("bmi_c")],
     ]
     for i, row in enumerate(param_rows, 2):
         ws2.cell(row=i, column=1, value=row[0])
         ws2.cell(row=i, column=2, value=round(row[1], 4) if row[1] else "")
-        ws2.cell(row=i, column=3, value=round(row[2], 4) if row[2] else "")
-        ws2.cell(row=i, column=4, value="显著" if row[2] and row[2] < 0.05 else "不显著")
+        ws2.cell(row=i, column=3, value="(未存储)")
+        ws2.cell(row=i, column=4, value="—")
 
     # 模型拟合统计
+    cond_r2 = q1.get("conditional_r2", "")
     r = 7
     ws2.cell(row=r, column=1, value="模型拟合统计").font = Font(bold=True)
     ws2.cell(row=r+1, column=1, value="条件 R²")
-    ws2.cell(row=r+1, column=2, value=a2.get("conditional_r2", ""))
+    ws2.cell(row=r+1, column=2, value=cond_r2)
     ws2.cell(row=r+2, column=1, value="对数似然")
     ws2.cell(row=r+2, column=2, value=a2.get("log_likelihood", ""))
     ws2.cell(row=r+3, column=1, value="验证 R² (LOPO-CV)")
@@ -177,9 +178,9 @@ def main():
         perm_val = perm.get("mean", 0) if isinstance(perm, dict) else 0
         ws4.cell(row=i, column=3, value=round(perm_val, 4))
 
-    # 风险加权优化分组
+    # 达标概率阈值法分组 (淘汰原风险加权优化框架, Round 41)
     r = 8
-    ws4.cell(row=r, column=1, value="风险加权优化").font = Font(bold=True)
+    ws4.cell(row=r, column=1, value="达标概率阈值法 (原风险加权优化框架已淘汰)").font = Font(bold=True)
     r += 1
     headers_q3b = ["BMI分组", "n", "中位达标(w)", "最早95%", "风险加权最优"]
     for i, h in enumerate(headers_q3b, 1):

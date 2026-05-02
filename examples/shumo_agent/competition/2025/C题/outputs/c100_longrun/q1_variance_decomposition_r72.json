@@ -1,0 +1,54 @@
+{
+  "r2_comparison": {
+    "OLS": {
+      "conditional_r2": 0.04885813001473993,
+      "fixed_effects_r2": 0.04885813001473993,
+      "re_contribution": 0,
+      "aic": -4320.31612447205
+    },
+    "A1": {
+      "conditional_r2": 0.8037762307487549,
+      "fixed_effects_r2": -0.010224062403831224,
+      "re_contribution": 0.8140002931525862,
+      "aic": NaN
+    },
+    "A2": {
+      "conditional_r2": 0.8898557043683475,
+      "fixed_effects_r2": -0.04932083516186414,
+      "re_contribution": 0.9391765395302116,
+      "aic": NaN
+    }
+  },
+  "variance_decomposition_a2": {
+    "var_total": 0.001122970656386599,
+    "var_fixed_effects": 0.00022807398256618398,
+    "var_random_effects": 0.0009239435039616528,
+    "var_residual": 0.00012368881196271646,
+    "pct_fixed_effects": 20.309879093373763,
+    "pct_random_effects": 82.27672724188902,
+    "pct_residual": 11.014429563165255,
+    "sum_pct": 113.60103589842802,
+    "note": "合计>100%说明FE与RE非正交"
+  },
+  "random_effects_a2": {
+    "intercept_name": "Group",
+    "slope_name": "wk_c",
+    "intercept_mean": 1.7464182409833923e-17,
+    "intercept_std": 0.029026320059851757,
+    "intercept_range": [
+      -0.054819577227092894,
+      0.10336522525697235
+    ],
+    "slope_mean": 3.2745342018438605e-18,
+    "slope_std": 0.0015065613362295188,
+    "slope_range": [
+      -0.003960935044133597,
+      0.00492662084810293
+    ],
+    "re_vs_bmi_pearson_r": -0.1416981905247638,
+    "re_vs_bmi_pearson_p": 0.02054717373443905,
+    "re_vs_bmi_spearman_r": -0.11659147166575992,
+    "re_vs_bmi_spearman_p": 0.05708285261638847
+  },
+  "conclusion": "A2条件R²(0.89)主要来自随机效应(吸收个体间差异), 固定效应仅解释20.3%的Y变异, 而随机效应解释82.3%。新孕妇的随机效应未知且与BMI不相关, 导致LOPO-CV R²≈0。预测新孕妇个体Y浓度在当前数据下不可行。"
+}

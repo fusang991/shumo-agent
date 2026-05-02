@@ -1,0 +1,58 @@
+{
+  "round": 140,
+  "timestamp": "2026-05-02T20:00:00Z",
+  "segment": "R138-R157 (post-100 wind-down, segment 4)",
+  "questions": {
+    "q1_has_json": true,
+    "q2_has_json": true,
+    "q3_has_json": true,
+    "q4_has_json": true,
+    "q5_has_json": false,
+    "q_mapping": "C题共4问, q1-q4; q5=N/A"
+  },
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "old_new_detail": "R138: Q1+Q4基线代码审计(约40篇论文等价检查); R139:跨模型一致性23项扩展; R140:Q4置换检验(p=0.00013)"
+  },
+  "model_selection": {
+    "model_hypothesis_count": 23,
+    "final_models": "不变, 参见 MODEL_SELECTION.md"
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "verifiers_count": 31,
+    "verifiers_added_r140": ["q4_permutation_test"],
+    "verification_types": [
+      "Q4超几何置换检验(p=0.00013)",
+      "集成验证器通过(27/27 JSON)",
+      "论文-JSON一致性20/20",
+      "xlsx-JSON一致性3/3",
+      "跨模型一致性23✓0✗"
+    ]
+  },
+  "consistency": {
+    "xlsx_json_consistent": "verified",
+    "paper_json_consistent": "verified"
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [],
+    "new_claims_added_r140": [
+      "Q4 Xconc阈值显著优于随机(p=0.00013,超几何置换检验)"
+    ]
+  },
+  "search": {
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "audit_findings": {
+    "critical": 0,
+    "moderate": 2,
+    "minor": 3,
+    "fixed": 2,
+    "documented": 3,
+    "summary": "R138代码审计: Q4 threshold_sensitivity修复, Q4 OCSVM无CV记录, Q1微小问题记录. R139跨模型检查脚本3项修复+1项扩展."
+  },
+  "next_phase": "R141-R143: 合成数据验证+边界情况+数据泄漏"
+}

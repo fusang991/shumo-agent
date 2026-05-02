@@ -1,0 +1,21 @@
+{
+  "round": 118,
+  "source": "独立验证 (R118): openpyxl读取附件, 末次观测+AB列标定",
+  "n_women": 147,
+  "n_normal": 130,
+  "n_abnormal": 17,
+  "threshold": -0.024,
+  "threshold_type": "Xconc < -0.024 (pure rule, no OR combo)",
+  "confusion_matrix": {
+    "tp": 9, "fp": 14, "fn": 8, "tn": 116
+  },
+  "metrics": {
+    "sensitivity": 0.5294117647058824,
+    "specificity": 0.8923076923076924,
+    "precision": 0.391304347826087,
+    "f1": 0.450,
+    "accuracy": 0.8503401360544218
+  },
+  "method": "openpyxl直接读取附件, 每组孕妇取末次观测. AB列(染色体的非整倍体)非空为异常.",
+  "note": "论文Q4 Spec值应使用此独立验证结果(89.2%)而非原combined_threshold_search的OR规则(86.9%)."
+}

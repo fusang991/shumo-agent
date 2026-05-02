@@ -7,62 +7,62 @@
     "top15_split_points": [
       [
         36.9,
-        402
+        387
       ],
       [
         37.0,
-        191
+        219
       ],
       [
         34.7,
-        189
+        182
       ],
       [
         37.6,
-        171
+        172
       ],
       [
         29.0,
-        134
+        131
       ],
       [
         28.9,
-        99
+        107
       ],
       [
         37.7,
-        91
+        96
       ],
       [
         28.6,
+        80
+      ],
+      [
+        34.6,
         75
       ],
       [
         30.4,
-        72
+        68
       ],
       [
         39.6,
-        64
+        55
       ],
       [
         36.0,
-        64
-      ],
-      [
-        34.6,
-        64
-      ],
-      [
-        39.4,
-        54
-      ],
-      [
-        30.9,
-        41
+        53
       ],
       [
         39.2,
+        45
+      ],
+      [
+        38.6,
+        43
+      ],
+      [
+        39.4,
         40
       ]
     ],
@@ -73,16 +73,16 @@
     ],
     "original_splits_stability": {
       "29.0": {
-        "count_within_1p0": 405,
-        "pct_within_1p0": 40.5
+        "count_within_1p0": 432,
+        "pct_within_1p0": 43.2
       },
       "37.1": {
-        "count_within_1p0": 875,
-        "pct_within_1p0": 87.5
+        "count_within_1p0": 900,
+        "pct_within_1p0": 90.0
       },
       "39.2": {
-        "count_within_1p0": 371,
-        "pct_within_1p0": 37.1
+        "count_within_1p0": 363,
+        "pct_within_1p0": 36.3
       }
     }
   },
@@ -143,23 +143,23 @@
       "top5_splits": [
         [
           36.9,
-          85
-        ],
-        [
-          34.7,
-          48
+          71
         ],
         [
           37.0,
-          41
+          45
         ],
         [
-          28.9,
-          37
+          34.7,
+          42
         ],
         [
           37.6,
-          36
+          34
+        ],
+        [
+          29.0,
+          26
         ]
       ]
     },
@@ -167,31 +167,7 @@
       "top5_splits": [
         [
           36.9,
-          91
-        ],
-        [
-          37.0,
-          46
-        ],
-        [
-          29.0,
-          36
-        ],
-        [
-          37.7,
-          30
-        ],
-        [
-          34.7,
-          28
-        ]
-      ]
-    },
-    "noise_0.10": {
-      "top5_splits": [
-        [
-          36.9,
-          71
+          80
         ],
         [
           37.0,
@@ -199,15 +175,39 @@
         ],
         [
           29.0,
-          37
+          32
         ],
         [
           37.6,
-          33
+          29
+        ],
+        [
+          28.9,
+          27
+        ]
+      ]
+    },
+    "noise_0.10": {
+      "top5_splits": [
+        [
+          36.9,
+          76
+        ],
+        [
+          37.0,
+          37
+        ],
+        [
+          34.7,
+          31
+        ],
+        [
+          29.0,
+          31
         ],
         [
           28.6,
-          28
+          25
         ]
       ]
     },
@@ -215,33 +215,33 @@
       "top5_splits": [
         [
           36.9,
-          53
+          51
         ],
         [
           37.0,
-          32
-        ],
-        [
-          34.7,
-          29
-        ],
-        [
-          28.6,
-          29
+          38
         ],
         [
           29.0,
-          27
+          35
+        ],
+        [
+          34.7,
+          34
+        ],
+        [
+          37.1,
+          29
         ]
       ]
     }
   },
   "key_findings": {
-    "cart_split_stability": "Top splits: [(np.float64(36.9), 402), (np.float64(37.0), 191), (np.float64(34.7), 189), (np.float64(37.6), 171), (np.float64(29.0), 134)]. Original split 29.0: 29.0 in top15.",
+    "cart_split_stability": "Top splits: [(np.float64(36.9), 387), (np.float64(37.0), 219), (np.float64(34.7), 182), (np.float64(37.6), 172), (np.float64(29.0), 131)]. Original split 29.0: 29.0 in top15.",
     "left_censor_sensitivity": "Median attainment ranges from 10.0w to 12.8w across assumptions. Group-level median shifts up to 2.0w."
   },
   "unverified_claims_status": [
     "10w Y=0 assumption shifts median by ±1.6w across tested alternatives",
-    "CART split 29.0 stable within ±1.0 BMI in 40% of bootstraps"
+    "CART split 29.0 stable within ±1.0 BMI in 43% of bootstraps"
   ]
 }

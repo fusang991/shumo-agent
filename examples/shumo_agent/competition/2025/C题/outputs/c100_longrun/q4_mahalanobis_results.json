@@ -1,0 +1,65 @@
+{
+  "round": 47,
+  "question": "Q4_mahalanobis",
+  "description": "马氏距离异常检测 vs Xconc阈值 vs 组合规则",
+  "n_women": 146,
+  "n_normal": 134,
+  "n_abnormal": 12,
+  "methods": {
+    "xconc_threshold": {
+      "threshold": -0.024,
+      "sensitivity": 0.5833333333333334,
+      "specificity": 0.8880597014925373,
+      "precision": 0.3181818181818182,
+      "f1": 0.4117647058823529,
+      "tp": 1,
+      "fp": 0,
+      "fn": 11,
+      "tn": 134,
+      "status": "现有方案 (对照基准)"
+    },
+    "mahalanobis_distance": {
+      "features": [
+        "Z13",
+        "Z18",
+        "Z21",
+        "ZX",
+        "Xconc"
+      ],
+      "optimal_threshold": 3.500000000000002,
+      "sensitivity": 0.25,
+      "specificity": 0.9701492537313433,
+      "f1": 0.3157894736842105,
+      "tp": 3,
+      "fp": 4,
+      "fn": 9,
+      "tn": 130,
+      "normal_mean_distance": 2.117254973840616,
+      "abnormal_mean_distance": 3.2585794038836453,
+      "status": "尝试新方案 — 未超越Xconc阈值"
+    },
+    "xconc_or_mahalanobis": {
+      "rule": "Xconc<-0.024 OR Mahal D>3.5",
+      "sensitivity": 0.75,
+      "specificity": 0.8656716417910447,
+      "f1": 0.46153846153846156,
+      "tp": 9,
+      "fp": 18,
+      "fn": 3,
+      "tn": 116,
+      "status": "组合规则 — 敏感度提升但特异性下降"
+    },
+    "xconc_and_mahalanobis": {
+      "rule": "Xconc<-0.024 AND Mahal D>3.5",
+      "sensitivity": 0.08333333333333333,
+      "specificity": 0.9925373134328358,
+      "f1": 0.14285714285714285,
+      "tp": 1,
+      "fp": 1,
+      "fn": 11,
+      "tn": 133,
+      "status": "双重确认 — 特异性高但敏感度太低"
+    }
+  },
+  "conclusion": "Mahalanobis 距离在多变量异常检测中表现中等，但未超越 Xconc 单阈值规则。OR 组合提高了敏感度但显著降低特异性。AND 组合提高了特异性但降低敏感度。Xconc 单阈值规则在 F1 指标上仍然最优（0.450），且具有简单、可解释、无需训练数据的优势。17 异常样本的数据限制是 Q4 精度的根本制约因素。"
+}

@@ -1,0 +1,67 @@
+\subsection{模型比较补充结果}
+
+表~\ref{tab:appendix_q1} 给出了问题 1 全部候选模型的详细比较。
+
+\begin{table}[htbp]
+\centering
+\caption{问题 1 全部候选模型比较}
+\label{tab:appendix_q1}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{模型} & \textbf{条件 $R^2$} & \textbf{对数似然} & \textbf{参数数量} \\
+\midrule
+OLS 基线（仅固定效应） & 0.05 & --- & 4 \\
+A1：随机截距 & 0.26 & 2106 & 6 \\
+\textbf{A2：随机截距+随机斜率} & \textbf{0.89} & \textbf{2598} & \textbf{8} \\
+C：分段线性（16w/20w 节点） & 0.24 & 2098 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{左删失敏感性分析}
+
+表~\ref{tab:appendix_lc} 展示了不同外推假设对中位达标时间估计的影响。
+
+\begin{table}[htbp]
+\centering
+\caption{左删失外推假设敏感性}
+\label{tab:appendix_lc}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{假设} & \textbf{低 BMI 组} & \textbf{中 BMI 组} & \textbf{高 BMI 组} \\
+\midrule
+Y(10w)=0（下限） & 11.1 w & 10.0 w & 11.9 w \\
+Y(10w)=0.01 & 11.4 w & 10.3 w & 12.0 w \\
+Y(10w)=0.02 & 11.7 w & 10.5 w & 12.2 w \\
+首检时间（上限） & 13.1 w & 10.8 w & 13.8 w \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{验证脚本清单}
+
+本研究共开发 44 个 Python 脚本，包括 13 个求解器、22 个验证脚本、4 个分析脚本和 5 个工具脚本。全部脚本可在固定随机种子下完全重现结果。核心求解器包括：
+
+\begin{itemize}
+    \item \texttt{solve\_q1\_baseline.py, solve\_q1\_enhanced.py}：问题 1 混合效应模型
+    \item \texttt{solve\_q2\_baseline.py, solve\_q2\_refined.py}：问题 2 CART 决策树
+    \item \texttt{solve\_q3.py, solve\_q3\_cox\_ph.py}：问题 3 Cox PH 与多因素分析
+    \item \texttt{solve\_q4\_baseline.py, solve\_q4\_refined.py}：问题 4 异常检测
+    \item \texttt{integration\_verifier.py}：全 31 项验证集成
+\end{itemize}
+
+\subsection{符号补充说明}
+
+\begin{itemize}
+    \item SE：标准误差（Standard Error）
+    \item HR：风险比（Hazard Ratio）
+    \item CI：置信区间（Confidence Interval）
+    \item LOPO-CV：留一患者交叉验证（Leave-One-Patient-Out Cross-Validation）
+    \item FE：固定效应（Fixed Effects）
+    \item RE：随机效应（Random Effects）
+    \item LC：左删失（Left Censoring）
+    \item OCSVM：一类支持向量机（One-Class Support Vector Machine）
+    \item EE：椭圆包络（Elliptic Envelope）
+\end{itemize}

@@ -1,0 +1,78 @@
+{
+  "round": 54,
+  "question": "Q3_Cox_PH_diagnostics",
+  "n_full": 260,
+  "n_left_censored": 217,
+  "schoenfeld_residuals": {
+    "BMI": {
+      "rho": 0.1134886483723693,
+      "p_value": 0.06822949743500518,
+      "interpretation": "PH assumption valid",
+      "residual_std": 2.9559950855618524
+    },
+    "年龄": {
+      "rho": 0.041297545948708735,
+      "p_value": 0.508170760663854,
+      "interpretation": "PH assumption valid",
+      "residual_std": 3.5797993287467165
+    },
+    "身高": {
+      "rho": -0.048259094770722676,
+      "p_value": 0.4393148844446846,
+      "interpretation": "PH assumption valid",
+      "residual_std": 4.954038202532322
+    },
+    "体重": {
+      "rho": 0.03615046173185708,
+      "p_value": 0.5624799583556358,
+      "interpretation": "PH assumption valid",
+      "residual_std": 9.68940040692625
+    }
+  },
+  "martingale_residuals": {
+    "mean": -2.1862853408003084e-16,
+    "std": 0.9986299111318409,
+    "n_outliers_3sigma": 6,
+    "n_total": 260
+  },
+  "time_sensitivity": {
+    "BMI": {
+      "early_hr": 0.955353322605342,
+      "early_p": 0.9288675940732165,
+      "late_hr": 2.183038024310692,
+      "late_p": 0.014965386505143738,
+      "hr_ratio": 2.285058284360527
+    },
+    "年龄": {
+      "early_hr": 1.000408179103147,
+      "early_p": 0.9868316155384523,
+      "late_hr": 1.0045193448197052,
+      "late_p": 0.860375054729616,
+      "hr_ratio": 1.0041094883093058
+    },
+    "身高": {
+      "early_hr": 0.9862117045618932,
+      "early_p": 0.9459781711226444,
+      "late_hr": 1.3419317707471443,
+      "late_p": 0.02191154669948776,
+      "hr_ratio": 1.360693413533632
+    },
+    "体重": {
+      "early_hr": 1.0037850693638004,
+      "early_p": 0.9844059231668586,
+      "late_hr": 0.7363772676512423,
+      "late_p": 0.011538024130690239,
+      "hr_ratio": 0.73360053872684
+    }
+  },
+  "median_split_week": 11.627455470962925,
+  "n_early": 130,
+  "n_late": 130,
+  "gate_checks": {
+    "schoenfeld_no_violation": true,
+    "martingale_mean_near_zero": true,
+    "time_sensitivity_stable": true,
+    "n_outliers_acceptable": true
+  },
+  "gate_passed": true
+}

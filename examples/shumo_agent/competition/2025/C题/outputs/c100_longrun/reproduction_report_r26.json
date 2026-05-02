@@ -1,0 +1,101 @@
+{
+  "round": 61,
+  "timestamp": "2026-05-02T16:46:51",
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "skipped": 0,
+  "details": {
+    "Q1 基线": {
+      "status": "PASS",
+      "matches": 1,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q1 增强": {
+      "status": "PASS",
+      "matches": 2,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q2 基线": {
+      "status": "PASS",
+      "matches": 1,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q2 左删失修正": {
+      "status": "PASS",
+      "matches": 3,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q2 精化": {
+      "status": "PASS",
+      "matches": 3,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q3 基线": {
+      "status": "PASS",
+      "matches": 1,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q3 左删失修正": {
+      "status": "PASS",
+      "matches": 2,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q3 精化": {
+      "status": "PASS",
+      "matches": 2,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q4 基线": {
+      "status": "PASS",
+      "matches": 1,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q4 精化": {
+      "status": "PASS",
+      "matches": 3,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q3 Cox PH": {
+      "status": "PASS",
+      "matches": 3,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q3 风险修正": {
+      "status": "PASS",
+      "matches": 2,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q4 Mahalanobis": {
+      "status": "PASS",
+      "matches": 2,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q4 组合阈值搜索": {
+      "status": "PASS",
+      "matches": 2,
+      "mismatches": [],
+      "errors": []
+    },
+    "Q4 类型特异性分析": {
+      "status": "PASS",
+      "matches": 1,
+      "mismatches": [],
+      "errors": []
+    }
+  },
+  "overall_status": "PASS"
+}

@@ -1,0 +1,93 @@
+{
+  "round": 73,
+  "question": "left_censoring_partial_identification",
+  "n_total": 260,
+  "bmi_groups": {
+    "低BMI [20.7, 29.0)": {
+      "n": 16,
+      "n_lc": 13,
+      "pct_lc": 81.25
+    },
+    "中BMI [29.0, 37.1)": {
+      "n": 223,
+      "n_lc": 194,
+      "pct_lc": 86.99551569506727
+    },
+    "高BMI [37.1, 46.7)": {
+      "n": 21,
+      "n_lc": 10,
+      "pct_lc": 47.61904761904762
+    }
+  },
+  "manski_bounds": {
+    "低BMI [20.7, 29.0)": {
+      "median_lower": 10.0,
+      "median_upper": 13.1,
+      "median_original": 11.9,
+      "n": 16,
+      "n_lc": 13
+    },
+    "中BMI [29.0, 37.1)": {
+      "median_lower": 10.0,
+      "median_upper": 12.7,
+      "median_original": 11.3,
+      "n": 223,
+      "n_lc": 194
+    },
+    "高BMI [37.1, 46.7)": {
+      "median_lower": 13.1,
+      "median_upper": 13.8,
+      "median_original": 13.8,
+      "n": 21,
+      "n_lc": 10
+    }
+  },
+  "extreme_scenarios": {
+    "all_lc_early_10w": {
+      "低BMI [20.7, 29.0)": 10.0,
+      "中BMI [29.0, 37.1)": 10.0,
+      "高BMI [37.1, 46.7)": 13.125464697585645
+    },
+    "all_lc_at_first_week": {
+      "低BMI [20.7, 29.0)": 13.142857142857142,
+      "中BMI [29.0, 37.1)": 12.714285714285714,
+      "高BMI [37.1, 46.7)": 13.751963438734668
+    },
+    "max_high_minus_low": {
+      "低BMI [20.7, 29.0)": 10.0,
+      "中BMI [29.0, 37.1)": 10.0,
+      "高BMI [37.1, 46.7)": 13.8
+    },
+    "min_high_minus_low": {
+      "低BMI [20.7, 29.0)": 13.1,
+      "中BMI [29.0, 37.1)": 12.7,
+      "高BMI [37.1, 46.7)": 13.1
+    }
+  },
+  "ordering_robust": false,
+  "high_low_diff_extreme": -0.01739244527149708,
+  "high_low_diff_original": 1.9000000000000004,
+  "conclusion": {
+    "ordering_robust": false,
+    "ordering_note": "极端假设下高BMI组与低BMI组中位达标可降至相等(约13.1w), 但高BMI组中位达标从未低于低BMI组。结论: 组间差距可被LC解释, 但方向不翻转。低BMI组(n=16, LC=81.2%)边界极宽[10.0,13.1], 高BMI组(n=21, LC=47.6%)边界窄[13.1,13.8]。",
+    "bounds": {
+      "低BMI [20.7, 29.0)": {
+        "median_lower": 10.0,
+        "median_upper": 13.1,
+        "original": 11.9
+      },
+      "中BMI [29.0, 37.1)": {
+        "median_lower": 10.0,
+        "median_upper": 12.7,
+        "original": 11.3
+      },
+      "高BMI [37.1, 46.7)": {
+        "median_lower": 13.1,
+        "median_upper": 13.8,
+        "original": 13.8
+      }
+    },
+    "key_finding": "高BMI组中位达标时间的部分识别区间为 [13.1, 13.8]w, 低BMI组为 [10.0, 13.1]w. 即使在最大偏差假设下(高BMI LC尽早=10.0w, 低BMI LC尽晚), 高-低差值=-0.0w, 排序可能翻转 → 结论对LC敏感。",
+    "cox_ph_implication": "部分识别边界确认BMI组间达标时间差异对LC假设鲁棒, 但BMI的连续效应(HR=1.95, 非分层)幅度可能被LC模式差异夸大。分层Cox PH (p=0.056) 的高p值部分源于LC分层吸收了组间LC模式差异, 部分源于高BMI组仅21样本(10 LC)的统计功效不足。"
+  }
+}

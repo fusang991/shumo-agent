@@ -1,0 +1,232 @@
+{
+  "round": 83,
+  "n_women": 267,
+  "n_obs": 1081,
+  "models": {
+    "base": {
+      "description": "A2 基础模型 (周+周²+BMI)",
+      "fixed_effects": [
+        "week",
+        "week2",
+        "bmi"
+      ],
+      "fe_params": {
+        "week": -0.0017604876084593595,
+        "week2": 0.0001473915966039047,
+        "bmi": 0.001991053167538374
+      },
+      "fe_pvalues": {
+        "week": 0.09109346249621078,
+        "week2": 3.798152029488996e-07,
+        "bmi": 4.726724190162763e-12
+      },
+      "variance_decomposition": {
+        "re_intercept_variance": 0.0019500835590882512,
+        "re_slope_variance": 7.368555612370812e-06,
+        "residual_variance": 0.00016984639285980843,
+        "total_variance": 0.0009013407789192075,
+        "conditional_r2": 0.9201586461626455,
+        "log_likelihood": 2590.662667038961,
+        "aic": -5169.325334077922,
+        "bic": -5139.411483172087,
+        "n_params": 6
+      },
+      "n_women": 267,
+      "n_obs": 1081
+    },
+    "+ivf": {
+      "description": "A2 + IVF",
+      "fixed_effects": [
+        "week",
+        "week2",
+        "bmi",
+        "ivf"
+      ],
+      "fe_params": {
+        "week": -0.0017733219104811143,
+        "week2": 0.00014772800308404687,
+        "bmi": 0.001993772981864101,
+        "ivf": 0.0016041227854554335
+      },
+      "fe_pvalues": {
+        "week": 0.08903589917916187,
+        "week2": 3.650502810250355e-07,
+        "bmi": 4.486769018713674e-12,
+        "ivf": 0.9191554186894136
+      },
+      "variance_decomposition": {
+        "re_intercept_variance": 0.001953969569085134,
+        "re_slope_variance": 7.3695249970788675e-06,
+        "residual_variance": 0.00016982588177354523,
+        "total_variance": 0.0009016242499693761,
+        "conditional_r2": 0.9203131227767327,
+        "log_likelihood": 2587.438004080107,
+        "aic": -5160.876008160214,
+        "bic": -5125.97651543674,
+        "n_params": 7
+      },
+      "n_women": 267,
+      "n_obs": 1081
+    },
+    "+preg": {
+      "description": "A2 + 怀孕次数",
+      "fixed_effects": [
+        "week",
+        "week2",
+        "bmi",
+        "preg"
+      ],
+      "fe_params": {
+        "week": -0.0018831856445371132,
+        "week2": 0.0001512766557695724,
+        "bmi": 0.0018990391807496949,
+        "preg": 0.002204536056646068
+      },
+      "fe_pvalues": {
+        "week": 0.07204330142835849,
+        "week2": 2.250493493444138e-07,
+        "bmi": 3.254940409530274e-10,
+        "preg": 0.3237052456759886
+      },
+      "variance_decomposition": {
+        "re_intercept_variance": 0.0019337184312421098,
+        "re_slope_variance": 7.409608047997918e-06,
+        "residual_variance": 0.00016936650703932112,
+        "total_variance": 0.0009020650717076705,
+        "conditional_r2": 0.9197503223432236,
+        "log_likelihood": 2585.9523983409754,
+        "aic": -5157.904796681951,
+        "bic": -5123.005303958476,
+        "n_params": 7
+      },
+      "n_women": 267,
+      "n_obs": 1081
+    },
+    "+birth": {
+      "description": "A2 + 生产次数",
+      "fixed_effects": [
+        "week",
+        "week2",
+        "bmi",
+        "birth"
+      ],
+      "fe_params": {
+        "week": -0.0018224138755325461,
+        "week2": 0.00014962205135544794,
+        "bmi": 0.0019635999970760306,
+        "birth": 0.0034782752460660767
+      },
+      "fe_pvalues": {
+        "week": 0.08037053222814379,
+        "week2": 2.5981888959163986e-07,
+        "bmi": 9.937608572443842e-12,
+        "birth": 0.24740417653818791
+      },
+      "variance_decomposition": {
+        "re_intercept_variance": 0.001914663765773924,
+        "re_slope_variance": 7.419230409623237e-06,
+        "residual_variance": 0.00016947664063233996,
+        "total_variance": 0.0009021713684689335,
+        "conditional_r2": 0.918971165034364,
+        "log_likelihood": 2586.424934791021,
+        "aic": -5158.849869582042,
+        "bic": -5123.950376858567,
+        "n_params": 7
+      },
+      "n_women": 267,
+      "n_obs": 1081
+    },
+    "+ivf+preg": {
+      "description": "A2 + IVF + 怀孕次数",
+      "fixed_effects": [
+        "week",
+        "week2",
+        "bmi",
+        "ivf",
+        "preg"
+      ],
+      "fe_params": {
+        "week": -0.0018958163641090312,
+        "week2": 0.00015160760110579673,
+        "bmi": 0.0019015086113788155,
+        "ivf": 0.0015696363436112507,
+        "preg": 0.0022083131958864984
+      },
+      "fe_pvalues": {
+        "week": 0.0703888197246695,
+        "week2": 2.163526251547005e-07,
+        "bmi": 3.1581773861022337e-10,
+        "ivf": 0.9210425344007503,
+        "preg": 0.32381249932332357
+      },
+      "variance_decomposition": {
+        "re_intercept_variance": 0.001937610784253446,
+        "re_slope_variance": 7.41050562081514e-06,
+        "residual_variance": 0.0001693467715451152,
+        "total_variance": 0.0009023466237507222,
+        "conditional_r2": 0.9199066734713006,
+        "log_likelihood": 2582.729478058547,
+        "aic": -5149.458956117094,
+        "bic": -5109.57382157598,
+        "n_params": 8
+      },
+      "n_women": 267,
+      "n_obs": 1081
+    },
+    "+all": {
+      "description": "A2 + IVF + 怀孕次数 + 生产次数",
+      "fixed_effects": [
+        "week",
+        "week2",
+        "bmi",
+        "ivf",
+        "preg",
+        "birth"
+      ],
+      "fe_params": {
+        "week": -0.0018882867927282401,
+        "week2": 0.0001515294065193263,
+        "bmi": 0.0019307169102567934,
+        "ivf": 0.0026623996843104713,
+        "preg": 0.0010446417086778259,
+        "birth": 0.002700462899991878
+      },
+      "fe_pvalues": {
+        "week": 0.07167892299124073,
+        "week2": 2.2135967978666292e-07,
+        "bmi": 2.3880043544885867e-10,
+        "ivf": 0.8671298012785258,
+        "preg": 0.7049181745236615,
+        "birth": 0.4691777647669042
+      },
+      "variance_decomposition": {
+        "re_intercept_variance": 0.0019214648331709037,
+        "re_slope_variance": 7.429536701716906e-06,
+        "residual_variance": 0.00016930406786668946,
+        "total_variance": 0.0009028099958324815,
+        "conditional_r2": 0.9193097922381903,
+        "log_likelihood": 2578.30955471583,
+        "aic": -5138.61910943166,
+        "bic": -5093.748333072907,
+        "n_params": 9
+      },
+      "n_women": 267,
+      "n_obs": 1081
+    }
+  },
+  "conclusion": {
+    "best_model": "base",
+    "base_ll": 2590.662667038961,
+    "full_ll": 2578.30955471583,
+    "base_cond_r2": 0.9201586461626455,
+    "full_cond_r2": 0.9201586461626455,
+    "re_explained_pct": 1.4675640838040807,
+    "covariates_significant": {
+      "ivf": 0.8671298012785258,
+      "preg": 0.7049181745236615,
+      "birth": 0.4691777647669042
+    },
+    "interpretation": "额外协变量对RE方差的解释极小，个体随机效应主要由不可观测因素决定",
+    "any_covariate_significant": false
+  }
+}

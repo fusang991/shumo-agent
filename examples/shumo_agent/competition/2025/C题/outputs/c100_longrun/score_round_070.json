@@ -1,0 +1,59 @@
+{
+  "round": 70,
+  "judge_type": "final_gate",
+  "segment": "R60-R69",
+  "previous_judge_round": 60,
+  "timestamp": "2026-05-02T10:30:00Z",
+  "new_verifiable_products": [
+    "reproduction_report_r61.json — 15/15 全流程复现通过",
+    "abstract_en.tex — 英文摘要更新 (Cox PH + LC depth)",
+    "abstract.tex — 中文摘要同步更新",
+    "paper_json_consistency_r63.json — 论文-JSON 20/20 通过",
+    "c100_results.xlsx — 6 sheet 结构化输出",
+    "integration_verifier.py v2 — 19 检查项, 9/9 全部通过",
+    "judge_round_060.md — 阶段裁判 R60",
+    "score_round_060.json — 阶段计分 R60"
+  ],
+  "conclusions_enhanced": [
+    "全流程可复现: 15 求解器全部数值一致 (确定性模型精确匹配)",
+    "论文-JSON 数值一致: 20/20 检查点全部通过",
+    "OCSVM 论文值修正: 旧 0.412/0.877 → 正确 0.529/0.838",
+    "摘要更新: Cox PH 诊断 + 辛普森悖论 + LC 深度均纳入"
+  ],
+  "conclusions_overturned": [
+    "OCSVM 论文值: results.tex 旧 0.412/0.877 → 修复为 0.529/0.838"
+  ],
+  "still_unverified": [
+    "Q4 非整倍体判定: 17 异常样本限制所有方法的泛化能力验证",
+    "左删失分层 Cox PH: 非左删失子样本 n=43 不足以独立验证 BMI 效应",
+    "左删失混淆未做正式 Manski 边界估计"
+  ],
+  "metrics": {
+    "total_rounds": 70,
+    "solver_scripts": 15,
+    "verifier_scripts": 14,
+    "analysis_scripts": 4,
+    "total_scripts": 33,
+    "model_hypotheses": 19,
+    "json_files": 27,
+    "verifiers": 19,
+    "figures": 6,
+    "paper_pages": 14,
+    "overturned_claims": 5
+  },
+  "gate_assessment": {
+    "has_json_per_question": true,
+    "model_hypothesis_count_ge_2": true,
+    "has_independent_verifier": true,
+    "xlsx_json_consistent": "verified",
+    "paper_json_consistent": "verified (R63: 20/20)",
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true,
+    "unproven_optimal_claims": [],
+    "reproduction_passed": "15/15 solvers",
+    "route_healthy": true,
+    "gate_passed": true,
+    "blocking_issues": []
+  },
+  "recommended_direction": "C 题已达到充分验证。建议停止长周期迭代，提交最终成果。"
+}

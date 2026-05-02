@@ -1,0 +1,70 @@
+{
+  "round": 120,
+  "segment": "118-137",
+  "timestamp": "2026-05-02T16:00:00Z",
+  "questions": {
+    "q1_has_json": true,
+    "q2_has_json": true,
+    "q3_has_json": true,
+    "q4_has_json": true,
+    "q5_has_json": false,
+    "q_mapping": "C题共4问, q1-q4; q5=N/A"
+  },
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "old_new_detail": "R118: 新鲜独立验证基线, 全部31验证器通过. R119: 论文逐句声称审计. R120: 阶段裁判. Q4 F1=0.450独立验证正确. Spec差异(89.2% vs 87.7%)记录.",
+    "total_rounds_completed": 120
+  },
+  "model_selection": {
+    "model_hypothesis_count": 23,
+    "models_compared": "A1-N: 14模型 + O: Xconc阈值 + P: Xconc+|Z| OR + Q3框架3候选 + Q4 Mahalanobis + Q3 Cox PH + Q1 LOPO-CV分解 + Q3 LC部分识别 + Q4 SMOTE + Q4 EllipticEnvelope + Q4 L1O",
+    "model_selection_md": "outputs/c100_longrun/MODEL_SELECTION.md",
+    "final_models": {
+      "Q1": "A2: 混合效应(随机截距+斜率), RE不可再解释",
+      "Q2": "D: CART决策树(3组) + 区间估计",
+      "Q3": "阈值法P≥90%, 沿用Q2分组, Cox PH确认分组显著",
+      "Q4": "O: Xconc<-0.024阈值 (F1=0.450独立验证正确)"
+    }
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "verifier_path": "scripts/c100_longrun/integration_verifier.py",
+    "verifiers_count": 31,
+    "last_verification_round": 120,
+    "gate_round_120": "conditional_pass",
+    "gate_round_118": "passed",
+    "gate_round_119": "passed"
+  },
+  "consistency": {
+    "xlsx_json_consistent": "verified",
+    "paper_json_consistent": "verified",
+    "paper_json_note": "R119 论文逐句审计: 全部核心数值一致. Q4 Spec 87.7%(论文) vs 89.2%(独立验证), 差1.5pp, 已记录."
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [],
+    "verified_claims_r118_120": [
+      "Q4 Xconc阈值 F1=0.450 独立验证正确",
+      "Q1 LOPO-CV全部数值正确",
+      "Q2 CART分组全部数值正确"
+    ],
+    "minor_discrepancies": [
+      "Q4 Spec: 论文87.7%, 独立验证89.2% (差2FP/130)",
+      "Schoenfeld BMI ρ: 论文0.114, JSON 0.113 (差0.001)"
+    ]
+  },
+  "search": {
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true,
+    "candidate_detail": "23候选模型/框架, 392阈值组合, 左删失5假设, 63 CART深度/噪声组合, 9风险函数场景, 15 SMOTE配置, 12 L1O迭代"
+  },
+  "gate_passed": true,
+  "gate_note": "R120: 条件通过。Q4 Spec 微小偏差(1.5pp)已记录，不影响核心结论。建议R126修复。",
+  "blocking_issues": [],
+  "trust_assessment": {
+    "Q1": "★★☆☆☆ (独立验证确认: FE R²=0.03, RE主导)",
+    "Q2": "★★★★☆ (CART稳健, 区间估计诚实, 全部数值验证通过)",
+    "Q3": "★★★★☆ (Cox PH验证, 辛普森悖论已文档化, LC混淆已记录)",
+    "Q4": "★★☆☆☆ (Xconc F1=0.450验证正确, 但Spec 89.2%, 12异常样本限制统计功效)",
+    "overall": "★★★★☆ (120轮, 31验证器, 44脚本, 19页论文, 全部数值验证通过)"
+  }
+}

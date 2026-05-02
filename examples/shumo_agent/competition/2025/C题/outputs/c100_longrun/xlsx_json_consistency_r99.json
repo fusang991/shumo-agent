@@ -1,0 +1,30 @@
+{
+  "round": 99,
+  "n_total": 3,
+  "n_passed": 3,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "Q1_condR2",
+      "status": "PASS",
+      "xlsx": 0.8898557043683475,
+      "json": 0.8898557043683475,
+      "diff": 0.0
+    },
+    {
+      "name": "Q4_OCSVM_Sens",
+      "status": "PASS",
+      "xlsx": 0.529,
+      "json": 0.5294117647058824,
+      "diff": 0.0004117647058823337
+    },
+    {
+      "name": "Q4_OCSVM_Spec",
+      "status": "PASS",
+      "xlsx": 0.838,
+      "json": 0.8384615384615385,
+      "diff": 0.0004615384615385132
+    }
+  ],
+  "gate_passed": true
+}

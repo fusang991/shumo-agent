@@ -1,0 +1,220 @@
+{
+  "round": 84,
+  "n_women": 147,
+  "n_abnormal": 12,
+  "baseline": {
+    "xconc": {
+      "f1": 0.4117647058823529,
+      "sens": 0.5833333333333334,
+      "spec": 0.8880597014925373,
+      "tp": 7,
+      "fp": 15,
+      "fn": 5,
+      "tn": 119,
+      "threshold": -0.024
+    },
+    "elliptic_envelope": {
+      "f1": 0.4444444444444445,
+      "sens": 0.5,
+      "spec": 0.9328358208955224,
+      "tp": 6,
+      "fp": 9,
+      "fn": 6,
+      "tn": 125
+    }
+  },
+  "l1o_statistics": {
+    "xconc_f1_mean": 0.3955176767676767,
+    "xconc_f1_std": 0.024276842544285047,
+    "xconc_f1_min": 0.37499999999999994,
+    "xconc_f1_max": 0.4242424242424242,
+    "xconc_f1_ci95": [
+      0.37499999999999994,
+      0.4242424242424242
+    ],
+    "ee_f1_mean": 0.4230769230769231,
+    "ee_f1_std": 0.038461538461538464,
+    "ee_f1_min": 0.3846153846153846,
+    "ee_f1_max": 0.4615384615384615,
+    "ee_f1_ci95": [
+      0.3846153846153846,
+      0.4615384615384615
+    ]
+  },
+  "l1o_results": [
+    {
+      "removed_pid": "B024",
+      "removed_ab_type": "T18",
+      "xconc_f1": 0.37499999999999994,
+      "xconc_sens": 0.5454545454545454,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.3846153846153846,
+      "elliptic_sens": 0.45454545454545453,
+      "elliptic_spec": 0.9253731343283582,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B025",
+      "removed_ab_type": "T13",
+      "xconc_f1": 0.4242424242424242,
+      "xconc_sens": 0.6363636363636364,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.4615384615384615,
+      "elliptic_sens": 0.5454545454545454,
+      "elliptic_spec": 0.9328358208955224,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B057",
+      "removed_ab_type": "T18",
+      "xconc_f1": 0.4242424242424242,
+      "xconc_sens": 0.6363636363636364,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.3846153846153846,
+      "elliptic_sens": 0.45454545454545453,
+      "elliptic_spec": 0.9253731343283582,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B058",
+      "removed_ab_type": "T18",
+      "xconc_f1": 0.37499999999999994,
+      "xconc_sens": 0.5454545454545454,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.4615384615384615,
+      "elliptic_sens": 0.5454545454545454,
+      "elliptic_spec": 0.9328358208955224,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B061",
+      "removed_ab_type": "T18",
+      "xconc_f1": 0.37499999999999994,
+      "xconc_sens": 0.5454545454545454,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.4615384615384615,
+      "elliptic_sens": 0.5454545454545454,
+      "elliptic_spec": 0.9328358208955224,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B074",
+      "removed_ab_type": "T18",
+      "xconc_f1": 0.4242424242424242,
+      "xconc_sens": 0.6363636363636364,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.4615384615384615,
+      "elliptic_sens": 0.5454545454545454,
+      "elliptic_spec": 0.9328358208955224,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B080",
+      "removed_ab_type": "T18",
+      "xconc_f1": 0.37499999999999994,
+      "xconc_sens": 0.5454545454545454,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.4615384615384615,
+      "elliptic_sens": 0.5454545454545454,
+      "elliptic_spec": 0.9328358208955224,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B083",
+      "removed_ab_type": "T18",
+      "xconc_f1": 0.37499999999999994,
+      "xconc_sens": 0.5454545454545454,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.4615384615384615,
+      "elliptic_sens": 0.5454545454545454,
+      "elliptic_spec": 0.9328358208955224,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B091",
+      "removed_ab_type": "T13T18",
+      "xconc_f1": 0.4242424242424242,
+      "xconc_sens": 0.6363636363636364,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.3846153846153846,
+      "elliptic_sens": 0.45454545454545453,
+      "elliptic_spec": 0.9253731343283582,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B092",
+      "removed_ab_type": "T13T18",
+      "xconc_f1": 0.37499999999999994,
+      "xconc_sens": 0.5454545454545454,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.3846153846153846,
+      "elliptic_sens": 0.45454545454545453,
+      "elliptic_spec": 0.9253731343283582,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B131",
+      "removed_ab_type": "T13T21",
+      "xconc_f1": 0.4242424242424242,
+      "xconc_sens": 0.6363636363636364,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.3846153846153846,
+      "elliptic_sens": 0.45454545454545453,
+      "elliptic_spec": 0.9253731343283582,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    },
+    {
+      "removed_pid": "B145",
+      "removed_ab_type": "T13T18",
+      "xconc_f1": 0.37499999999999994,
+      "xconc_sens": 0.5454545454545454,
+      "xconc_spec": 0.8880597014925373,
+      "elliptic_f1": 0.3846153846153846,
+      "elliptic_sens": 0.45454545454545453,
+      "elliptic_spec": 0.9253731343283582,
+      "n_remaining": 145,
+      "n_abnormal_remaining": 11
+    }
+  ],
+  "worst_case_xconc": {
+    "removed_pid": "B024",
+    "removed_ab_type": "T18",
+    "xconc_f1": 0.37499999999999994,
+    "xconc_sens": 0.5454545454545454,
+    "xconc_spec": 0.8880597014925373,
+    "elliptic_f1": 0.3846153846153846,
+    "elliptic_sens": 0.45454545454545453,
+    "elliptic_spec": 0.9253731343283582,
+    "n_remaining": 145,
+    "n_abnormal_remaining": 11
+  },
+  "worst_case_ee": {
+    "removed_pid": "B024",
+    "removed_ab_type": "T18",
+    "xconc_f1": 0.37499999999999994,
+    "xconc_sens": 0.5454545454545454,
+    "xconc_spec": 0.8880597014925373,
+    "elliptic_f1": 0.3846153846153846,
+    "elliptic_sens": 0.45454545454545453,
+    "elliptic_spec": 0.9253731343283582,
+    "n_remaining": 145,
+    "n_abnormal_remaining": 11
+  },
+  "conclusion": {
+    "xconc_robust": false,
+    "ee_robust": true,
+    "xconc_always_beats_ee": false,
+    "interpretation": "Xconc F1 σ=0.0243, EE F1 σ=0.0385. Xconc 阈值受个别异常影响较大。EllipticEnvelope 稳健。"
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "round": 74,
+  "n_samples": 147,
+  "n_normal": 135,
+  "n_abnormal": 12,
+  "results": {
+    "Xconc_threshold": {
+      "sens": 0.5833333333333334,
+      "spec": 0.8888888888888888,
+      "prec": 0.3181818181818182,
+      "f1": 0.4117647058823529,
+      "tp": 7,
+      "fp": 15,
+      "fn": 5,
+      "tn": 120,
+      "threshold": -0.02399999999999998
+    },
+    "OneClassSVM_Z+Xconc": {
+      "sens": 0.08333333333333333,
+      "spec": 0.9037037037037037,
+      "prec": 0.07142857142857142,
+      "f1": 0.07692307692307691,
+      "tp": 1,
+      "fp": 13,
+      "fn": 11,
+      "tn": 122,
+      "feature_set": "Z+Xconc"
+    },
+    "IsolationForest_Z+Xconc": {
+      "sens": 0.16666666666666666,
+      "spec": 0.9555555555555556,
+      "prec": 0.25,
+      "f1": 0.2,
+      "tp": 2,
+      "fp": 6,
+      "fn": 10,
+      "tn": 129,
+      "feature_set": "Z+Xconc"
+    },
+    "LOF_Z+Xconc": {
+      "sens": 0.25,
+      "spec": 0.9629629629629629,
+      "prec": 0.375,
+      "f1": 0.3,
+      "tp": 3,
+      "fp": 5,
+      "fn": 9,
+      "tn": 130,
+      "feature_set": "Z+Xconc"
+    },
+    "EllipticEnvelope_Z+Xconc": {
+      "sens": 0.16666666666666666,
+      "spec": 0.9555555555555556,
+      "prec": 0.25,
+      "f1": 0.2,
+      "tp": 2,
+      "fp": 6,
+      "fn": 10,
+      "tn": 129,
+      "feature_set": "Z+Xconc"
+    },
+    "OneClassSVM_Z_scores": {
+      "sens": 0.16666666666666666,
+      "spec": 0.9111111111111111,
+      "prec": 0.14285714285714285,
+      "f1": 0.15384615384615383,
+      "tp": 2,
+      "fp": 12,
+      "fn": 10,
+      "tn": 123,
+      "feature_set": "Z_scores"
+    },
+    "IsolationForest_Z_scores": {
+      "sens": 0.16666666666666666,
+      "spec": 0.9555555555555556,
+      "prec": 0.25,
+      "f1": 0.2,
+      "tp": 2,
+      "fp": 6,
+      "fn": 10,
+      "tn": 129,
+      "feature_set": "Z_scores"
+    },
+    "LOF_Z_scores": {
+      "sens": 0.16666666666666666,
+      "spec": 0.9555555555555556,
+      "prec": 0.25,
+      "f1": 0.2,
+      "tp": 2,
+      "fp": 6,
+      "fn": 10,
+      "tn": 129,
+      "feature_set": "Z_scores"
+    },
+    "EllipticEnvelope_Z_scores": {
+      "sens": 0.16666666666666666,
+      "spec": 0.9555555555555556,
+      "prec": 0.25,
+      "f1": 0.2,
+      "tp": 2,
+      "fp": 6,
+      "fn": 10,
+      "tn": 129,
+      "feature_set": "Z_scores"
+    },
+    "OneClassSVM_Full": {
+      "sens": 0.08333333333333333,
+      "spec": 0.8666666666666667,
+      "prec": 0.05263157894736842,
+      "f1": 0.06451612903225808,
+      "tp": 1,
+      "fp": 18,
+      "fn": 11,
+      "tn": 117,
+      "feature_set": "Full"
+    },
+    "IsolationForest_Full": {
+      "sens": 0.3333333333333333,
+      "spec": 0.9703703703703703,
+      "prec": 0.5,
+      "f1": 0.4,
+      "tp": 4,
+      "fp": 4,
+      "fn": 8,
+      "tn": 131,
+      "feature_set": "Full"
+    },
+    "LOF_Full": {
+      "sens": 0.3333333333333333,
+      "spec": 0.9703703703703703,
+      "prec": 0.5,
+      "f1": 0.4,
+      "tp": 4,
+      "fp": 4,
+      "fn": 8,
+      "tn": 131,
+      "feature_set": "Full"
+    },
+    "EllipticEnvelope_Full": {
+      "sens": 0.4166666666666667,
+      "spec": 0.9777777777777777,
+      "prec": 0.625,
+      "f1": 0.5,
+      "tp": 5,
+      "fp": 3,
+      "fn": 7,
+      "tn": 132,
+      "feature_set": "Full"
+    },
+    "HBOS_Z+Xconc": {
+      "sens": 0.08333333333333333,
+      "spec": 0.9481481481481482,
+      "prec": 0.125,
+      "f1": 0.1,
+      "tp": 1,
+      "fp": 7,
+      "fn": 11,
+      "tn": 128,
+      "feature_set": "Z+Xconc"
+    },
+    "HBOS_Z_scores": {
+      "sens": 0.08333333333333333,
+      "spec": 0.9481481481481482,
+      "prec": 0.125,
+      "f1": 0.1,
+      "tp": 1,
+      "fp": 7,
+      "fn": 11,
+      "tn": 128,
+      "feature_set": "Z_scores"
+    },
+    "HBOS_Full": {
+      "sens": 0.3333333333333333,
+      "spec": 0.9703703703703703,
+      "prec": 0.5,
+      "f1": 0.4,
+      "tp": 4,
+      "fp": 4,
+      "fn": 8,
+      "tn": 131,
+      "feature_set": "Full"
+    },
+    "Ensemble_vote_1": {
+      "sens": 0.75,
+      "spec": 0.7481481481481481,
+      "prec": 0.20930232558139536,
+      "f1": 0.32727272727272727,
+      "tp": 9,
+      "fp": 34,
+      "fn": 3,
+      "tn": 101
+    },
+    "Ensemble_vote_2": {
+      "sens": 0.25,
+      "spec": 0.9037037037037037,
+      "prec": 0.1875,
+      "f1": 0.21428571428571427,
+      "tp": 3,
+      "fp": 13,
+      "fn": 9,
+      "tn": 122
+    },
+    "Ensemble_vote_3": {
+      "sens": 0.16666666666666666,
+      "spec": 0.9703703703703703,
+      "prec": 0.3333333333333333,
+      "f1": 0.2222222222222222,
+      "tp": 2,
+      "fp": 4,
+      "fn": 10,
+      "tn": 131
+    },
+    "Ensemble_vote_4": {
+      "sens": 0.08333333333333333,
+      "spec": 0.9925925925925926,
+      "prec": 0.5,
+      "f1": 0.14285714285714285,
+      "tp": 1,
+      "fp": 1,
+      "fn": 11,
+      "tn": 134
+    },
+    "Ensemble_vote_5": {
+      "sens": 0.08333333333333333,
+      "spec": 1.0,
+      "prec": 1.0,
+      "f1": 0.15384615384615385,
+      "tp": 1,
+      "fp": 0,
+      "fn": 11,
+      "tn": 135
+    },
+    "Ensemble_vote_6": {
+      "sens": 0.0,
+      "spec": 1.0,
+      "prec": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 12,
+      "tn": 135
+    }
+  },
+  "ranking": [
+    [
+      "EllipticEnvelope_Full",
+      0.5
+    ],
+    [
+      "Xconc_threshold",
+      0.4117647058823529
+    ],
+    [
+      "IsolationForest_Full",
+      0.4
+    ],
+    [
+      "LOF_Full",
+      0.4
+    ],
+    [
+      "HBOS_Full",
+      0.4
+    ],
+    [
+      "Ensemble_vote_1",
+      0.32727272727272727
+    ],
+    [
+      "LOF_Z+Xconc",
+      0.3
+    ],
+    [
+      "Ensemble_vote_3",
+      0.2222222222222222
+    ],
+    [
+      "Ensemble_vote_2",
+      0.21428571428571427
+    ],
+    [
+      "IsolationForest_Z+Xconc",
+      0.2
+    ],
+    [
+      "EllipticEnvelope_Z+Xconc",
+      0.2
+    ],
+    [
+      "IsolationForest_Z_scores",
+      0.2
+    ],
+    [
+      "LOF_Z_scores",
+      0.2
+    ],
+    [
+      "EllipticEnvelope_Z_scores",
+      0.2
+    ],
+    [
+      "Ensemble_vote_5",
+      0.15384615384615385
+    ],
+    [
+      "OneClassSVM_Z_scores",
+      0.15384615384615383
+    ],
+    [
+      "Ensemble_vote_4",
+      0.14285714285714285
+    ],
+    [
+      "HBOS_Z+Xconc",
+      0.1
+    ],
+    [
+      "HBOS_Z_scores",
+      0.1
+    ],
+    [
+      "OneClassSVM_Z+Xconc",
+      0.07692307692307691
+    ],
+    [
+      "OneClassSVM_Full",
+      0.06451612903225808
+    ],
+    [
+      "Ensemble_vote_6",
+      0.0
+    ]
+  ],
+  "conclusion": {
+    "xconc_threshold_f1": 0.4117647058823529,
+    "best_method": "EllipticEnvelope_Full",
+    "best_f1": 0.5,
+    "n_methods_better_than_xconc": 1,
+    "better_methods": [
+      [
+        "EllipticEnvelope_Full",
+        {
+          "sens": 0.4166666666666667,
+          "spec": 0.9777777777777777,
+          "prec": 0.625,
+          "f1": 0.5,
+          "tp": 5,
+          "fp": 3,
+          "fn": 7,
+          "tn": 132,
+          "feature_set": "Full"
+        }
+      ]
+    ],
+    "recommendation": "Xconc阈值仍为最优或接近最优方案"
+  }
+}

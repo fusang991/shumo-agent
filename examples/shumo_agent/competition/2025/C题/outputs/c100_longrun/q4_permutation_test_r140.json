@@ -1,0 +1,16 @@
+{
+  "round": 140,
+  "test": "Q4 Xconc threshold hypergeometric permutation test",
+  "n_women": 147,
+  "n_abnormal": 17,
+  "n_normal": 130,
+  "best_threshold": -0.024,
+  "actual_f1": 0.45,
+  "true_positives": 9,
+  "false_positives": 14,
+  "detected_total": 23,
+  "p_value_exact": 0.00013212050816621403,
+  "p_value_simulation": 0.0001799982000179998,
+  "significant_at_005": true,
+  "interpretation": "Xconc < -0.024 threshold detects abnormal significantly better than chance"
+}

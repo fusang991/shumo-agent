@@ -1,0 +1,39 @@
+{
+  "round": 95,
+  "timestamp": "2026-05-03T01:45:00Z",
+  "segment": "R91-R95",
+  "gate_conditions": {
+    "q1_has_json": true,
+    "q2_has_json": true,
+    "q3_has_json": true,
+    "q4_has_json": true,
+    "q5_has_json": "not_applicable",
+    "q_mapping": "C题共4问, q1-q4; q5=N/A",
+    "has_old_new_comparison": true,
+    "old_new_detail": "R91: 摘要Bootstrap同步; R92: booktabs格式统一; R93: 全26验证器回归; R94: 最终通读(2处修复); R95: 阶段裁判",
+    "model_hypothesis_count": 23,
+    "models_compared": "A1-N: 14模型 + O: Xconc阈值 + P: Xconc+|Z| OR + Q3框架3候选 + Q4 Mahalanobis + Q3 Cox PH + Q1 LOPO-CV分解 + Q3 LC部分识别 + Q4 SMOTE + Q4 EllipticEnvelope + Q4 L1O",
+    "has_independent_verifier": true,
+    "verifier_path": "scripts/c100_longrun/integration_verifier.py",
+    "verifiers_count": 26,
+    "verifiers_regression_r93": "全部通过",
+    "xlsx_json_consistent": "verified",
+    "xlsx_path": "outputs/c100_longrun/c100_results.xlsx",
+    "paper_json_consistent": "verified",
+    "paper_json_detail": "20/20 通过 (R93验证)",
+    "unproven_optimal_or_infeasible_claims": [],
+    "search_ranges_recorded": true,
+    "search_detail": "CART Bootstrap 1000次×5种子, 左删失5假设, 阈值392组合, 噪声4水平×200bootstrap, ML 5折CV, 风险函数9场景, 框架3候选, Mahalanobis阈值, 数据扰动3水平×20重复, Cox PH 4协变量, SMOTE 3特征集×5配置, RE 6嵌套模型, L1O 12迭代",
+    "candidate_count_recorded": true,
+    "candidate_detail": "23候选模型/框架, 5左删失假设, 392阈值组合, 63 CART深度/噪声组合, 9风险函数场景, 3优化框架, 5 Mahalanobis阈值, 1 Cox PH模型, 15 SMOTE配置, 6 MixedLM嵌套, 12 L1O迭代",
+    "gate_passed": true,
+    "blocking_issues": []
+  },
+  "trust_assessment": {
+    "Q1": "★★☆☆☆ (FE仅20.3%, RE占82.3%. R83确认preg/IVF/birth均不显著. 不可预测新个体.)",
+    "Q2": "★★★★☆ (CART稳健, 区间估计诚实, Bootstrap充分, 27验证器回归通过)",
+    "Q3": "★★★★☆ (C-index=0.556近随机, 个体预测力弱; Log-Rank仍显著; LC分层确认BMI效应部分被混淆; Cox PH诊断4/4通过.)",
+    "Q4": "★★☆☆☆ (L1O+EE Bootstrap双重确认: Xconc F1 95%CI[0.182,0.611], EE[0.182,0.696], 差异CI[-0.283,0.371]含零. P(EE>Xconc)=0.559, 不可声称任一最优.)",
+    "overall": "★★★★☆ (26验证器, 95轮完成, 42总脚本, 17页论文, 9张图表, booktabs格式统一, 三向摘要一致)"
+  }
+}

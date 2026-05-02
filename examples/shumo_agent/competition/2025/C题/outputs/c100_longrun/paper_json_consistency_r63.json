@@ -1,0 +1,150 @@
+{
+  "round": 63,
+  "n_total": 20,
+  "n_passed": 20,
+  "n_failed": 0,
+  "n_skipped": 0,
+  "checks": [
+    {
+      "name": "Q1_组均值R2",
+      "status": "PASS",
+      "paper": 0.26,
+      "json": 0.26245330353511664,
+      "diff": 0.0024533035351166355
+    },
+    {
+      "name": "Q1_A2_condR2",
+      "status": "PASS",
+      "paper": 0.89,
+      "json": 0.8898557043683475,
+      "diff": 0.00014429563165252457
+    },
+    {
+      "name": "Q2_split1",
+      "status": "PASS",
+      "paper": 29.0,
+      "json": 29.0,
+      "diff": 0.0
+    },
+    {
+      "name": "Q2_split2",
+      "status": "PASS",
+      "paper": 37.1,
+      "json": 37.1,
+      "diff": 0.0
+    },
+    {
+      "name": "Q3_Cox_LR_chi2",
+      "status": "PASS",
+      "paper": 22.62,
+      "json": 22.61997248313628,
+      "diff": 2.7516863720933316e-05
+    },
+    {
+      "name": "Q3_Cox_LR_p",
+      "status": "PASS",
+      "paper": 0.00015,
+      "json": 0.0001507970870781028,
+      "diff": 7.970870781028115e-07
+    },
+    {
+      "name": "Q3_Cox_BMI_HR",
+      "status": "PASS",
+      "paper": 1.952,
+      "json": 1.952222864330014,
+      "diff": 0.0002228643300139499
+    },
+    {
+      "name": "Q3_Cox_BMI_p",
+      "status": "PASS",
+      "paper": 0.012,
+      "json": 0.012195690753307111,
+      "diff": 0.00019569075330711123
+    },
+    {
+      "name": "Q3_Cox_身高_HR",
+      "status": "PASS",
+      "paper": 1.317,
+      "json": 1.317332842686886,
+      "diff": 0.0003328426868860479
+    },
+    {
+      "name": "Q3_Cox_身高_p",
+      "status": "PASS",
+      "paper": 0.01,
+      "json": 0.009853416884690375,
+      "diff": 0.00014658311530962517
+    },
+    {
+      "name": "Q3_Cox_体重_HR",
+      "status": "PASS",
+      "paper": 0.762,
+      "json": 0.7618101951806359,
+      "diff": 0.00018980481936414773
+    },
+    {
+      "name": "Q3_Cox_体重_p",
+      "status": "PASS",
+      "paper": 0.007,
+      "json": 0.00712017995315349,
+      "diff": 0.00012017995315348994
+    },
+    {
+      "name": "Q3_LogRank_chi2",
+      "status": "PASS",
+      "paper": 22.8,
+      "json": 22.80248582749024,
+      "diff": 0.0024858274902399558
+    },
+    {
+      "name": "Q3_LogRank_p",
+      "status": "PASS",
+      "paper": 1.1e-05,
+      "json": 1.1181578464580788e-05,
+      "diff": 1.8157846458078837e-07
+    },
+    {
+      "name": "Q4_Xconc",
+      "status": "PASS",
+      "paper": -0.024,
+      "json": -0.02399999999999998,
+      "diff": 2.0816681711721685e-17
+    },
+    {
+      "name": "Q4_Sens",
+      "status": "PASS",
+      "paper": 0.529,
+      "json": 0.5294117647058824,
+      "diff": 0.0004117647058823337
+    },
+    {
+      "name": "Q4_Spec",
+      "status": "PASS",
+      "paper": 0.877,
+      "json": 0.8692307692307693,
+      "diff": 0.0077692307692307505
+    },
+    {
+      "name": "Q4_F1",
+      "status": "PASS",
+      "paper": 0.419,
+      "json": 0.41860465116279066,
+      "diff": 0.00039534883720931946
+    },
+    {
+      "name": "Q4_OCSVM_Sens",
+      "status": "PASS",
+      "paper": 0.529,
+      "json": 0.5294117647058824,
+      "diff": 0.0004117647058823337
+    },
+    {
+      "name": "Q4_OCSVM_Spec",
+      "status": "PASS",
+      "paper": 0.838,
+      "json": 0.8384615384615385,
+      "diff": 0.0004615384615385132
+    }
+  ],
+  "gate_passed": true
+}

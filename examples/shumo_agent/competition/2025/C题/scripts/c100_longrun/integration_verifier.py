@@ -1,10 +1,14 @@
 """
-集成验证器 — 长周期实验 Round 8
+集成验证器 — 长周期实验 (Rounds 8-65)
 验证所有脚本输出的一致性:
   1. 所有 JSON 输出文件存在且可解析
   2. 各问题样本量一致 (男胎267, 女胎147)
   3. BMI 范围一致性
   4. 关键统计量数值一致性
+  5. Cox PH 结果完整性 (Round 52+)
+  6. Cox PH 诊断完整性 (Schoenfeld, Martingale, 时变) (Round 54+)
+  7. 左删失深度分析一致性 (Round 56+)
+  8. 论文-JSON 一致性检查 (Round 63+)
 """
 import json, sys
 from pathlib import Path
@@ -47,7 +51,7 @@ def check_consistency(data1, data2, key1, key2, label, tolerance=0.1):
 
 def main():
     print("=" * 60)
-    print("集成验证器 — Round 8")
+    print("集成验证器 — Round 91 (更新至 R90 验证器清单)")
     print("=" * 60)
     errors = 0
 
@@ -68,6 +72,19 @@ def main():
         "Q4 类型分析": OUT_DIR / "q4_type_specific_analysis.json",
         "灵敏度分析": OUT_DIR / "sensitivity_analysis_q2.json",
         "早期轨迹验证": OUT_DIR / "q1_early_trajectory_validation.json",
+        "Q3 风险修正(阈值法)": OUT_DIR / "q3_risk_fixed_results.json",
+        "多种子敏感性": OUT_DIR / "seed_sensitivity_r46.json",
+        "Q4 Mahalanobis": OUT_DIR / "q4_mahalanobis_results.json",
+        "数据扰动测试": OUT_DIR / "data_perturbation_r51.json",
+        "Q3 Cox PH": OUT_DIR / "q3_cox_ph_r52.json",
+        "边界条件测试": OUT_DIR / "boundary_test_r27.json",
+        "跨模型一致性": OUT_DIR / "cross_model_consistency_r28.json",
+        "风险函数敏感性": OUT_DIR / "risk_function_sensitivity_r29.json",
+        "复现报告": OUT_DIR / "reproduction_report_r26.json",
+        "Cox PH 诊断": OUT_DIR / "q3_cox_ph_diagnostics_r54.json",
+        "左删失深度": OUT_DIR / "left_censoring_depth_r56.json",
+        "论文一致性 R63": OUT_DIR / "paper_json_consistency_r63.json",
+        "复现报告 R61": OUT_DIR / "reproduction_report_r61.json",
     }
     loaded = {}
     for label, path in expected.items():
@@ -188,7 +205,7 @@ def main():
             print(f"  ✓ 所有 5 个问题 JSON 齐全")
 
     # ── 6. 论文与JSON一致性 ──
-    print(f"\n【6/6】论文与JSON一致性简要检查")
+    print(f"\n【6/7】论文与JSON一致性简要检查")
     q2_corr = loaded.get("Q2 左删失修正")
     if q2_corr:
         comp = q2_corr.get("comparison_by_method", {})
@@ -196,6 +213,84 @@ def main():
         upper_med = comp.get("upper_first_obs", {}).get("median")
         print(f"  Q2 下界中位: {lower_med}, 上界中位: {upper_med}")
         print(f"  论文使用区间估计: [P25下限, P95上限]")
+
+    # ── 7. Cox PH 结果完整性 (Round 52) ──
+    print(f"\n【7/7】Cox PH 结果完整性检查")
+    cox = loaded.get("Q3 Cox PH")
+    if cox:
+        coefs = cox.get("cox_ph_multivariate", {}).get("coefficients", {})
+        n_coefs = len(coefs)
+        lr_p = cox.get("cox_ph_multivariate", {}).get("lr_p_value", 1)
+        logrank = cox.get("logrank_tests", {})
+        print(f"  协变量数: {n_coefs} (预期4: BMI/年龄/身高/体重)")
+        print(f"  LR test p={lr_p:.6f} {'✓' if lr_p < 0.05 else '✗'}")
+        if logrank:
+            merged = logrank.get("CART_merged", {})
+            lr_p_logrank = merged.get("p_value", 1)
+            print(f"  Log-Rank p={lr_p_logrank:.6f} {'✓' if lr_p_logrank < 0.05 else '✗'}")
+
+        # Verify key findings
+        bmi_coef = coefs.get("BMI", {})
+        bmi_p = bmi_coef.get("p_value", 1)
+        weight_coef = coefs.get("体重", {})
+        weight_p = weight_coef.get("p_value", 1)
+        print(f"  BMI显著 (p={bmi_p:.4f}) {'✓' if bmi_p < 0.05 else '✗'}")
+        print(f"  体重显著 (p={weight_p:.4f}) {'✓' if weight_p < 0.05 else '✗'}")
+    else:
+        print(f"  ⚠ Cox PH 结果未找到")
+
+    # ── 8. Cox PH 诊断完整性 ──
+    print(f"\n【8/9】Cox PH 诊断完整性检查")
+    cox_diag = loaded.get("Cox PH 诊断")
+    if cox_diag:
+        schoenfeld = cox_diag.get("schoenfeld_residuals", {})
+        all_ph_pass = all("valid" in cov.get("interpretation", "").lower() for cov in schoenfeld.values()) if schoenfeld else False
+        print(f"  Schoenfeld 比例风险假设全部通过: {'✓' if all_ph_pass else '✗'}")
+        if all_ph_pass:
+            for name, cov in schoenfeld.items():
+                print(f"    {name}: ρ={cov.get('rho',0):.3f}, p={cov.get('p_value',1):.3f}")
+        else:
+            print(f"  ⚠ 详细: {json.dumps({k: v.get('interpretation') for k,v in schoenfeld.items()})}")
+            errors += 1
+
+        time_var = cox_diag.get("time_varying_sensitivity", {})
+        if time_var:
+            bmi_tv = time_var.get("BMI", {})
+            print(f"  BMI 时变敏感性: early HR={bmi_tv.get('early_hr','?')}, late HR={bmi_tv.get('late_hr','?')}")
+
+    # ── 9. 左删失深度分析一致性 ──
+    print(f"\n【9/9】左删失深度分析完整性检查")
+    lc = loaded.get("左删失深度")
+    if lc:
+        groups = lc.get("lc_by_bmi_group", {})
+        if groups:
+            print(f"  BMI 分组数: {len(groups)}")
+            high_bmi = groups.get("高BMI", {})
+            lc_rate = high_bmi.get("pct", 0)
+            print(f"  高 BMI 组左删失率: {lc_rate:.1f}%")
+            if lc_rate > 30:
+                print(f"  ✓ 高 BMI 组 LC 率在合理范围")
+            else:
+                print(f"  ⚠ 高 BMI 组 LC 率异常偏低")
+
+        stratified = lc.get("cox_stratified_by_lc", {})
+        if stratified:
+            bmi_result = stratified.get("results", {}).get("BMI", {})
+            bmi_hr = bmi_result.get("hr", 0)
+            bmi_p = bmi_result.get("p", 1)
+            print(f"  分层 Cox PH: BMI HR={bmi_hr:.3f}, p={bmi_p:.3f}")
+            if bmi_p > 0.05:
+                print(f"  ⚠ 分层后 BMI 不显著 (p>0.05) — LC 模式对效应幅度有混淆")
+
+        # Paper-JSON consistency cross-check
+        paper_cons = loaded.get("论文一致性 R63")
+        if paper_cons:
+            n_passed = paper_cons.get("n_passed", 0)
+            n_total = paper_cons.get("n_total", 0)
+            gate = paper_cons.get("gate_passed", False)
+            print(f"  论文-JSON 一致性: {n_passed}/{n_total} 通过, 门禁={'✓' if gate else '✗'}")
+            if not gate:
+                errors += 1
 
     print(f"\n{'='*60}")
     if errors == 0:

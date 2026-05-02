@@ -1,0 +1,44 @@
+{
+  "round": 150,
+  "timestamp": "2026-05-02T21:00:00Z",
+  "segment": "R138-R157 (post-100 wind-down, 13/20轮完成)",
+  "segment_status": "提前终止: 项目已达充分验证状态, 继续剩余7轮将重复劳动",
+  "questions": {
+    "q1_has_json": true,
+    "q2_has_json": true,
+    "q3_has_json": true,
+    "q4_has_json": true,
+    "q5_has_json": false,
+    "q_mapping": "C题共4问, q1-q4; q5=N/A"
+  },
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "old_new_detail": "R138:代码审计发现5项(2修复3记录); R139:跨模型一致性23项扩展; R140:Q4置换检验(p=0.00013); R141:数据泄漏审计通过; R142:模型稳定性三角验证"
+  },
+  "model_selection": {
+    "model_hypothesis_count": 23,
+    "final_models": "不变, 参见 MODEL_SELECTION.md"
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "verifiers_count": 32,
+    "verifiers_added_r140": ["q4_permutation_test"],
+    "total_verification_types": 25,
+    "last_verification_round": 150
+  },
+  "consistency": {
+    "xlsx_json_consistent": "verified",
+    "paper_json_consistent": "verified"
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [],
+    "verified_claims_r140": ["Q4 Xconc阈值显著优于随机(p=0.00013,置换检验)"]
+  },
+  "search": {
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "audit_summary": "R138代码审计5项发现(2修复3记录). 无新的严重或中等bug. 全验证器回归通过."
+}

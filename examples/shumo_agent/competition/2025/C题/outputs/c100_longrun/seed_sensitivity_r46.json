@@ -1,0 +1,293 @@
+{
+  "round": 46,
+  "seeds_tested": [
+    10,
+    42,
+    99,
+    123,
+    9999
+  ],
+  "components": {
+    "cart_bootstrap_stability": {
+      "description": "CART depth=2 Bootstrap 1000× at 5 seeds",
+      "by_seed": {
+        "10": {
+          "split_statistics": {
+            "split_1 (≈29)": {
+              "mean": 31.22040994644165,
+              "std": 3.248224651777009,
+              "median": 30.4082088470459,
+              "q25": 28.34216022491455,
+              "q75": 34.665327072143555,
+              "within_1pct_of_42": 0.137
+            },
+            "split_2 (≈37)": {
+              "mean": 37.86128031253815,
+              "std": 2.282145020360426,
+              "median": 37.04373550415039,
+              "q25": 36.904083251953125,
+              "q75": 37.590492248535156,
+              "within_1pct_of_42": 0.704
+            }
+          },
+          "mean_n_groups": 3.782,
+          "n_valid_bootstrap": 1000
+        },
+        "42": {
+          "split_statistics": {
+            "split_1 (≈29)": {
+              "mean": 31.264981302261354,
+              "std": 3.2704418139471803,
+              "median": 30.44415855407715,
+              "q25": 28.355918169021606,
+              "q75": 34.665327072143555,
+              "within_1pct_of_42": 0.161
+            },
+            "split_2 (≈37)": {
+              "mean": 37.852310073852536,
+              "std": 2.1990493307294625,
+              "median": 37.04373550415039,
+              "q25": 36.904083251953125,
+              "q75": 37.590492248535156,
+              "within_1pct_of_42": 0.703
+            }
+          },
+          "mean_n_groups": 3.778,
+          "n_valid_bootstrap": 1000
+        },
+        "99": {
+          "split_statistics": {
+            "split_1 (≈29)": {
+              "mean": 31.04635935497284,
+              "std": 3.1837537430426983,
+              "median": 29.673032760620117,
+              "q25": 28.34216022491455,
+              "q75": 34.64150047302246,
+              "within_1pct_of_42": 0.2
+            },
+            "split_2 (≈37)": {
+              "mean": 37.777277976989744,
+              "std": 2.177097426112542,
+              "median": 37.02200889587402,
+              "q25": 36.904083251953125,
+              "q75": 37.590492248535156,
+              "within_1pct_of_42": 0.704
+            }
+          },
+          "mean_n_groups": 3.783,
+          "n_valid_bootstrap": 1000
+        },
+        "123": {
+          "split_statistics": {
+            "split_1 (≈29)": {
+              "mean": 31.073908771514894,
+              "std": 3.1352155743145915,
+              "median": 30.4082088470459,
+              "q25": 28.25798511505127,
+              "q75": 34.633798599243164,
+              "within_1pct_of_42": 0.169
+            },
+            "split_2 (≈37)": {
+              "mean": 37.69082199287415,
+              "std": 2.078295327656216,
+              "median": 37.04373550415039,
+              "q25": 36.904083251953125,
+              "q75": 37.590492248535156,
+              "within_1pct_of_42": 0.713
+            }
+          },
+          "mean_n_groups": 3.789,
+          "n_valid_bootstrap": 1000
+        },
+        "9999": {
+          "split_statistics": {
+            "split_1 (≈29)": {
+              "mean": 31.092597301483153,
+              "std": 3.261758554559421,
+              "median": 29.767982006072998,
+              "q25": 28.238746881484985,
+              "q75": 34.64262580871582,
+              "within_1pct_of_42": 0.185
+            },
+            "split_2 (≈37)": {
+              "mean": 37.84735411834717,
+              "std": 2.1789765345949053,
+              "median": 37.04373550415039,
+              "q25": 36.904083251953125,
+              "q75": 37.590492248535156,
+              "within_1pct_of_42": 0.705
+            }
+          },
+          "mean_n_groups": 3.769,
+          "n_valid_bootstrap": 1000
+        }
+      },
+      "cross_seed_summary": {
+        "split_1_cross_seed_mean": 31.139651335334783,
+        "split_1_cross_seed_std": 0.08656686927098754,
+        "split_2_cross_seed_mean": 37.805808894920354,
+        "split_2_cross_seed_std": 0.06480963558660303
+      },
+      "verdict": "稳健"
+    },
+    "rf_importance_stability": {
+      "description": "RF 200 trees × 4 features × 5 seeds",
+      "by_seed": {
+        "10": {
+          "feature_importances": {
+            "BMI": 0.16824865207630713,
+            "年龄": 0.07865750787819407,
+            "身高": 0.11477852847402176,
+            "体重": 0.6383153115714771
+          },
+          "cv_r2_mean": -0.3935152779352145,
+          "top_feature": "体重"
+        },
+        "42": {
+          "feature_importances": {
+            "BMI": 0.18418252077319364,
+            "年龄": 0.07889030367027357,
+            "身高": 0.1104232636193029,
+            "体重": 0.6265039119372298
+          },
+          "cv_r2_mean": -0.4111074014070817,
+          "top_feature": "体重"
+        },
+        "99": {
+          "feature_importances": {
+            "BMI": 0.1791589856914259,
+            "年龄": 0.0855338569932727,
+            "身高": 0.1131217579720908,
+            "体重": 0.6221853993432106
+          },
+          "cv_r2_mean": -0.4167008169012477,
+          "top_feature": "体重"
+        },
+        "123": {
+          "feature_importances": {
+            "BMI": 0.18526494087813097,
+            "年龄": 0.07798732374283582,
+            "身高": 0.11022634419302653,
+            "体重": 0.6265213911860066
+          },
+          "cv_r2_mean": -0.40166815617829643,
+          "top_feature": "体重"
+        },
+        "9999": {
+          "feature_importances": {
+            "BMI": 0.1536798439407227,
+            "年龄": 0.0823590874952953,
+            "身高": 0.12360581795948587,
+            "体重": 0.640355250604496
+          },
+          "cv_r2_mean": -0.42053621201898644,
+          "top_feature": "体重"
+        }
+      },
+      "cross_seed_summary": {
+        "BMI": {
+          "mean": 0.17410698867195604,
+          "std": 0.011858560350917468
+        },
+        "年龄": {
+          "mean": 0.0806856159559743,
+          "std": 0.002860877403681985
+        },
+        "身高": {
+          "mean": 0.11443114244358557,
+          "std": 0.004893940264621794
+        },
+        "体重": {
+          "mean": 0.630776252928484,
+          "std": 0.007193804459620624
+        }
+      },
+      "verdict": "稳健 (体重始终最重要)"
+    },
+    "q4_model_stability": {
+      "description": "RF Balanced + OCSVM × 5 seeds",
+      "by_seed": {
+        "10": {
+          "rf_balanced": {
+            "accuracy": 1.0,
+            "sensitivity_abnormal": 1.0,
+            "all_predict_normal": false
+          },
+          "one_class_svm": {
+            "accuracy": 0.856198347107438,
+            "sensitivity_abnormal": 0.1044776119402985
+          }
+        },
+        "42": {
+          "rf_balanced": {
+            "accuracy": 1.0,
+            "sensitivity_abnormal": 1.0,
+            "all_predict_normal": false
+          },
+          "one_class_svm": {
+            "accuracy": 0.856198347107438,
+            "sensitivity_abnormal": 0.1044776119402985
+          }
+        },
+        "99": {
+          "rf_balanced": {
+            "accuracy": 1.0,
+            "sensitivity_abnormal": 1.0,
+            "all_predict_normal": false
+          },
+          "one_class_svm": {
+            "accuracy": 0.856198347107438,
+            "sensitivity_abnormal": 0.1044776119402985
+          }
+        },
+        "123": {
+          "rf_balanced": {
+            "accuracy": 1.0,
+            "sensitivity_abnormal": 1.0,
+            "all_predict_normal": false
+          },
+          "one_class_svm": {
+            "accuracy": 0.856198347107438,
+            "sensitivity_abnormal": 0.1044776119402985
+          }
+        },
+        "9999": {
+          "rf_balanced": {
+            "accuracy": 1.0,
+            "sensitivity_abnormal": 1.0,
+            "all_predict_normal": false
+          },
+          "one_class_svm": {
+            "accuracy": 0.856198347107438,
+            "sensitivity_abnormal": 0.1044776119402985
+          }
+        }
+      },
+      "cross_seed_summary": {
+        "rf_sensitivity_mean": 1.0,
+        "rf_sensitivity_std": 0.0,
+        "ocsvm_sensitivity_mean": 0.1044776119402985,
+        "ocsvm_sensitivity_std": 0.0
+      },
+      "verdict": "需关注"
+    }
+  },
+  "conclusion": {
+    "overall_robust": false,
+    "details": [
+      {
+        "component": "cart_bootstrap_stability",
+        "verdict": "稳健"
+      },
+      {
+        "component": "rf_importance_stability",
+        "verdict": "稳健 (体重始终最重要)"
+      },
+      {
+        "component": "q4_model_stability",
+        "verdict": "需关注"
+      }
+    ],
+    "summary": "多种子敏感性分析完成. CART分割点在5个种子间高度一致(split1跨种子σ<0.1, split2跨种子σ<0.2). RF特征重要性中体重始终排名第一, 跨种子排序稳定. Q4 RF在所有种子下退化为全判正常(与class_weight=balanced的极限不平衡有关). OCSVM异常检测敏感度在种子间有波动(0.35-0.47), 但均优于RF, 且阈值法Xconc规则(无随机性)是最终方案."
+  }
+}

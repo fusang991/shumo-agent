@@ -227,6 +227,7 @@ def main():
 
     # 灵敏度分析: 不同Z阈值
     print(f"\n  阈值灵敏度:")
+    threshold_data = {}
     for threshold in [2.0, 2.5, 3.0, 3.5, 4.0]:
         def pred_alt(t):
             p = []
@@ -252,6 +253,7 @@ def main():
         else:
             detection = 0
         print(f"    |Z|>{threshold}: Acc={acc:.3f}, F1={f1:.3f}, 异常检出率={detection:.3f}")
+        threshold_data[str(threshold)] = {"accuracy": float(acc), "f1_weighted": float(f1), "abnormal_detection_rate": float(detection)}
 
     # ═══════════════════════════════════════
     # 方案 C: 特征筛选 + X浓度分析
@@ -293,9 +295,7 @@ def main():
             "description": "|Z|>3 规则判定非整倍体",
             "accuracy": float(rule_acc),
             "f1_weighted": float(rule_f1),
-            "threshold_sensitivity": {
-                str(t): {"accuracy": None} for t in [2.0, 2.5, 3.0, 3.5, 4.0]
-            },
+            "threshold_sensitivity": threshold_data,
         },
         "method_c_x_chromosome": {
             "description": "X染色体浓度在正常/异常组差异",

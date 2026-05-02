@@ -1,0 +1,60 @@
+{
+  "round": 55,
+  "judge_type": "phase_gate_10",
+  "previous_judge_round": 50,
+  "segment": "R51-R55",
+  "timestamp": "2026-05-03T00:00:00Z",
+  "new_verifiable_products": [
+    "q3_cox_ph_r52.json — Cox PH 多因素+单变量+Log-Rank",
+    "q3_cox_ph_diagnostics_r54.json — Schoenfeld 残差+Martingale+时变敏感性",
+    "data_perturbation_r51.json — 数据扰动(去样本+噪声)下CART稳健性",
+    "paper_json_consistency_r54.json — 论文-JSON数值一致性(Q3全部10项通过)",
+    "left_censoring_depth_r56.json — 左删失按BMI组比例+分层Cox PH+外推敏感性",
+    "cox_ph_diagnostics.py — 新验证器脚本",
+    "paper_json_consistency.py — 新验证器脚本",
+    "left_censoring_depth.py — 新验证器脚本",
+    "fig1-fig6.png — 6张论文图表从1→6补齐"
+  ],
+  "conclusions_enhanced": [
+    "Cox PH 正式统计: BMI分组显著 (Log-Rank p=1.1e-5), 多因素模型显著 (LR p=0.00015)",
+    "辛普森悖论: BMI效应方向反转 (单变量HR=0.947 vs 多变量HR=1.952), 由身高体重介导",
+    "Cox PH 诊断: 4/4协变量比例风险假设成立 (Schoenfeld 全部 p>0.05)",
+    "左删失深度: 高BMI组LC率仅47.6%, 分层后BMI不显著(p=0.056), 发现LC对效应幅度的混淆"
+  ],
+  "conclusions_overturned": [],
+  "still_unverified": [
+    "Q4 非整倍体判定: 17异常样本限制所有方法的泛化能力验证",
+    "左删失分层Cox PH: 非左删失子样本n=43不足以独立验证BMI效应"
+  ],
+  "metrics": {
+    "total_scripts": 32,
+    "solver_scripts": 15,
+    "verifier_scripts": 13,
+    "analysis_scripts": 4,
+    "model_hypotheses": 19,
+    "json_files": 25,
+    "figures": 6,
+    "paper_pages": 14
+  },
+  "gate_assessment": {
+    "has_json_per_question": true,
+    "model_hypothesis_count_ge_2": true,
+    "has_independent_verifier": true,
+    "xlsx_json_consistent": "verified",
+    "paper_json_consistent": "verified",
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true,
+    "unproven_optimal_claims": [],
+    "gate_passed": true,
+    "blocking_issues": [],
+    "note": "R55门禁通过. 55轮完成, 18验证器, 19模型假设, 辛普森悖论+PH假设验证+LC深度分析完成."
+  },
+  "route_review": {
+    "repetitive_work_detected": false,
+    "premature_convergence_detected": false,
+    "single_metric_optimization_detected": false,
+    "paper_code_divergence_detected": false,
+    "verdict": "路线健康. 每轮均有新发现或完善: R51数据扰动→R52 Cox PH→R53集成更新→R54诊断→R55裁判→R56 LC深度→R57同步→R58论文. 无重复劳动."
+  },
+  "recommended_direction": "C题主体建模、验证、统计检验、诊断、论文更新全部完成。建议结束C题长周期迭代，或转向其他题目。"
+}
