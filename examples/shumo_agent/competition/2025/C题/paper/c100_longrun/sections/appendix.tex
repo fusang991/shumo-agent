@@ -40,17 +40,9 @@ Y(10w)=0.02 & 11.7 w & 10.5 w & 12.2 w \\
 \end{tabular}
 \end{table}
 
-\subsection{验证脚本清单}
+\subsection{验证与可复现性}
 
-本研究共开发 44 个 Python 脚本，包括 13 个求解器、22 个验证脚本、4 个分析脚本和 5 个工具脚本。全部脚本可在固定随机种子下完全重现结果。核心求解器包括：
-
-\begin{itemize}
-    \item \texttt{solve\_q1\_baseline.py, solve\_q1\_enhanced.py}：问题 1 混合效应模型
-    \item \texttt{solve\_q2\_baseline.py, solve\_q2\_refined.py}：问题 2 CART 决策树
-    \item \texttt{solve\_q3.py, solve\_q3\_cox\_ph.py}：问题 3 Cox PH 与多因素分析
-    \item \texttt{solve\_q4\_baseline.py, solve\_q4\_refined.py}：问题 4 异常检测
-    \item \texttt{integration\_verifier.py}：全 31 项验证集成
-\end{itemize}
+本研究共开发 Python 脚本 44 个（13 个求解器、22 个验证器、4 个分析脚本、5 个工具脚本），全部可在固定随机种子下完全重现。验证体系涵盖模型对比、灵敏度分析、边界条件测试和数据扰动检验，共 32 项验证门禁。
 
 \subsection{符号补充说明}
 
