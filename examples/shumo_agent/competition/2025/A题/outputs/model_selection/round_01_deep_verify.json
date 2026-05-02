@@ -1,0 +1,217 @@
+{
+  "experiment": "verify_q1_independent",
+  "round": 1,
+  "scene": {
+    "angle": 180.0,
+    "speed": 120.0,
+    "deploy": 1.5,
+    "burst": 3.6
+  },
+  "note": "独立验证器，不依赖 physics_model.py",
+  "scheme_A_convergence": [
+    {
+      "dt": 0.1,
+      "shielding_s": 0.0,
+      "drop_pos": [
+        17620.0,
+        0.0,
+        1800.0
+      ],
+      "burst_pos": [
+        17620.0,
+        0.0,
+        1736.5
+      ]
+    },
+    {
+      "dt": 0.05,
+      "shielding_s": 0.0,
+      "drop_pos": [
+        17620.0,
+        0.0,
+        1800.0
+      ],
+      "burst_pos": [
+        17620.0,
+        0.0,
+        1736.5
+      ]
+    },
+    {
+      "dt": 0.02,
+      "shielding_s": 0.0,
+      "drop_pos": [
+        17620.0,
+        0.0,
+        1800.0
+      ],
+      "burst_pos": [
+        17620.0,
+        0.0,
+        1736.5
+      ]
+    },
+    {
+      "dt": 0.01,
+      "shielding_s": 0.0,
+      "drop_pos": [
+        17620.0,
+        0.0,
+        1800.0
+      ],
+      "burst_pos": [
+        17620.0,
+        0.0,
+        1736.5
+      ]
+    }
+  ],
+  "scheme_B_convergence": [
+    {
+      "dt": 0.1,
+      "shielding_s": 1.5,
+      "drop_pos": [
+        17620.0,
+        0.0,
+        1800.0
+      ],
+      "burst_pos": [
+        17188.0,
+        0.0,
+        1736.5
+      ]
+    },
+    {
+      "dt": 0.05,
+      "shielding_s": 1.45,
+      "drop_pos": [
+        17620.0,
+        0.0,
+        1800.0
+      ],
+      "burst_pos": [
+        17188.0,
+        0.0,
+        1736.5
+      ]
+    },
+    {
+      "dt": 0.02,
+      "shielding_s": 1.44,
+      "drop_pos": [
+        17620.0,
+        0.0,
+        1800.0
+      ],
+      "burst_pos": [
+        17188.0,
+        0.0,
+        1736.5
+      ]
+    },
+    {
+      "dt": 0.01,
+      "shielding_s": 1.45,
+      "drop_pos": [
+        17620.0,
+        0.0,
+        1800.0
+      ],
+      "burst_pos": [
+        17188.0,
+        0.0,
+        1736.5
+      ]
+    }
+  ],
+  "scheme_A_standard": {
+    "shielding_s": 0.0,
+    "drop_pos": [
+      17620.0,
+      2.2043642384652358e-14,
+      1800.0
+    ],
+    "burst_pos": [
+      17620.0,
+      2.2043642384652358e-14,
+      1736.496
+    ]
+  },
+  "scheme_B_standard": {
+    "shielding_s": 1.4500000000000197,
+    "drop_pos": [
+      17620.0,
+      2.2043642384652358e-14,
+      1800.0
+    ],
+    "burst_pos": [
+      17188.0,
+      7.494838410781802e-14,
+      1736.496
+    ]
+  },
+  "q1_gate": {
+    "diff_s": 1.45,
+    "triggered": true,
+    "threshold_s": 0.5,
+    "verdict": "触发"
+  },
+  "scheme_A_los_scan": {
+    "min_perp_m": 27.031,
+    "min_perp_time_s": 5.1,
+    "shielded_periods": [],
+    "n_periods": 0,
+    "total_shielded_s": 0
+  },
+  "scheme_B_los_scan": {
+    "min_perp_m": 4.724,
+    "min_perp_time_s": 9.416,
+    "shielded_periods": [
+      {
+        "start_s": 8.04,
+        "end_s": 9.42,
+        "duration_s": 1.38
+      }
+    ],
+    "n_periods": 1,
+    "total_shielded_s": 1.38
+  },
+  "counter_scheme_A": {
+    "shielding_s": 0.0,
+    "drop_pos": [
+      17800.0,
+      180.0,
+      1800.0
+    ],
+    "burst_pos": [
+      17800.0,
+      180.0,
+      1736.496
+    ]
+  },
+  "counter_scheme_B": {
+    "shielding_s": 0.0,
+    "drop_pos": [
+      17800.0,
+      180.0,
+      1800.0
+    ],
+    "burst_pos": [
+      17800.0,
+      612.0,
+      1736.496
+    ]
+  },
+  "counter_test": {
+    "scene": {
+      "angle": 90.0,
+      "speed": 120.0,
+      "deploy": 1.5,
+      "burst": 3.6
+    },
+    "diff_s": 0.0,
+    "scheme_A_physical": "burst y=0, 无法到达目标 y=200",
+    "scheme_B_physical": "burst y=432, 从目标y=200上方掠过",
+    "conclusion": "方案A(自由落体)中炸弹永远在无人机投放点的正下方，无法覆盖 y 方向偏移的目标。方案B(继承速度)中炸弹沿无人机方向飞行。两种方案在几何上是本质不同的。"
+  }
+}
