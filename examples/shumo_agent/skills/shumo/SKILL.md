@@ -25,14 +25,18 @@ Only after step 5 of loop 1 should loop 2 begin; only after step 5 of loop 2 sho
 Within each loop, work autonomously through this cycle:
 
 1. Invoke `using-superpowers` if it has not already been invoked in the session, then invoke `brainstorming` for the current loop.
-2. Inspect the project instructions, problem files, data attachments, existing code, and templates.
-3. Convert unreadable source documents to Markdown with the MarkItDown CLI when needed.
-4. Extract the mathematical task, assumptions, variables, constraints, objectives, and expected outputs.
-5. Compare at least two plausible modeling or optimization alternatives before choosing the loop plan.
-6. Create a concise plan that connects modeling choices to validation and paper sections.
-7. Implement modeling, data processing, visualization, and LaTeX changes in the project files.
-8. Run checks such as tests, scripts, numerical sanity checks, plots, and LaTeX compilation when available.
-9. Evaluate the result and choose the next action without waiting for manual approval unless the action is destructive or irreversible.
+2. Invoke `problem-framing` when starting a new problem, changing route, or before freezing a model.
+3. Invoke `decision-objective` before a model is allowed to become `champion` or `frozen`.
+4. Inspect the project instructions, problem files, data attachments, existing code, and templates.
+5. Convert unreadable source documents to Markdown with the MarkItDown CLI when needed.
+6. Extract the mathematical task, assumptions, variables, constraints, objectives, and expected outputs.
+7. Compare at least two plausible modeling or optimization alternatives before choosing the loop plan.
+8. Create a concise plan that connects modeling choices to validation and paper sections.
+9. Implement modeling, data processing, visualization, and LaTeX changes in the project files.
+10. Run checks such as tests, scripts, numerical sanity checks, plots, and LaTeX compilation when available.
+11. Invoke `adversarial-judge` at stage gates or whenever a route is about to be frozen.
+12. Invoke `paper-storyline` when writing or reorganizing the paper.
+13. Evaluate the result and choose the next action without waiting for manual approval unless the action is destructive or irreversible.
 
 ## MarkItDown Tool
 
@@ -52,3 +56,5 @@ Choose the Markdown output location based on the project. Keep converted files c
 - Prefer reproducible scripts over manual calculations.
 - Treat every model result as untrusted until it has been validated numerically, visually, or by tests.
 - Keep paper claims aligned with actual code outputs and data.
+- Maintain a single `champion` model per question; other models are challengers or rejected alternatives unless a documented switch occurs.
+- Strong claims such as "optimal", "infeasible", "robust", "significant", "diagnostic", or "clinically actionable" require recorded evidence and scope limits.

@@ -20,6 +20,9 @@
 强制 skill 要求：
 - 启动后先调用 `using-superpowers` skill，确认本项目可用 skill 规则。
 - 每一轮闭环开始时都必须调用一次 `brainstorming` skill，至少比较 2 个论文优化方案或修复方案。
+- 每轮必须调用 `paper-storyline` skill，维护 `PAPER_STORYLINE.md`，确保论文围绕核心困难、关键洞察、champion 模型、决策目标和验证主线组织。
+- 每轮必须调用 `decision-objective` skill 复核论文中的推荐、阈值、评分、路径或方案是否来自明确的目标函数、评价准则或风险权衡。
+- 每轮必须调用 `adversarial-judge` skill，从“当前论文如果被扣分，最可能错在哪里”的角度检查地基问题；如果裁定为 `block`，只能修阻塞问题。
 - 每一轮涉及论文正文、摘要、图表、结论或叙事修改时，必须调用 `paper-polish` skill。
 - 每一轮涉及语言、审美、表述方式、图表标题或结论表达修改时，必须调用 `polish-example` skill，并在分轮总结中至少记录 1 个“原句/问题片段 + 问题分析 + 改进后”的例子。
 - 每一轮必须调用 `judge-review` skill，从评委角度审查扣分点；如果与建模结果冲突，优先记录为下一建模块阻塞问题，而不是掩盖。
@@ -37,7 +40,7 @@
   - 局限是什么。
 
 论文主线要求：
-- 每轮必须维护或更新 `competition/2025/D题/PAPER_STORYLINE.md`。
+- 每轮必须通过 `paper-storyline` skill 维护或更新 `competition/2025/D题/PAPER_STORYLINE.md`。
 - 该文件必须包含：
   - 本题核心困难。
   - 关键建模洞察。
@@ -71,11 +74,11 @@
 每轮固定闭环：
 0. 调用 `brainstorming` skill，比较本轮至少两个论文/验证优化方案。
 1. 理解当前论文和产物状态。
-2. 调用 `judge-review` skill，列出本轮最值得修复的扣分点。
+2. 调用 `paper-storyline`、`decision-objective`、`adversarial-judge` 和 `judge-review`，列出本轮最值得修复的扣分点。
 3. 制定本轮计划，明确本轮改正文、图表、结构、验证器还是一致性。
 4. 调用必要 skill，并实施论文、图表、表格、验证器或文档改动。
 5. 运行验证：编译、数值一致性、审稿检查或脚本测试。
-6. 总结本轮成果、关闭的问题、未关闭的扣分点、polish example 记录和下一建模块任务。
+6. 总结本轮成果、关闭的问题、未关闭的扣分点、adversarial verdict、polish example 记录和下一建模块任务。
 
 自动评分门禁：
 - 必须维护 `competition/2025/D题/outputs/d_longrun/scoreboard.json`，并将 `round_type` 更新为 `paper_optimization`。
