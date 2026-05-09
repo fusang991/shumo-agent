@@ -22,6 +22,7 @@ dependencies = [
   "matplotlib>=3.8,<4",
   "numpy>=1.26,<3",
   "pydantic>=2,<3",
+  "seaborn>=0.13,<0.14",
   "scipy>=1.11,<2",
 ]
 
