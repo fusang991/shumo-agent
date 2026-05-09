@@ -9,6 +9,8 @@ Use this skill after the main modeling work has produced structured results and 
 
 ## Workflow
 
+0. Invoke `contest-color-figures` before polishing or selecting paper figures. Colorful figures are strongly encouraged; a mature contest paper should normally include at least 4 conclusion-bearing colorful figures when verified data supports them.
+
 1. Read the current paper entry point, section files, latest `scoreboard.json`, model selection report, key result JSON, and consistency reports.
 2. Identify the paper's main line:
    - problem goal
@@ -28,6 +30,7 @@ Use this skill after the main modeling work has produced structured results and 
    - include validation evidence
    - avoid claiming "optimal" unless a search range and validation support it
 5. Improve figures and tables:
+   - apply `contest-color-figures` checks to every paper figure
    - every figure/table needs a conclusion-bearing caption
    - tables should compare models or summarize final decisions, not dump logs
    - repeated numbers must match JSON/xlsx/paper consistency reports

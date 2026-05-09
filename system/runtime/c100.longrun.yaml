@@ -13,7 +13,7 @@ engine:
 
 runtime:
   cwd: ../..
-  skills: system/skills/shumo
+  skills: system/skills/shumo;system/skills
   allow_unmanaged_skill_overwrite: true
   permission_mode: bypassPermissions
   dangerously_skip_permissions: true

@@ -32,7 +32,7 @@ Within each loop, work autonomously through this cycle:
 6. Extract the mathematical task, assumptions, variables, constraints, objectives, and expected outputs.
 7. Compare at least two plausible modeling or optimization alternatives before choosing the loop plan.
 8. Create a concise plan that connects modeling choices to validation and paper sections.
-9. Implement modeling, data processing, visualization, and LaTeX changes in the project files.
+9. Implement modeling, data processing, visualization, and LaTeX changes in the project files. Invoke `contest-color-figures` when generating or selecting paper figures, summary-sheet visuals, scenario comparisons, sensitivity plots, timelines, spatial/network figures, or other colorful contest-paper graphics.
 10. Run checks such as tests, scripts, numerical sanity checks, plots, and LaTeX compilation when available.
 11. Invoke `adversarial-judge` at stage gates or whenever a route is about to be frozen.
 12. Invoke `paper-storyline` when writing or reorganizing the paper.
@@ -61,6 +61,7 @@ Choose the Markdown output location based on the project. Keep converted files c
 
 ## 图表与可视化规范
 
+- 生成或审查论文彩图时调用 `contest-color-figures` skill。
 - 数模论文优先使用能承载结论的彩色图表；当结果可以用图更快说明时，不要只堆文字或表格。
 - 颜色用于区分模型、场景、阶段、风险等级或空间区域，不能只做装饰。
 - 每张图必须来自可复现脚本，并保存到当前赛题的 `outputs/` 或 `paper/` 相关目录。

@@ -127,6 +127,12 @@ def _resolve_skill_roots(project_root: Path, skills: SkillConfig) -> list[Path]:
         discovered = _find_auto_skill_root(project_root)
         return [discovered] if discovered else []
     if isinstance(skills, (str, Path)):
+        if isinstance(skills, str) and ";" in skills:
+            return [
+                _resolve_explicit_skill_root(project_root, item.strip())
+                for item in skills.split(";")
+                if item.strip()
+            ]
         return [_resolve_explicit_skill_root(project_root, skills)]
     if not isinstance(skills, Sequence):
         raise TypeError("skills must be 'auto', False, a path, or a sequence of paths")
