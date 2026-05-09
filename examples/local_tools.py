@@ -21,14 +21,14 @@ agent = FreeecodeAgent(
             CliTool(
                 name="python",
                 description="Run Python commands from the active environment.",
-                examples=["python -m py_compile freeecode/__init__.py"],
+                examples=["python -m py_compile src/freeecode/__init__.py"],
             ),
         ],
         "project": [
             ProjectTool(
                 name="python_compile",
                 description="Check that the Freeecode Python package compiles.",
-                command="python -m py_compile freeecode/__init__.py freeecode/agent.py freeecode/base.py freeecode/config.py",
+                command="python -m py_compile src/freeecode/__init__.py src/freeecode/agent.py src/freeecode/base.py src/freeecode/config.py",
                 # when 是给模型看的选择条件，帮助它判断什么时候该用这个 project tool。
                 when="Use this before changing or releasing the Python wrapper.",
             ),

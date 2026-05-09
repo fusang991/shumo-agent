@@ -1,0 +1,5 @@
+provider: deepseek
+api_key_env: deepseek_api
+base_url: https://api.deepseek.com/anthropic
+model: deepseek-v4-flash
+small_fast_model: deepseek-v4-flash

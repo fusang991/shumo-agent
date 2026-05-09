@@ -3,13 +3,13 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "freeecode"
+name = "shumo-agent"
 version = "0.1.0"
-description = "Tiny Python bridge for embedding a local Claude-Code-powered code agent."
+description = "Full stack mathematical-modeling agent built on a local Claude Code engine and Freeecode launcher."
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{ name = "Freeecode contributors" }]
-keywords = ["agent", "code-agent", "claude-code", "llm", "automation"]
+authors = [{ name = "Shumo Agent contributors" }]
+keywords = ["agent", "mathematical-modeling", "claude-code", "llm", "automation"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
@@ -17,18 +17,35 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
 ]
+dependencies = [
+  "langgraph",
+  "matplotlib>=3.8,<4",
+  "numpy>=1.26,<3",
+  "pydantic>=2,<3",
+  "scipy>=1.11,<2",
+]
 
 [project.optional-dependencies]
 convert = [
   "markitdown[pdf,docx,pptx,xlsx,xls]>=0.1.5,<0.2",
 ]
 
+[dependency-groups]
+dev = [
+  "pytest>=9,<10",
+]
+
 [project.scripts]
 freeecode = "freeecode.cli:main"
 freeecode-markitdown = "freeecode.tools.markitdown_cli:main"
+shumo-agent = "shumo_agent.runner:main"
+shumo-file-to-markdown = "shumo_agent.tools.file_to_markdown:main"
 
 [tool.setuptools]
-packages = ["freeecode", "freeecode.tools"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.uv]
 package = true

@@ -1,0 +1,45 @@
+# Freeecode launcher config for one 20-round segment of the shumo C题 long-run experiment.
+# Run from the repository root with:
+# uv run freeecode --config .\config\runtime\c100.longrun.yaml
+#
+# For multiple segments, use:
+# .\scripts\run_c_longrun_batch.ps1 -Runs 10
+
+api:
+  provider: deepseek
+  api_key_env: deepseek_api
+  base_url: https://api.deepseek.com/anthropic
+  model: deepseek-v4-flash
+  small_fast_model: deepseek-v4-flash
+
+engine:
+  engine_path: ../../src/engine
+  bare: false
+  no_chrome: true
+  disable_proxy_env: true
+
+runtime:
+  cwd: ../..
+  skills: config/skills/shumo
+  allow_unmanaged_skill_overwrite: true
+  permission_mode: bypassPermissions
+  dangerously_skip_permissions: true
+  auto_start: true
+  show_io: true
+  cycle_rounds: 20
+  interactive_after_cycle: false
+  initial_prompt_file: ../prompts/shumo/phase2/c100_longrun.txt
+
+env:
+  API_TIMEOUT_MS: 1200000
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: 1
+  CLAUDE_CODE_DISABLE_TERMINAL_TITLE: 1
+  CLAUDE_CODE_DISABLE_MOUSE: 1
+  DISABLE_AUTOUPDATER: 1
+  DISABLE_INSTALLATION_CHECKS: 1
+  DISABLE_TELEMETRY: 1
+
+
+
+
+
