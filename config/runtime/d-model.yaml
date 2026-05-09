@@ -1,6 +1,6 @@
 # Freeecode launcher config for one D题 modeling block.
-# A full 10-round segment is orchestrated by:
-# powershell -ExecutionPolicy Bypass -File .\scripts\run_d_longrun_batch.ps1 -Segments 10
+# A full 10-session segment is orchestrated by:
+# powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\d.longrun.json
 
 api:
   provider: deepseek

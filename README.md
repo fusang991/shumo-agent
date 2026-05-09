@@ -6,7 +6,7 @@ Shumo Agent is a full stack mathematical-modeling code agent. It combines three 
 - `src/freeecode/`: the Python launcher and glue layer. It configures model API settings, injects prompts, syncs skills, and starts the local engine.
 - `src/shumo_agent/`: the mathematical-modeling backend. It contains deterministic workflow code, problem parsing, solvers, validation helpers, paper tooling, and project-specific CLI utilities.
 
-The repository is organized so the final product is visible from the root: source code in `src/`, configuration in `config/`, reusable run scripts in `scripts/`, previous modeling runs in `examples/`, and the active competition workspace in `competition/`.
+The repository is organized so the final product is visible from the root: source code in `src/`, all runtime and batch configuration in `config/`, previous modeling runs in `examples/`, and the active competition workspace in `competition/`.
 
 ## Layout
 
@@ -23,6 +23,7 @@ config/
   skills/          # Skill sets synced into Claude Code
   system/          # System prompt / CLAUDE.md templates
   templates/       # Paper and submission templates
+  batch/           # Unified 10-segment batch runner and batch profiles
 
 competition/
   current/         # Active problem, generated models, outputs, paper, logs
@@ -30,11 +31,6 @@ competition/
 
 examples/
   shumo_agent/     # Historical CUMCM examples, tests, and previous run artifacts
-
-scripts/
-  run_mcm2026b_longrun_batch.ps1
-  run_c_longrun_batch.ps1
-  run_d_longrun_batch.ps1
 ```
 
 ## Configure
@@ -63,13 +59,20 @@ Run one 10-round segment:
 uv run freeecode --config .\config\runtime\mcm2026b.longrun.yaml
 ```
 
-Run the 10-segment / 100-round batch:
+Run the 10-segment / 100-session batch:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\run_mcm2026b_longrun_batch.ps1 -Runs 10
+powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1
 ```
 
-The batch script writes logs under `competition/current/outputs/mcm2026b_longrun/batch_logs/`.
+The default batch profile is `config/batch/mcm2026b.longrun.json`: 10 segments, each segment runs one 10-session Freeecode launch. To reuse the same script for another problem, change only the batch profile filename:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\c100.longrun.json
+powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\d.longrun.json
+```
+
+The current batch writes logs under `competition/current/outputs/mcm2026b_longrun/batch_logs/`.
 
 ## Python API
 

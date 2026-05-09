@@ -1,0 +1,25 @@
+{
+  "name": "d_longrun",
+  "label": "freeecode-d-batch",
+  "segments": 10,
+  "sessions_per_segment": 10,
+  "log_dir": "examples/shumo_agent/competition/2025/D题/outputs/d_longrun/batch_logs",
+  "steps": [
+    {
+      "name": "modeling_01_04",
+      "config": "config/runtime/d-model.yaml"
+    },
+    {
+      "name": "paper_05",
+      "config": "config/runtime/d-paper.yaml"
+    },
+    {
+      "name": "modeling_06_09",
+      "config": "config/runtime/d-model.yaml"
+    },
+    {
+      "name": "paper_10",
+      "config": "config/runtime/d-paper.yaml"
+    }
+  ]
+}

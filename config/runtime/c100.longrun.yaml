@@ -1,9 +1,9 @@
-# Freeecode launcher config for one 20-round segment of the shumo C题 long-run experiment.
+# Freeecode launcher config for one 10-round segment of the shumo C题 long-run experiment.
 # Run from the repository root with:
 # uv run freeecode --config .\config\runtime\c100.longrun.yaml
 #
-# For multiple segments, use:
-# .\scripts\run_c_longrun_batch.ps1 -Runs 10
+# For the full 10-segment / 100-session batch, use:
+# powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\c100.longrun.json
 
 api:
   provider: deepseek
@@ -26,7 +26,7 @@ runtime:
   dangerously_skip_permissions: true
   auto_start: true
   show_io: true
-  cycle_rounds: 20
+  cycle_rounds: 10
   interactive_after_cycle: false
   initial_prompt_file: ../prompts/shumo/phase2/c100_longrun.txt
 

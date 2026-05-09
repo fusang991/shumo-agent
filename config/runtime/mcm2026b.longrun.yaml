@@ -2,8 +2,8 @@
 # Run from the repository root with:
 # uv run freeecode --config .\config\runtime\mcm2026b.longrun.yaml
 #
-# For the full 10-segment / 100-round batch, use:
-# powershell -ExecutionPolicy Bypass -File .\scripts\run_mcm2026b_longrun_batch.ps1 -Runs 10
+# For the full 10-segment / 100-session batch, use:
+# powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1
 
 api:
   provider: deepseek

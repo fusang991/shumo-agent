@@ -1,0 +1,13 @@
+{
+  "name": "c100_longrun",
+  "label": "freeecode-c100-batch",
+  "segments": 10,
+  "sessions_per_segment": 10,
+  "log_dir": "examples/shumo_agent/competition/2025/C题/outputs/c100_longrun/batch_logs",
+  "steps": [
+    {
+      "name": "sessions_01_10",
+      "config": "config/runtime/c100.longrun.yaml"
+    }
+  ]
+}
