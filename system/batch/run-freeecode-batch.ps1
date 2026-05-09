@@ -79,9 +79,29 @@ function Resolve-StepConfigPath {
     throw "Cannot find runtime config: $Path"
 }
 
+function Add-SummaryLine {
+    param(
+        [string]$Path,
+        [string]$Line
+    )
+
+    for ($Attempt = 1; $Attempt -le 10; $Attempt++) {
+        try {
+            $Line | Add-Content -LiteralPath $Path -Encoding UTF8
+            return
+        } catch {
+            if ($Attempt -eq 10) {
+                throw
+            }
+            Start-Sleep -Milliseconds (100 * $Attempt)
+        }
+    }
+}
+
 $BatchConfigPath = Resolve-BatchConfigPath -Path $ConfigFile
 $BatchConfigDirectory = Split-Path -Parent $BatchConfigPath
 $BatchConfig = Get-Content -LiteralPath $BatchConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$DefaultUserBatchConfigPath = Resolve-BatchConfigPath -Path ".\config\user\batch.json"
 
 $BatchName = [string](Get-OptionalValue -Object $BatchConfig -Name "name" -DefaultValue "freeecode_batch")
 $Label = [string](Get-OptionalValue -Object $BatchConfig -Name "label" -DefaultValue "freeecode-batch")
@@ -96,6 +116,11 @@ if ($SegmentCount -lt 1) {
 }
 if ($null -eq $BatchConfig.steps -or $BatchConfig.steps.Count -lt 1) {
     throw "batch config must define at least one step"
+}
+
+Write-Host "[$Label] batch config: $BatchConfigPath"
+if ($BatchConfigPath -ne $DefaultUserBatchConfigPath) {
+    Write-Host "[$Label] note: this is not the default config/user/batch.json profile." -ForegroundColor Yellow
 }
 
 $LogDir = Resolve-RepoPath -Path ([string]$BatchConfig.log_dir)
@@ -121,16 +146,21 @@ function Invoke-FreeecodeStep {
     }
     $RuntimeConfig = Resolve-StepConfigPath -Path $RuntimeConfigInput -BatchConfigDirectory $BatchConfigDirectory
 
-    $StartedAt = Get-Date -Format "yyyyMMdd-HHmmss"
+    $StartedAt = Get-Date -Format "yyyyMMdd-HHmmss-fff"
     $Mode = if ($DryRun) { "dry-run" } else { "run" }
-    $LogPath = Join-Path $LogDir ("segment_{0:D2}_step_{1:D2}_{2}_{3}_{4}.log" -f $Segment, $StepIndex, $StepName, $Mode, $StartedAt)
+    $RunSuffix = [guid]::NewGuid().ToString("N").Substring(0, 8)
+    $LogPath = Join-Path $LogDir ("segment_{0:D2}_step_{1:D2}_{2}_{3}_{4}_{5}.log" -f $Segment, $StepIndex, $StepName, $Mode, $StartedAt, $RunSuffix)
+    if (Test-Path -LiteralPath $LogPath) {
+        $LogPath = Join-Path $LogDir ("segment_{0:D2}_step_{1:D2}_{2}_{3}_{4}_{5}.log" -f $Segment, $StepIndex, $StepName, $Mode, $StartedAt, [guid]::NewGuid().ToString("N"))
+    }
 
     Write-Host ""
     Write-Host "[$Label] batch: $BatchName"
     Write-Host "[$Label] segment $Segment/$SegmentCount ($SessionsPerSegment sessions per segment)"
     Write-Host "[$Label] step $StepIndex/${StepCount}: $StepName"
     Write-Host "[$Label] mode: $Mode"
-    Write-Host "[$Label] config: $RuntimeConfigInput"
+    Write-Host "[$Label] config input: $RuntimeConfigInput"
+    Write-Host "[$Label] config resolved: $RuntimeConfig"
     Write-Host "[$Label] log: $LogPath"
 
     $CommandArgs = @("run", "freeecode", "--config", $RuntimeConfig)
@@ -184,7 +214,7 @@ function Invoke-FreeecodeStep {
     }
 
     $Timestamp = Get-Date -Format "o"
-    "$Timestamp`t$BatchName`t$Segment`t$StepName`t$Mode`t$RuntimeConfig`t$ExitCode`t$LogPath" | Add-Content -LiteralPath $SummaryPath -Encoding UTF8
+    Add-SummaryLine -Path $SummaryPath -Line "$Timestamp`t$BatchName`t$Segment`t$StepName`t$Mode`t$RuntimeConfig`t$ExitCode`t$LogPath"
 
     if ($ExitCode -ne 0) {
         Write-Error "[$Label] segment $Segment step $StepName failed with exit code $ExitCode. Stop."

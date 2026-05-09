@@ -143,7 +143,7 @@ uv run freeecode
 powershell -ExecutionPolicy Bypass -File .\system\batch\run-freeecode-batch.ps1
 ```
 
-如果要运行示例配置：
+如果要运行示例配置，显式指定 `config/example/batch.json`。这会读取 example，不会读取默认的 user：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\system\batch\run-freeecode-batch.ps1 -ConfigFile .\config\example\batch.json
