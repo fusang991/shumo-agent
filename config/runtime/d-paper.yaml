@@ -1,5 +1,5 @@
-# Freeecode launcher config for one D题 paper-optimization micro-block.
-# A full 10-session segment is orchestrated by:
+# D 题论文优化微块的 Freeecode 启动配置。
+# 一个完整 10 会话分段由统一批处理脚本编排：
 # powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\d.longrun.json
 
 api:

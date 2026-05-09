@@ -1,8 +1,8 @@
-# Freeecode launcher config for one 10-round segment of the 2026 MCM Problem B long-run experiment.
-# Run from the repository root with:
+# 2026 MCM Problem B 长周期实验的单个 10 轮分段配置。
+# 从仓库根目录运行：
 # uv run freeecode --config .\config\runtime\mcm2026b.longrun.yaml
 #
-# For the full 10-segment / 100-session batch, use:
+# 如需运行完整 10 段 / 100 会话批处理：
 # powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1
 
 api:

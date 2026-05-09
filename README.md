@@ -1,111 +1,187 @@
 # Shumo Agent
 
-Shumo Agent is a full stack mathematical-modeling code agent. It combines three layers:
+## TL;DR
 
-- `src/engine/`: the embedded Claude Code runtime. Treat this as the low-level engine and keep it as close to upstream as possible.
-- `src/freeecode/`: the Python launcher and glue layer. It configures model API settings, injects prompts, syncs skills, and starts the local engine.
-- `src/shumo_agent/`: the mathematical-modeling backend. It contains deterministic workflow code, problem parsing, solvers, validation helpers, paper tooling, and project-specific CLI utilities.
+这是一个基于 Claude Code 的数模 Agent：把赛题输入放进 `competition/current/`，配置好模型接口、提示词和批处理参数后，它可以围绕一道数学建模题完成“读题 -> 计划 -> 建模 -> 验证反馈 -> 论文产出”的完整工作流。
 
-The repository is organized so the final product is visible from the root: source code in `src/`, all runtime and batch configuration in `config/`, previous modeling runs in `examples/`, and the active competition workspace in `competition/`.
+底层仍然使用 Claude Code 引擎；本项目主要做数模工作流封装、模型接口接入、技能配置、批处理调度、模型验证和论文产物管理。
 
-## Layout
+## 环境要求
 
-```text
-src/
-  engine/          # Local Claude Code engine layer
-  freeecode/       # Python launcher, API config, skill sync, CLI bridge
-  shumo_agent/     # Mathematical-modeling agent code
+推荐环境：
 
-config/
-  api/             # API provider templates
-  prompts/         # Long-run and paper-optimization prompts
-  runtime/         # Runnable Freeecode YAML configs
-  skills/          # Skill sets synced into Claude Code
-  system/          # System prompt / CLAUDE.md templates
-  templates/       # Paper and submission templates
-  batch/           # Unified 10-segment batch runner and batch profiles
+- Windows 10/11 + PowerShell
+- Git
+- Python 3.11+
+- `uv`，用于管理 Python 环境和运行命令
+- Node.js 20+，用于运行内嵌的 Claude Code 引擎
+- LaTeX 发行版，例如 TeX Live 或 MiKTeX；建议命令行可直接调用 `xelatex` 或 `latexmk`
+- 一个兼容 Anthropic API 形态的模型服务，例如 DeepSeek、DashScope 或你自己的代理服务
 
-competition/
-  current/         # Active problem, generated models, outputs, paper, logs
-  rules-*.pdf      # Competition rules and formatting references
+可选环境：
 
-examples/
-  shumo_agent/     # Historical CUMCM examples, tests, and previous run artifacts
-```
+- Microsoft MarkItDown 相关依赖，用于把 PDF、Word、Excel、PPT 转成可审计的 Markdown 或中间数据
+- Excel/Office 或 LibreOffice，用于人工检查附件和结果表
 
-## Configure
-
-Set your API key in the environment. The default long-run configs use DeepSeek:
+安装依赖：
 
 ```powershell
-$env:deepseek_api="your-key"
+uv sync
 ```
 
-Provider, base URL, model, skill root, prompt file, engine path, and working directory live in `config/runtime/*.yaml`. API examples live in `config/api/`.
+如果需要文档转换能力：
 
-The active competition workspace is `competition/current/`. Put the problem PDF, attachments, converted Markdown, generated scripts, results, paper, and batch logs there. Historical runs stay under `examples/`.
+```powershell
+uv sync --extra convert
+```
 
-## Run The Current Full Stack Agent
+## 亮点
 
-Dry-run the launch command without calling the model:
+- 从题目到论文的全栈数模 Agent：题面转换、数据读取、模型设计、求解脚本、验证器、图表、LaTeX 论文和提交材料都放在同一套工作流中。
+- 模型接口可自由接入：接口密钥、基础地址、模型名、小模型名都在 `config/runtime/*.yaml` 中配置，不需要改源码。
+- 完整闭环：每段内部跑 10 个会话；默认批处理为 10 段，共 100 个会话。每段都能继续读取历史产物，避免从头重复。
+- 强验证机制：通过 `MODEL_SELECTION.md`、`PAPER_STORYLINE.md`、`scoreboard.json`、阶段裁判报告和独立验证脚本，把“做了什么”和“为什么可信”留下证据。
+- 引擎边界清晰：`src/engine/` 尽量保持 Claude Code 原样，数模逻辑、提示词、技能和批处理都在外层组织。
+
+## 快速开始与配置
+
+### 1. 配置模型接口
+
+默认运行配置使用 DeepSeek。先在当前 PowerShell 中设置接口密钥：
+
+```powershell
+$env:deepseek_api="你的 key"
+```
+
+如果换成其他服务，主要改：
+
+- `config/runtime/*.yaml` 里的 `api.base_url`
+- `config/runtime/*.yaml` 里的 `api.model`
+- `config/runtime/*.yaml` 里的 `api.small_fast_model`
+- `config/runtime/*.yaml` 里的 `api.api_key_env`
+
+`config/api/` 下放了可参考的模型接口模板。
+
+### 2. 放入赛题材料
+
+当前赛题工作区是：
+
+```text
+competition/current/
+```
+
+建议放入：
+
+- 题面 PDF
+- 附件 Excel、CSV、图片或其他数据
+- 转换后的 `problem.md`
+- 运行过程中生成的 `scripts/`、`outputs/`、`paper/`
+- 最终提交材料
+
+PDF 转 Markdown 示例：
+
+```powershell
+uv run freeecode-markitdown .\competition\current\2026_MCM_Problem_B.pdf --output .\competition\current\problem.md --overwrite
+```
+
+### 3. 配置一道新题
+
+通常只需要改这几类文件：
+
+- `competition/current/`：放入新题题面、附件和当前产物。
+- `config/runtime/*.yaml`：配置模型接口、模型、工作目录、技能目录、每个会话的轮数、初始提示词。
+- `config/prompts/shumo/phase2/*.txt`：写本题的长周期提示词，规定读题、建模、验证、论文和输出目录。
+- `config/batch/*.json`：配置批处理文件名、日志目录、总段数、每段会话数，以及每段调用哪些运行配置。
+- `config/skills/shumo/`：放数模专用技能，例如问题框定、目标函数、裁判审稿、论文润色。
+- `config/templates/shumo/`：放论文模板、格式规范和提交模板。
+
+默认当前题的配置是：
+
+```text
+config/runtime/mcm2026b.longrun.yaml
+config/prompts/shumo/phase2/mcm2026b_longrun.txt
+config/batch/mcm2026b.longrun.json
+```
+
+### 4. 先试运行
+
+试运行只打印将要启动的 Claude Code 命令，不调用模型：
 
 ```powershell
 uv run freeecode --config .\config\runtime\mcm2026b.longrun.yaml --dry-run
 ```
 
-Run one 10-round segment:
+批处理试运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -Segments 1 -DryRun
+```
+
+### 5. 跑一个 10 会话分段
 
 ```powershell
 uv run freeecode --config .\config\runtime\mcm2026b.longrun.yaml
 ```
 
-Run the 10-segment / 100-session batch:
+### 6. 跑完整 10 段
+
+默认一键命令：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1
 ```
 
-The default batch profile is `config/batch/mcm2026b.longrun.json`: 10 segments, each segment runs one 10-session Freeecode launch. To reuse the same script for another problem, change only the batch profile filename:
+换题时只换批处理配置文件：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\c100.longrun.json
 powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\d.longrun.json
 ```
 
-The current batch writes logs under `competition/current/outputs/mcm2026b_longrun/batch_logs/`.
+## 目录说明
 
-## Python API
+```text
+src/
+  engine/          Claude Code 引擎层，尽量不改内部源码
+  freeecode/       Python 启动器、模型接口配置、技能同步、命令行桥接
+  shumo_agent/     数模 Agent 后端、求解器、验证器、论文工具
 
-Use Freeecode directly from Python:
+config/
+  api/             模型接口服务模板
+  batch/           统一批处理脚本和不同赛题的批处理配置
+  prompts/         长周期提示词、论文优化提示词
+  runtime/         可直接运行的 Freeecode YAML 配置
+  skills/          同步给 Claude Code 使用的技能集
+  system/          系统提示词和 CLAUDE.md 模板
+  templates/       论文模板、格式规范和提交模板
+
+competition/
+  current/         当前赛题工作区和最终产出目录
+  rules-*.pdf      比赛规则、论文格式等参考文件
+
+examples/
+  shumo_agent/     历史数模案例、旧赛题产物和回归测试材料
+```
+
+## Python 接口
+
+也可以在 Python 中直接调用 Freeecode：
 
 ```python
 from freeecode import AgentContext, FreeecodeAgent
 
 agent = FreeecodeAgent(
     name="shumo-planner",
-    system_prompt="You are a mathematical-modeling agent. Return concise plans.",
+    system_prompt="你是一个数学建模 agent，请返回简洁可执行的计划。",
 )
 
 result = agent.run(
-    "Read the current competition workspace and propose the next modeling step.",
+    "读取当前赛题工作区，并给出下一步建模建议。",
     context=AgentContext(cwd="."),
 )
 print(result.output)
 ```
 
-## Document Conversion
+## 引擎边界
 
-Install the optional conversion dependencies, then convert PDF/Excel/Word/PPT inputs through MarkItDown:
-
-```powershell
-uv sync --extra convert
-uv run freeecode-markitdown .\competition\current\2026_MCM_Problem_B.pdf --output .\competition\current\problem.md --overwrite
-```
-
-## Engine Boundary
-
-`src/engine/` is the embedded local code-agent runtime. Freeecode should interact with it through `src/engine/scripts/run-local.mjs` and configuration files. Avoid modifying `src/engine/src/` unless there is no external workaround.
-
-## Historical Examples
-
-`examples/shumo_agent/` keeps the earlier CUMCM workspace, tests, old competition folders, and previous outputs. Those examples are useful for regression checks and prompt design, but the root-level `competition/current/` directory is the active agent workspace for new runs.
+`src/engine/` 是内嵌的 Claude Code 运行时。优先通过 `config/`、提示词、技能、工作目录、模型接口配置和外层 Python 胶水层影响行为；除非启动被阻塞且没有外部绕法，否则不要修改 `src/engine/src/`。

@@ -1,72 +1,76 @@
 # AGENTS
 
-- 任务：数模比赛
-- 工具链：uv 管理的 Python 环境和 LaTeX
-- 框架：LangGraph
-- 用 git 做版本控制，在每次回答问题后进行对应的 git 操作。
+- 任务：数模比赛。
+- 工具链：`uv` 管理的 Python 环境和 LaTeX。
+- 框架：LangGraph。
+- 使用 git 做版本控制，每次回答问题后执行对应的 git 操作。
 - 由 Codex 自行完成 `git add` 和 `git commit`。
 
-## Default Behavioral Guidelines
+## 默认行为准则
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
+这些准则用于减少常见的 LLM 编码错误，应和项目特定指令合并执行。
 
-Tradeoff: These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+取舍：这些准则偏向谨慎而不是速度。简单任务可以按实际情况判断。
 
-### 1. Think Before Coding
+### 1. 写代码前先想清楚
 
-Don't assume. Don't hide confusion. Surface tradeoffs.
+不要假设，不要掩盖困惑，要把取舍说清楚。
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them; don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+实现前：
 
-### 2. Simplicity First
+- 明确说明假设；如果不确定就询问。
+- 如果存在多种解释，先列出来，不要静默选择。
+- 如果有更简单的方案，要说明。
+- 如果需求不清楚，应停下来指出哪里不清楚并提问。
 
-Minimum code that solves the problem. Nothing speculative.
+### 2. 简单优先
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+只写解决问题所需的最小代码，不做投机式扩展。
 
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+- 不添加需求之外的功能。
+- 不为单次使用代码抽象。
+- 不添加未被要求的“灵活性”或“可配置性”。
+- 不为不可能发生的场景写复杂错误处理。
+- 如果 200 行代码可以改成 50 行，就重写成更小的版本。
 
-### 3. Surgical Changes
+检查标准：资深工程师是否会认为这个实现过度复杂。如果会，就简化。
 
-Touch only what you must. Clean up only your own mess.
+### 3. 手术式改动
 
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it; don't delete it.
+只改必须改的地方，只清理自己制造的问题。
 
-When your changes create orphans:
-- Remove imports, variables, and functions that your changes made unused.
-- Don't remove pre-existing dead code unless asked.
+编辑已有代码时：
 
-The test: Every changed line should trace directly to the user's request.
+- 不顺手“优化”相邻代码、注释或格式。
+- 不重构没有坏掉的东西。
+- 匹配现有风格，即使你个人会采用不同写法。
+- 发现无关死代码时可以提及，但不要擅自删除。
 
-### 4. Goal-Driven Execution
+如果你的改动制造了无用代码：
 
-Define success criteria. Loop until verified.
+- 删除由本次改动造成的无用 import、变量和函数。
+- 不删除本来就存在的死代码，除非用户要求。
 
-Transform tasks into verifiable goals:
-- "Add validation" -> "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" -> "Write a test that reproduces it, then make it pass"
-- "Refactor X" -> "Ensure tests pass before and after"
+检验标准：每一行改动都应该能直接追溯到用户请求。
 
-For multi-step tasks, state a brief plan:
+### 4. 目标驱动执行
+
+定义成功标准，并循环直到验证通过。
+
+把任务转成可验证目标：
+
+- “添加校验” -> “为非法输入写测试，然后让测试通过”
+- “修 bug” -> “写一个复现 bug 的测试，然后修到通过”
+- “重构 X” -> “确保重构前后测试都通过”
+
+多步骤任务应给出简短计划：
 
 ```text
-1. [Step] -> verify: [check]
-2. [Step] -> verify: [check]
-3. [Step] -> verify: [check]
+1. [步骤] -> 验证：[检查项]
+2. [步骤] -> 验证：[检查项]
+3. [步骤] -> 验证：[检查项]
 ```
 
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+强成功标准能让 Agent 独立循环。弱标准，例如“让它能用”，通常需要更多澄清。
 
-These guidelines are working if: fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+这些准则有效时，diff 中无关改动会更少，过度设计导致的返工会更少，澄清问题会出现在实现前而不是出错后。

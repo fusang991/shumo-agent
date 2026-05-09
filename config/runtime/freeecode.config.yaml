@@ -1,5 +1,5 @@
-# Freeecode launcher config for the shumo project.
-# Run from the repository root with:
+# Shumo 项目的 Freeecode 启动配置。
+# 从仓库根目录运行：
 # uv run freeecode --config .\config\runtime\freeecode.config.yaml
 
 api:

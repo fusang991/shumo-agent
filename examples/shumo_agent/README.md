@@ -1,44 +1,46 @@
-# Shumo Agent Example
+# Shumo Agent 历史示例
 
-This directory is a full mathematical-modeling agent example migrated from the standalone `shumo` project. It is intentionally larger than the small examples in `examples/` because it is meant to test Freeecode in a realistic project with data, solver code, paper generation, tests, and CLI tools.
+这个目录来自早期独立的 `shumo` 项目，保留为 Freeecode 的大型数模集成示例。它比 `examples/` 下的小示例更复杂，因为这里包含真实赛题数据、求解脚本、论文生成、测试和 CLI 工具。
 
-## What It Contains
+当前根目录已经升级为正式的全栈 Shumo Agent 工作区；新赛题优先使用根目录的 `competition/current/`。本目录主要用于参考历史工程模式和回归测试。
 
-- `competition/`: 2025 modeling problem assets and local generated artifacts.
-- `src/shumo_agent/`: LangGraph baseline workflow, solver, paper builder, and project CLI tools.
-- `tests/`: regression tests for solver, workflow, LLM fallback behavior, and CLI wrappers.
-- `docs/plan/phase1.md`: current baseline plan and known gaps.
+## 内容
 
-The current direction is:
+- `competition/`：2025 年数模题目材料和本地生成产物。
+- `tests/`：求解器、工作流、LLM fallback 和 CLI 包装的回归测试。
+- `docs/plan/phase1.md`：早期 baseline 计划和已知缺口。
+- `phase2/freeecode.py`：兼容旧目录结构的 Freeecode 启动入口。
+
+当前职责划分：
 
 ```text
-Freeecode = long-context code agent and decision layer
-shumo_agent = deterministic domain backend and CLI tool surface
+Freeecode = 长上下文代码 Agent 和决策层
+shumo_agent = 确定性的数模后端和命令行工具面
 ```
 
-## Install
+## 安装
 
-From this directory:
+从仓库根目录安装：
 
 ```powershell
-uv sync --dev
+uv sync
 ```
 
-Optional document conversion tools use Microsoft MarkItDown:
+可选文档转换工具使用 Microsoft MarkItDown：
 
 ```powershell
-uv sync --dev --extra convert
+uv sync --extra convert
 ```
 
-If PyPI/proxy access is unavailable, the main project still installs and tests without `.[convert]`; only actual file conversion will fail with a clear missing-dependency message.
+如果 PyPI 或代理不可用，主项目仍可在不安装转换扩展的情况下运行测试；只有实际文件转换会报出明确的缺失依赖信息。
 
-## Run
+## 运行历史示例
 
 ```powershell
 uv run python -m shumo_agent.runner --year 2025 --problem B题
 ```
 
-Expected successful summary:
+成功时会返回类似摘要：
 
 ```json
 {
@@ -47,28 +49,27 @@ Expected successful summary:
 }
 ```
 
-## Test
+## 测试
 
 ```powershell
-uv run pytest -q
+uv run pytest -q examples\shumo_agent\tests
 ```
 
-## CLI Tools For Freeecode
+## 给 Freeecode 使用的命令行工具
 
-This example exposes internal project tools as command-line programs:
+示例项目暴露了内部工具：
 
 ```powershell
-uv run file_to_markdown --help
-uv run pdf_to_markdown --help
+uv run shumo-file-to-markdown --help
 ```
 
-Example conversion:
+示例转换：
 
 ```powershell
-uv run pdf_to_markdown --input competition/2025/B题/B题.pdf --output competition/2025/B题/problem.md --overwrite
+uv run shumo-file-to-markdown .\examples\shumo_agent\competition\2025\B题\B题.pdf --output .\examples\shumo_agent\competition\2025\B题\problem.md --overwrite
 ```
 
-The Freeecode tool configuration helper is:
+Python 中构建工具配置：
 
 ```python
 from shumo_agent.freeecode_tools import build_freeecode_tools
@@ -76,60 +77,23 @@ from shumo_agent.freeecode_tools import build_freeecode_tools
 tools = build_freeecode_tools()
 ```
 
-## Phase 2 Freeecode Launcher
+## 旧 Phase 2 启动器
 
-The autonomous Claude Code workflow for this shumo project is configured locally in this directory:
-
-- `freeecode.config.yaml`: model/runtime settings, automatic cycle count, and initial prompt.
-- `CLAUDE.md`: mathematical-modeling workflow rules.
-- `skills/shumo/SKILL.md`: project-local Claude Code skill source.
-- `prompts/phase2/default_cycle.txt`: default auto-cycle prompt. Copy this file to create prompt variants, then point `runtime.initial_prompt_file` in `freeecode.config.yaml` at the variant you want to test.
-- `phase2/freeecode.py`: launcher script that imports the root Freeecode package but uses this directory as the project cwd.
-
-Run it from `phase2/`:
+旧的自主 Claude Code 工作流入口仍保留在：
 
 ```powershell
-$env:deepseek_api="your-key"
-uv run python .\freeecode.py
+uv run python .\examples\shumo_agent\phase2\freeecode.py
 ```
 
-For a long A题 exploration cycle, keep the default B题-oriented config untouched and run the separate 30-round experiment config from `examples/shumo_agent/`:
+不过正式长周期运行已经迁移到根目录配置：
 
 ```powershell
-uv run .\phase2\freeecode.py --config .\freeecode.a30.config.yaml
+powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1
 ```
 
-If an earlier A题 run may have locked onto the wrong physical assumptions, use the model-selection variant instead. It keeps old outputs for comparison and forces Freeecode to compare motion assumptions, shielding criteria, and optimization strategies before accepting final results:
+历史配置、提示词和技能已经迁移到 `config/`，新实验不要再在本目录下新增正式配置。
 
-```powershell
-uv run .\phase2\freeecode.py --config .\freeecode.a30.model-selection.config.yaml
-```
+## 说明
 
-The shumo project syncs local copies of the `using-superpowers` and `brainstorming` skills. The A题 30-round prompts require every loop to invoke `brainstorming` before selecting a model, writing code, or updating the paper.
-
-The default API provider for this example is DeepSeek's Anthropic-compatible API with `deepseek-v4-flash`. Freeecode reads the key from `deepseek_api`, first from the current process environment and then, on Windows, from the persisted user/system environment variables. The resolved value is passed to the Claude Code child process without writing the key into `claude-code.local.json`.
-
-If the key is missing, Freeecode exits before starting Claude Code and prints the expected environment variable. Without that preflight, Claude Code reports `Not logged in · Please run /login`, which means the API key did not reach the engine process.
-
-Use it from a Freeecode agent:
-
-```python
-from freeecode import AgentContext, FreeecodeAgent
-from shumo_agent.freeecode_tools import build_freeecode_tools
-
-agent = FreeecodeAgent(
-    name="shumo-agent",
-    tools=build_freeecode_tools(),
-)
-
-result = agent.run(
-    "检查 B题 当前题面和结果产物，给出下一步建模改进建议。",
-    context=AgentContext(cwd="."),
-)
-print(result.output)
-```
-
-## Notes
-
-- This example preserves generated artifacts locally for debugging, but its `.gitignore` excludes common generated outputs.
-- The standalone source project remains at `D:\桌面\project\shumo`; this directory is a copied example snapshot for Freeecode integration work.
+- 本目录保留历史生成产物，方便调试和回归。
+- 正式新题的输入、结果、论文和提交材料应放在根目录 `competition/current/`。

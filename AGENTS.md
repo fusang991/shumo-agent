@@ -2,28 +2,31 @@
 
 ## 项目目的
 
-这个项目现在是 Freeecode：一个以 Claude Code 源码作为 `engine/` 嵌入层的本地 code agent 项目。当前工作的核心目标是：尽可能不要修改 `engine/` 内部代码，尽量保持 Claude Code 引擎原模原样，只通过安装依赖、配置环境、生成临时构建产物和外层 Python 胶水层等方式把项目跑起来。
+这个项目是 Shumo Agent：一个基于 Claude Code 的全栈数学建模 Agent。Claude Code 源码作为 `src/engine/` 引擎层存在，Freeecode 和 Shumo Agent 在外层完成模型接口配置、提示词注入、技能同步、批处理调度、建模验证和论文产出。
 
-除非确实遇到无法绕过的启动阻塞，否则不要直接修改 `engine/src/` 等内部源码目录。若必须修改，应先说明原因、影响范围和替代方案。
+核心原则是：尽可能不要修改 `src/engine/` 内部代码，保持 Claude Code 引擎原样；优先通过配置、提示词、技能、工作目录、环境变量和外层 Python 胶水层影响行为。
+
+除非确实遇到无法绕过的启动阻塞，否则不要直接修改 `src/engine/src/` 等内部源码目录。若必须修改，应先说明原因、影响范围和替代方案。
 
 ## 项目结果
 
 最终期望结果是：
 
-- 可以在配置文件中自由设置 LLM API 相关参数，例如 API Key、Base URL、模型名等。
-- 配置完成后，可以用一句命令行启动项目。
-- 可以通过 `freeecode.py` 在 Python 项目中快速配置并调用本地 code agent。
-- 启动命令应尽量简单、稳定、可重复，例如通过 `npm start` 或项目约定的单条命令运行。
+- 可以在配置文件中自由设置大模型接口参数，例如接口密钥、基础地址、模型名和小模型名。
+- 配置完成后，可以用一句命令启动当前赛题的长周期数模 Agent。
+- 可以通过 `freeecode` 命令行或 Python 接口快速调用本地代码 Agent。
+- Agent 能完成从题目输入到论文产出的完整工作流：计划、建模、验证反馈、论文组织和提交材料整理。
+- 批处理默认支持“每段 10 个会话，一共 10 段”的长周期运行。
 
 ## 工作原则
 
-- 默认假设 Claude Code engine 已经足够强，Freeecode 只做外层包装和编排，不重写 agent loop、上下文机制、工具机制或 skill 机制。
-- 优先通过 prompt、cwd、settings、agents、plugins、skills、CLAUDE.md 等 Claude Code 原生入口影响行为，而不是修改 `engine/src/`。
+- 默认假设 Claude Code 引擎已经足够强，Freeecode 只做外层包装和编排，不重写 Agent 循环、上下文机制、工具机制或技能机制。
+- 优先通过 `config/`、提示词、工作目录、设置、Agent、插件、技能、`CLAUDE.md` 等 Claude Code 原生入口影响行为。
 - 优先阅读并使用项目已有文档、脚本和配置。
-- 优先生成临时目录或构建产物，例如 `engine/build-src/`、`engine/dist/`，避免污染原始源码。
+- 优先把当前赛题产物放入 `competition/current/`，把历史案例保留在 `examples/`。
 - 不要为了快速跑通而随意改业务逻辑、核心源码或隐藏问题。
 - 如果需要新增配置文件或启动脚本，应保持改动最小，并清楚说明用途。
 
+## Git 规则
 
-
-每次回答完问题都要 git add和commit
+每次回答完问题都要执行对应的 `git add` 和 `git commit`。提交时只纳入本次任务相关文件，不要把无关的比赛运行产物、日志、临时同步目录或用户已有改动一起提交。

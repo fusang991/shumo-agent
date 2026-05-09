@@ -1,5 +1,13 @@
-# Competition Workspace
+# 比赛工作区
 
-`competition/current/` is the active workspace for the full stack shumo agent. Put the current problem statement, attachments, converted Markdown, scripts, generated results, paper drafts, and final submission artifacts there.
+`competition/current/` 是当前赛题的活动工作区，也是全栈数模 Agent 的最终产出位置。
 
-Rules and formatting references can live at the top of `competition/`.
+建议把以下内容放在这里：
+
+- 当前题面和附件
+- 转换后的 Markdown 或中间数据
+- 求解脚本和验证脚本
+- 结构化结果、图表、日志和阶段报告
+- 论文草稿、LaTeX 源码、PDF 和最终提交材料
+
+比赛规则、论文格式规范等通用参考文件可以放在 `competition/` 顶层。

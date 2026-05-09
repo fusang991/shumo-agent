@@ -1,5 +1,5 @@
-# Freeecode launcher config for the shumo A题 30-round experiment.
-# Run from the repository root with:
+# A 题 30 轮实验的 Freeecode 启动配置。
+# 从仓库根目录运行：
 # uv run freeecode --config .\config\runtime\a30.yaml
 
 api:
