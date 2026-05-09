@@ -1,0 +1,103 @@
+{
+  "round": 100,
+  "round_type": "modeling",
+  "block": 39,
+  "round_in_block": 2,
+  "checkpoint_type": "5-round (R95→R100 milestone)",
+  "questions": {
+    "q1": "frozen (R1 for M1 / R3 for M2)",
+    "q2": "frozen (Time-Dependent Dijkstra + dynamic flooding)",
+    "q3": "frozen (R1/R3 per mine, dual-source merge)",
+    "q4": "frozen (same as Q2 with Q3 water data)",
+    "question_mapping": "q1=水到达时间(Q1), q2=逃生路径(Q2), q3=水流(Q3,双源), q4=逃生(Q4,Q3场景)"
+  },
+  "main_route": {
+    "route_candidates_count": 3,
+    "gate_passed": true,
+    "champion": "R1 for flat (M1) / R3 for 3D (M2)",
+    "challengers": ["R2: Volume-based BFS (~2.89-2.92× R1)", "Manning: physical flow model (1.066× R1 for M2)", "Cascade: direction-constrained fill (3.25× R3 for M2)", "Gas dispersion: independent gas model (0.1-10 m/s)"],
+    "candidates": ["Multi-constraint evacuation framework", "Combined worst-case (cascade+gas)"]
+  },
+  "model_selection": {
+    "model_hypothesis_count": 14,
+    "champion_by_question": {
+      "q1": "R1(M1)/R3(M2)",
+      "q2": "Time-dependent Dijkstra + dynamic flooding + problem speeds (4/1/2 m/s)",
+      "q3": "R1(M1)/R3(M2)",
+      "q4": "Time-dependent Dijkstra + dynamic flooding + problem speeds (4/1/2 m/s)"
+    },
+    "frozen_by_question": {
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "q4": true
+    }
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "total": 82,
+    "passed": 82,
+    "failed": 0,
+    "last_verification": "round_100",
+    "verification_types_count": 15,
+    "verification_types": [
+      "numerical_consistency",
+      "boundary_conditions",
+      "cross_model_comparison",
+      "cross_mine_comparison",
+      "exit_reachability",
+      "output_integrity",
+      "gravity_effect",
+      "escape_safety",
+      "paper_vs_json_consistency",
+      "alpha_parameter_sensitivity",
+      "r2_upper_bound",
+      "walking_speed_sensitivity",
+      "manning_cross_validation",
+      "latex_compilation",
+      "multi_constraint_gate_test",
+      "critical_q_boundary",
+      "notification_delay_sensitivity",
+      "water_depth_refinement",
+      "escape_bottleneck_analysis",
+      "xlsx_format_compliance",
+      "manning_n_sensitivity",
+      "dual_stress_analysis",
+      "evacuation_queuing_analysis",
+      "junction_flow_analysis",
+      "submission_audit",
+      "pipeline_reproducibility",
+      "directionality_verification",
+      "assumption_audit",
+      "narrative_rationale",
+      "gas_dispersion_analysis",
+      "combined_worst_case_analysis"
+    ]
+  },
+  "adversarial_judge": {
+    "round": 100,
+    "verdict": "continue",
+    "blocking_issues": [],
+    "top_3_deduction_candidates": [
+      "Gas model parameters uncalibrated (−2 to −3 pts)",
+      "Model structural uncertainty ~19.4% (R3 vs Manning) (−1 to −2 pts)",
+      "Escape conclusion may appear trivially obvious (−1 to −2 pts)"
+    ],
+    "recommendation": "Probabilistic Safety Assessment to reframe deterministic margins as formal probabilistic metrics"
+  },
+  "consistency": {
+    "xlsx_json_consistent": "pass",
+    "xlsx_json_note": "Audit 74/74 confirmed at Block 33. JSON-xlsx consistent.",
+    "paper_json_consistent": "pass",
+    "paper_json_note": "All 82 verification values consistent across paper. Auditor 74/74 confirmed at Block 33."
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [],
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true,
+    "blocking_issues": []
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "next_suggestion": "Round 101-102: Build Probabilistic Safety Assessment (PSA) framework. Compute formal P(safe) metrics. Run full pipeline reproducibility check. Generate Block 39 summary. Prepare for Block 40 (Paper Optimization) at R103."
+}

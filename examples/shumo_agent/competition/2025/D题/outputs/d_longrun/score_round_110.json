@@ -1,0 +1,46 @@
+{
+  "round": 110,
+  "block": 43,
+  "round_in_block": 2,
+  "round_type": "modeling",
+  "checkpoint_type": "5_round",
+  "last_checkpoint": 105,
+  "verification": {
+    "passed": 82,
+    "failed": 0,
+    "total": 82,
+    "last_full_run": "round_108"
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "adversarial_judge_verdict": "continue",
+  "model_status": {
+    "q1": "frozen (R1 for M1 / R3 for M2; Manning challenger; cascade challenger)",
+    "q2": "frozen (dynamic flooding + problem speed rules); queuing analysis validates independent evacuation",
+    "q3": "frozen (R1/R3 per mine, dual-source merge)",
+    "q4": "frozen (same model as Q2 with Q3 water data)"
+  },
+  "champion_models": {
+    "q1": "R1(M1)/R3(M2)",
+    "q2": "TimeDependentDijkstra",
+    "q3": "R1(M1)/R3(M2)",
+    "q4": "TimeDependentDijkstra"
+  },
+  "verification_types": 15,
+  "challenger_models": ["Manning", "R2", "cascade", "gas_dispersion", "PSA", "combined_worst_case"],
+  "risks_closed": 22,
+  "remaining_risks": [
+    "gas_ventilation_range_assumed_[0.1,10]m/s",
+    "empty_template_no_ground_truth",
+    "model_structure_uncertainty_R3_vs_Manning_19pct"
+  ],
+  "10_round_route_review": {
+    "range": "R101-R110",
+    "direction_drift": false,
+    "repetitive_work": false,
+    "single_metric_over_optimization": false,
+    "paper_code_disconnect": false,
+    "assessment": "All models frozen throughout. Rounds added PSA framework, paper integration, deep integrity, narrative tightening. No drift or repetition."
+  },
+  "next_recommended_action": "R111: Deep numerical traceability audit. R112: Block summary."
+}

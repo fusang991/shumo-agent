@@ -1,0 +1,426 @@
+{
+  "n_samples": 500,
+  "parameters": {
+    "n": {
+      "bounds": [
+        0.02,
+        0.07
+      ],
+      "mean": 0.04500239999999999,
+      "std": 0.014431297732359346
+    },
+    "alpha": {
+      "bounds": [
+        0.5,
+        2.0
+      ],
+      "mean": 1.2500124000000001,
+      "std": 0.43300654092777857
+    },
+    "cross_section": {
+      "bounds": [
+        4.0,
+        20.0
+      ],
+      "mean": 12.000440000000001,
+      "std": 4.618823162494967
+    },
+    "flow_rate": {
+      "bounds": [
+        20.0,
+        40.0
+      ],
+      "mean": 29.99986,
+      "std": 5.77270180941299
+    }
+  },
+  "output_statistics": {
+    "m1_all_safe": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p5": 1.0,
+      "p95": 1.0,
+      "cv_pct": 0.0
+    },
+    "m1_manning_max": {
+      "mean": 3241.6477400000003,
+      "std": 1449.2658760464528,
+      "min": 878.93,
+      "max": 7482.88,
+      "p5": 1248.6374999999998,
+      "p95": 6013.406999999996,
+      "cv_pct": 44.70769165209952
+    },
+    "m1_manning_mean": {
+      "mean": 1232.0419399999998,
+      "std": 550.8174545854882,
+      "min": 334.05,
+      "max": 2843.99,
+      "p5": 474.56149999999997,
+      "p95": 2285.4929999999986,
+      "cv_pct": 44.707687027723125
+    },
+    "m1_r1_max": {
+      "mean": 3241.6477400000003,
+      "std": 1449.2658760464528,
+      "min": 878.93,
+      "max": 7482.88,
+      "p5": 1248.6374999999998,
+      "p95": 6013.406999999996,
+      "cv_pct": 44.70769165209952
+    },
+    "m1_r3_max": {
+      "mean": 3241.6477400000003,
+      "std": 1449.2658760464528,
+      "min": 878.93,
+      "max": 7482.88,
+      "p5": 1248.6374999999998,
+      "p95": 6013.406999999996,
+      "cv_pct": 44.70769165209952
+    },
+    "m1_w1_escape": {
+      "mean": 14.849999999999996,
+      "std": 3.552713678800501e-15,
+      "min": 14.85,
+      "max": 14.85,
+      "p5": 14.85,
+      "p95": 14.85,
+      "cv_pct": 2.3923997837040415e-14
+    },
+    "m1_w1_safe": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p5": 1.0,
+      "p95": 1.0,
+      "cv_pct": 0.0
+    },
+    "m1_w2_escape": {
+      "mean": 11.23,
+      "std": 0.0,
+      "min": 11.23,
+      "max": 11.23,
+      "p5": 11.23,
+      "p95": 11.23,
+      "cv_pct": 0.0
+    },
+    "m1_w2_safe": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p5": 1.0,
+      "p95": 1.0,
+      "cv_pct": 0.0
+    },
+    "m1_w3_escape": {
+      "mean": 16.94,
+      "std": 0.0,
+      "min": 16.94,
+      "max": 16.94,
+      "p5": 16.94,
+      "p95": 16.94,
+      "cv_pct": 0.0
+    },
+    "m1_w3_safe": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p5": 1.0,
+      "p95": 1.0,
+      "cv_pct": 0.0
+    },
+    "m2_all_safe": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p5": 1.0,
+      "p95": 1.0,
+      "cv_pct": 0.0
+    },
+    "m2_manning_gravity_effect_pct": {
+      "mean": 5.35634,
+      "std": 1.7840921513195445,
+      "min": 2.63,
+      "max": 17.41,
+      "p5": 3.2295,
+      "p95": 8.731499999999999,
+      "cv_pct": 33.308045257014015
+    },
+    "m2_manning_max": {
+      "mean": 3396.8271600000003,
+      "std": 1484.8253943692957,
+      "min": 944.19,
+      "max": 7686.04,
+      "p5": 1355.4375,
+      "p95": 6196.036999999997,
+      "cv_pct": 43.71212677095103
+    },
+    "m2_manning_mean": {
+      "mean": 1054.24296,
+      "std": 448.19899785389794,
+      "min": 303.03,
+      "max": 2342.27,
+      "p5": 432.9695,
+      "p95": 1892.2239999999988,
+      "cv_pct": 42.513824123985415
+    },
+    "m2_r1_max": {
+      "mean": 3186.24584,
+      "std": 1424.4971405276651,
+      "min": 863.9,
+      "max": 7354.99,
+      "p5": 1227.2915,
+      "p95": 5910.633499999996,
+      "cv_pct": 44.70769714767725
+    },
+    "m2_r3_gravity_effect_pct": {
+      "mean": 31.847880000000004,
+      "std": 5.033613086600916,
+      "min": 19.55,
+      "max": 38.43,
+      "p5": 22.565,
+      "p95": 37.4325,
+      "cv_pct": 15.805174745072248
+    },
+    "m2_r3_max": {
+      "mean": 4268.8776,
+      "std": 1903.4895504601648,
+      "min": 1139.44,
+      "max": 10220.12,
+      "p5": 1627.8104999999998,
+      "p95": 7822.022499999999,
+      "cv_pct": 44.589930394353885
+    },
+    "m2_w1_escape": {
+      "mean": 11.26,
+      "std": 0.0,
+      "min": 11.26,
+      "max": 11.26,
+      "p5": 11.26,
+      "p95": 11.26,
+      "cv_pct": 0.0
+    },
+    "m2_w1_safe": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p5": 1.0,
+      "p95": 1.0,
+      "cv_pct": 0.0
+    },
+    "m2_w2_escape": {
+      "mean": 16.97,
+      "std": 0.0,
+      "min": 16.97,
+      "max": 16.97,
+      "p5": 16.97,
+      "p95": 16.97,
+      "cv_pct": 0.0
+    },
+    "m2_w2_safe": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p5": 1.0,
+      "p95": 1.0,
+      "cv_pct": 0.0
+    },
+    "m2_w3_escape": {
+      "mean": 14.580000000000004,
+      "std": 3.552713678800501e-15,
+      "min": 14.58,
+      "max": 14.58,
+      "p5": 14.58,
+      "p95": 14.58,
+      "cv_pct": 2.4367034834022635e-14
+    },
+    "m2_w3_safe": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "p5": 1.0,
+      "p95": 1.0,
+      "cv_pct": 0.0
+    }
+  },
+  "parameter_importance": {
+    "m1_all_safe": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m1_manning_max": {
+      "n": -0.0285,
+      "alpha": -0.0626,
+      "cross_section": 0.8747,
+      "flow_rate": -0.4448
+    },
+    "m1_manning_mean": {
+      "n": -0.0285,
+      "alpha": -0.0626,
+      "cross_section": 0.8747,
+      "flow_rate": -0.4448
+    },
+    "m1_r1_max": {
+      "n": -0.0285,
+      "alpha": -0.0626,
+      "cross_section": 0.8747,
+      "flow_rate": -0.4448
+    },
+    "m1_r3_max": {
+      "n": -0.0285,
+      "alpha": -0.0626,
+      "cross_section": 0.8747,
+      "flow_rate": -0.4448
+    },
+    "m1_w1_escape": {
+      "n": 0.0,
+      "alpha": -0.0,
+      "cross_section": -0.0,
+      "flow_rate": -0.0
+    },
+    "m1_w1_safe": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m1_w2_escape": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m1_w2_safe": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m1_w3_escape": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m1_w3_safe": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m2_all_safe": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m2_manning_gravity_effect_pct": {
+      "n": 0.4825,
+      "alpha": 0.0235,
+      "cross_section": -0.6762,
+      "flow_rate": 0.3159
+    },
+    "m2_manning_max": {
+      "n": -0.0121,
+      "alpha": -0.0631,
+      "cross_section": 0.8757,
+      "flow_rate": -0.4436
+    },
+    "m2_manning_mean": {
+      "n": 0.0084,
+      "alpha": -0.0632,
+      "cross_section": 0.876,
+      "flow_rate": -0.4424
+    },
+    "m2_r1_max": {
+      "n": -0.0285,
+      "alpha": -0.0626,
+      "cross_section": 0.8747,
+      "flow_rate": -0.4448
+    },
+    "m2_r3_gravity_effect_pct": {
+      "n": -0.016,
+      "alpha": 0.9621,
+      "cross_section": -0.0823,
+      "flow_rate": -0.0138
+    },
+    "m2_r3_max": {
+      "n": -0.0302,
+      "alpha": 0.0214,
+      "cross_section": 0.8697,
+      "flow_rate": -0.446
+    },
+    "m2_w1_escape": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m2_w1_safe": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m2_w2_escape": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m2_w2_safe": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    },
+    "m2_w3_escape": {
+      "n": -0.0,
+      "alpha": 0.0,
+      "cross_section": 0.0,
+      "flow_rate": 0.0
+    },
+    "m2_w3_safe": {
+      "n": NaN,
+      "alpha": NaN,
+      "cross_section": NaN,
+      "flow_rate": NaN
+    }
+  },
+  "comparison_with_previous": {},
+  "conclusions": [
+    "Manning gravity effect (M2/M1-1) under joint uncertainty (n, \u03b1, A, Q): mean=5.4%, 90% CI=[3.2%, 8.7%], range=[2.6%, 17.4%]",
+    "Escape feasibility across all 500 samples (varying n, \u03b1, A, Q): ALL SAFE",
+    "Parameter importance for Manning gravity effect: cross_section=-0.676, n=0.482, flow_rate=0.316, alpha=0.024"
+  ],
+  "gravity_effect_manning": {
+    "mean": 5.35634,
+    "std": 1.7840921513195445,
+    "p5": 3.2295,
+    "p95": 8.731499999999999,
+    "range": [
+      2.63,
+      17.41
+    ]
+  },
+  "gravity_effect_parameter_importance": {
+    "n": 0.4825,
+    "alpha": 0.0235,
+    "cross_section": -0.6762,
+    "flow_rate": 0.3159
+  },
+  "escape_robustness": {
+    "all_safe_across_all_samples": true
+  }
+}

@@ -1,0 +1,908 @@
+{
+  "n_values_tested": [
+    0.02,
+    0.025,
+    0.03,
+    0.035,
+    0.04,
+    0.045,
+    0.05,
+    0.055,
+    0.06,
+    0.065,
+    0.07
+  ],
+  "default_n": 0.04,
+  "by_n": {
+    "n=0.020": {
+      "n": 0.02,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 85.6,
+            "s0.01": 270.7,
+            "s0.05": 605.3,
+            "s0.10": 856.0
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3227.75,
+          "mean_min": 987.15,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0534,
+          "manning_vel_m_min": {
+            "s0.001": 85.6,
+            "s0.01": 270.7,
+            "s0.05": 605.3,
+            "s0.10": 856.0
+          },
+          "gravity_effect_vs_R1_pct": 3.5,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.025": {
+      "n": 0.025,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 68.5,
+            "s0.01": 216.6,
+            "s0.05": 484.2,
+            "s0.10": 684.8
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3240.93,
+          "mean_min": 992.94,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0577,
+          "manning_vel_m_min": {
+            "s0.001": 68.5,
+            "s0.01": 216.6,
+            "s0.05": 484.2,
+            "s0.10": 684.8
+          },
+          "gravity_effect_vs_R1_pct": 4.0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.030": {
+      "n": 0.03,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 57.1,
+            "s0.01": 180.5,
+            "s0.05": 403.5,
+            "s0.10": 570.7
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3248.81,
+          "mean_min": 998.71,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0602,
+          "manning_vel_m_min": {
+            "s0.001": 57.1,
+            "s0.01": 180.5,
+            "s0.05": 403.5,
+            "s0.10": 570.7
+          },
+          "gravity_effect_vs_R1_pct": 4.2,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.035": {
+      "n": 0.035,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 48.9,
+            "s0.01": 154.7,
+            "s0.05": 345.9,
+            "s0.10": 489.2
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3256.18,
+          "mean_min": 1004.49,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0626,
+          "manning_vel_m_min": {
+            "s0.001": 48.9,
+            "s0.01": 154.7,
+            "s0.05": 345.9,
+            "s0.10": 489.2
+          },
+          "gravity_effect_vs_R1_pct": 4.4,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.040": {
+      "n": 0.04,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 42.8,
+            "s0.01": 135.4,
+            "s0.05": 302.7,
+            "s0.10": 428.0
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3263.55,
+          "mean_min": 1010.26,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.065,
+          "manning_vel_m_min": {
+            "s0.001": 42.8,
+            "s0.01": 135.4,
+            "s0.05": 302.7,
+            "s0.10": 428.0
+          },
+          "gravity_effect_vs_R1_pct": 4.7,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.045": {
+      "n": 0.045,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 38.0,
+            "s0.01": 120.3,
+            "s0.05": 269.0,
+            "s0.10": 380.5
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3270.92,
+          "mean_min": 1016.02,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0675,
+          "manning_vel_m_min": {
+            "s0.001": 38.0,
+            "s0.01": 120.3,
+            "s0.05": 269.0,
+            "s0.10": 380.5
+          },
+          "gravity_effect_vs_R1_pct": 4.9,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.050": {
+      "n": 0.05,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 34.2,
+            "s0.01": 108.3,
+            "s0.05": 242.1,
+            "s0.10": 342.4
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3278.29,
+          "mean_min": 1021.79,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0699,
+          "manning_vel_m_min": {
+            "s0.001": 34.2,
+            "s0.01": 108.3,
+            "s0.05": 242.1,
+            "s0.10": 342.4
+          },
+          "gravity_effect_vs_R1_pct": 5.2,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.055": {
+      "n": 0.055,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 31.1,
+            "s0.01": 98.4,
+            "s0.05": 220.1,
+            "s0.10": 311.3
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3285.66,
+          "mean_min": 1027.55,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0723,
+          "manning_vel_m_min": {
+            "s0.001": 31.1,
+            "s0.01": 98.4,
+            "s0.05": 220.1,
+            "s0.10": 311.3
+          },
+          "gravity_effect_vs_R1_pct": 5.4,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.060": {
+      "n": 0.06,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 28.5,
+            "s0.01": 90.2,
+            "s0.05": 201.8,
+            "s0.10": 285.3
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3293.03,
+          "mean_min": 1033.3,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0747,
+          "manning_vel_m_min": {
+            "s0.001": 28.5,
+            "s0.01": 90.2,
+            "s0.05": 201.8,
+            "s0.10": 285.3
+          },
+          "gravity_effect_vs_R1_pct": 5.6,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.065": {
+      "n": 0.065,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 26.3,
+            "s0.01": 83.3,
+            "s0.05": 186.2,
+            "s0.10": 263.4
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3300.4,
+          "mean_min": 1039.04,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0771,
+          "manning_vel_m_min": {
+            "s0.001": 26.3,
+            "s0.01": 83.3,
+            "s0.05": 186.2,
+            "s0.10": 263.4
+          },
+          "gravity_effect_vs_R1_pct": 5.9,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "n=0.070": {
+      "n": 0.07,
+      "mines": {
+        "mine1": {
+          "max_min": 3117.51,
+          "mean_min": 1184.86,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0,
+          "manning_vel_m_min": {
+            "s0.001": 24.5,
+            "s0.01": 77.3,
+            "s0.05": 172.9,
+            "s0.10": 244.6
+          },
+          "gravity_effect_vs_R1_pct": 0,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 14.85,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 11.23,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 16.94,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        },
+        "mine2": {
+          "max_min": 3307.77,
+          "mean_min": 1044.74,
+          "nodes_reached": 663,
+          "vs_R1_max_ratio": 1.0795,
+          "manning_vel_m_min": {
+            "s0.001": 24.5,
+            "s0.01": 77.3,
+            "s0.05": 172.9,
+            "s0.10": 244.6
+          },
+          "gravity_effect_vs_R1_pct": 6.1,
+          "escape": {
+            "all_safe": true,
+            "workers": [
+              {
+                "worker": 1,
+                "safe": true,
+                "escape_time_min": 11.26,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 2,
+                "safe": true,
+                "escape_time_min": 16.97,
+                "exit_node": "P0393"
+              },
+              {
+                "worker": 3,
+                "safe": true,
+                "escape_time_min": 14.58,
+                "exit_node": "P0393"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "n_range": [
+      0.02,
+      0.07
+    ],
+    "m1_max_range": [
+      3117.51,
+      3117.51
+    ],
+    "m2_max_range": [
+      3227.75,
+      3307.77
+    ],
+    "gravity_effect_range": [
+      3.5,
+      6.1
+    ],
+    "m1_max_cv_pct": 0.0,
+    "m2_max_cv_pct": 0.7,
+    "gravity_effect_cv_pct": 16.1,
+    "escape_robust_across_n": true,
+    "default_n": 0.04,
+    "default_at_n040": {
+      "m1_max": 3117.51,
+      "m2_max": 3263.55,
+      "gravity_effect_pct": 4.7
+    },
+    "key_finding": "Manning n variation over [0.020, 0.070] changes M1 max time from 3117.5 to 3117.5 min (CV=0.0%), M2 max time from 3227.8 to 3307.8 min (CV=0.7%), and gravity effect from 3.5% to 6.1%. Escape feasibility is robust across all n values tested."
+  },
+  "baselines": {
+    "1": {
+      "R1_max": 3117.51,
+      "R1_mean": 1184.86,
+      "R3_max": 3117.51,
+      "R3_mean": 1184.86
+    },
+    "2": {
+      "R1_max": 3064.23,
+      "R1_mean": 1131.99,
+      "R3_max": 4048.5,
+      "R3_mean": 1354.29
+    }
+  }
+}

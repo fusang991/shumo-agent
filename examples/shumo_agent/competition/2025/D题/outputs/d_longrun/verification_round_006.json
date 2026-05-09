@@ -1,6 +1,6 @@
 {
   "round": 6,
-  "timestamp": "2026-05-02T21:10:02.066333",
+  "timestamp": "2026-05-03T22:51:41.213163",
   "verifications": {
     "Mine1_exits_connected": {
       "passed": true,
@@ -34,53 +34,45 @@
       "passed": true,
       "detail": "Min time node: P0358 = 25.83"
     },
-    "Q2_Mine1_Worker1_file": {
+    "Q2_Mine1_file_exists": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-1_worker1.xlsx"
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-1_output.xlsx"
     },
-    "Q2_Mine1_Worker1_has_exit": {
+    "Q2_Mine1_\u5de5\u4eba1\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": ""
+      "detail": "Sheet: \u5de5\u4eba1\u9003\u751f\u8def\u5f84"
     },
-    "Q2_Mine1_Worker2_file": {
+    "Q2_Mine1_\u5de5\u4eba2\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-1_worker2.xlsx"
+      "detail": "Sheet: \u5de5\u4eba2\u9003\u751f\u8def\u5f84"
     },
-    "Q2_Mine1_Worker2_has_exit": {
+    "Q2_Mine1_\u5de5\u4eba3\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": ""
+      "detail": "Sheet: \u5de5\u4eba3\u9003\u751f\u8def\u5f84"
     },
-    "Q2_Mine1_Worker3_file": {
+    "Q2_Mine1_all_workers_filled": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-1_worker3.xlsx"
+      "detail": "All 3 workers must have escape path data"
     },
-    "Q2_Mine1_Worker3_has_exit": {
+    "Q2_Mine2_file_exists": {
       "passed": true,
-      "detail": ""
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-2_output.xlsx"
     },
-    "Q2_Mine2_Worker1_file": {
+    "Q2_Mine2_\u5de5\u4eba1\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-2_worker1.xlsx"
+      "detail": "Sheet: \u5de5\u4eba1\u9003\u751f\u8def\u5f84"
     },
-    "Q2_Mine2_Worker1_has_exit": {
+    "Q2_Mine2_\u5de5\u4eba2\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": ""
+      "detail": "Sheet: \u5de5\u4eba2\u9003\u751f\u8def\u5f84"
     },
-    "Q2_Mine2_Worker2_file": {
+    "Q2_Mine2_\u5de5\u4eba3\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-2_worker2.xlsx"
+      "detail": "Sheet: \u5de5\u4eba3\u9003\u751f\u8def\u5f84"
     },
-    "Q2_Mine2_Worker2_has_exit": {
+    "Q2_Mine2_all_workers_filled": {
       "passed": true,
-      "detail": ""
-    },
-    "Q2_Mine2_Worker3_file": {
-      "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-2_worker3.xlsx"
-    },
-    "Q2_Mine2_Worker3_has_exit": {
-      "passed": true,
-      "detail": ""
+      "detail": "All 3 workers must have escape path data"
     },
     "Q3_Mine1_file": {
       "passed": true,
@@ -106,29 +98,53 @@
       "passed": true,
       "detail": "Max time: 4048.50 min"
     },
-    "Q4_Mine1_Worker1_file": {
+    "Q4_Mine1_file_exists": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-1_worker1.xlsx"
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-1_output.xlsx"
     },
-    "Q4_Mine1_Worker2_file": {
+    "Q4_Mine1_\u5de5\u4eba1\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-1_worker2.xlsx"
+      "detail": "Sheet: \u5de5\u4eba1\u9003\u751f\u8def\u5f84"
     },
-    "Q4_Mine1_Worker3_file": {
+    "Q4_Mine1_\u5de5\u4eba2\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-1_worker3.xlsx"
+      "detail": "Sheet: \u5de5\u4eba2\u9003\u751f\u8def\u5f84"
     },
-    "Q4_Mine2_Worker1_file": {
+    "Q4_Mine1_\u5de5\u4eba3\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-2_worker1.xlsx"
+      "detail": "Sheet: \u5de5\u4eba3\u9003\u751f\u8def\u5f84"
     },
-    "Q4_Mine2_Worker2_file": {
+    "Q4_Mine2_file_exists": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-2_worker2.xlsx"
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-2_output.xlsx"
     },
-    "Q4_Mine2_Worker3_file": {
+    "Q4_Mine2_\u5de5\u4eba1\u9003\u751f\u8def\u5f84_has_exit": {
       "passed": true,
-      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-2_worker3.xlsx"
+      "detail": "Sheet: \u5de5\u4eba1\u9003\u751f\u8def\u5f84"
+    },
+    "Q4_Mine2_\u5de5\u4eba2\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba2\u9003\u751f\u8def\u5f84"
+    },
+    "Q4_Mine2_\u5de5\u4eba3\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba3\u9003\u751f\u8def\u5f84"
+    },
+    "Q2_M1_xlsx_format_compliant": {
+      "passed": true,
+      "detail": "Sheets OK: True, All filled: True"
+    },
+    "Q2_M2_xlsx_format_compliant": {
+      "passed": true,
+      "detail": "Sheets OK: True, All filled: True"
+    },
+    "Q4_M1_xlsx_format_compliant": {
+      "passed": true,
+      "detail": "Sheets OK: True, All filled: True"
+    },
+    "Q4_M2_xlsx_format_compliant": {
+      "passed": true,
+      "detail": "Sheets OK: True, All filled: True"
     },
     "R2_Mine1_upper_bound": {
       "passed": true,
@@ -237,12 +253,24 @@
     "Escape_Mine2_W3_safe": {
       "passed": true,
       "detail": "Escape=3.61min, Water=25.83min"
+    },
+    "Manning_n_escape_robust_across_all_n": {
+      "passed": true,
+      "detail": "n\u2208[0.02,0.07], robust=True"
+    },
+    "Manning_n_M2_low_sensitivity": {
+      "passed": true,
+      "detail": "M2 max time CV over n range: 0.7%"
+    },
+    "Manning_n_gravity_effect_range_documented": {
+      "passed": true,
+      "detail": "Gravity effect range: [3.5%, 6.1%]"
     }
   },
   "summary": {
-    "passed": 59,
+    "passed": 66,
     "failed": 0,
-    "total": 59
+    "total": 66
   },
   "q1_mine_times": {
     "mine1": {

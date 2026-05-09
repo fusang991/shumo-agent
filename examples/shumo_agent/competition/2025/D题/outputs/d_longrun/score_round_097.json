@@ -1,0 +1,31 @@
+{
+  "round": 97,
+  "round_type": "modeling",
+  "block": 37,
+  "block_type": "final",
+  "previous_block": 36,
+  "next_block": 38,
+  "verification": {
+    "passed": 82,
+    "failed": 0,
+    "total": 82,
+    "last_verification": "round_097"
+  },
+  "model_status": {
+    "q1": "frozen (R1 M1 / R3 M2)",
+    "q2": "frozen (Time-dependent Dijkstra)",
+    "q3": "frozen (R1 M1 / R3 M2)",
+    "q4": "frozen (Time-dependent Dijkstra)"
+  },
+  "block_complete": true,
+  "block_rounds": [
+    "Round 94: Gas dispersion quantitative model — 7 ventilation speed scenarios (0.1-10 m/s), A22 upgraded from qualitative to quantitative, verification 78→82",
+    "Round 95: 5-round checkpoint — adversarial judge CONTINUE, 10-round route review no drift, scoreboard JSON corruption fixed",
+    "Round 96: Combined worst-case analysis — cascade water directionality + gas propagation (0.1-10 m/s), all workers safe, gas risk independent of water model",
+    "Round 97: Block 37 summary — block_037_summary.md generated, MODEL_SELECTION.md updated, scoreboard finalized"
+  ],
+  "blocking_issues": [],
+  "gate_passed": true,
+  "summary": "Block 37 complete. 4 modeling rounds (R94-R97). Gas dispersion model closes A22 toxic gas limitation. Combined worst-case analysis confirms no new failure modes. All 4 questions remain frozen. Verification 82/82. Next block: Block 38 (Paper Optimization) for gas model paper integration.",
+  "timestamp": "2026-05-04T21:00:00"
+}

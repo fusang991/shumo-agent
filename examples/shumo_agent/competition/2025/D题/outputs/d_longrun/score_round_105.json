@@ -1,0 +1,33 @@
+{
+  "round": 105,
+  "block": 41,
+  "round_type": "modeling",
+  "checkpoint_type": "5_round",
+  "last_checkpoint": 100,
+  "verification": {
+    "passed": 82,
+    "failed": 0,
+    "total": 82,
+    "last_full_run": "round_105"
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "adversarial_judge_verdict": "continue",
+  "model_status": {
+    "q1": "frozen",
+    "q2": "frozen",
+    "q3": "frozen",
+    "q4": "frozen"
+  },
+  "champion_models": {
+    "q1": "R1(M1)/R3(M2)",
+    "q2": "TimeDependentDijkstra",
+    "q3": "R1(M1)/R3(M2)",
+    "q4": "TimeDependentDijkstra"
+  },
+  "verification_types": 15,
+  "challenger_models": ["Manning", "R2", "cascade", "gas_dispersion", "PSA"],
+  "risks_closed": 6,
+  "remaining_risks": ["gas_ventilation_assumed", "empty_template_no_ground_truth", "model_structure_uncertainty_19pct"],
+  "next_recommended_action": "Block 42 paper optimization (R108). Focus: PSA prose refinement, LaTeX final compile."
+}

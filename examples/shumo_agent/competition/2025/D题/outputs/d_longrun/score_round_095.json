@@ -1,0 +1,33 @@
+{
+  "round": 95,
+  "round_type": "modeling",
+  "block": 37,
+  "checkpoint_type": "5_round",
+  "previous_checkpoint_round": 90,
+  "previous_checkpoint_verdict": "CONTINUE",
+  "current_verdict": "CONTINUE",
+  "verification": {
+    "passed": 82,
+    "failed": 0,
+    "total": 82,
+    "last_verification": "round_095"
+  },
+  "model_status": {
+    "q1": "frozen (R1 M1 / R3 M2)",
+    "q2": "frozen (Time-dependent Dijkstra)",
+    "q3": "frozen (R1 M1 / R3 M2)",
+    "q4": "frozen (Time-dependent Dijkstra)"
+  },
+  "changes_since_last_checkpoint": [
+    "Round 91: Narrative rationale (Q1-Q4: core difficulty, key insight, model naturalness, verification chain)",
+    "Round 92: Block 35 summary",
+    "Round 93: Paper optimization (Block 36): directionality constraint into §7.2 item 7, §7.3 backslash fix",
+    "Round 94: Gas dispersion quantitative model (gas_dispersion_model.py): 7 scenarios, A22 upgraded from qualitative to quantitative",
+    "Round 95: 5-round checkpoint. Verification 78→82 (+4 gas checks). All 4 questions remain frozen."
+  ],
+  "blocking_issues": [],
+  "gate_passed": true,
+  "judge_report": "judge_round_095.md",
+  "summary": "5-round checkpoint at Round 95. Gas dispersion model built (7 scenarios, 0.1-10 m/s + water-coupled). All workers safe across ALL scenarios. A22 toxic gas limitation upgraded from qualitative to quantitative. Verification 82/82. All 4 questions remain frozen. No blocking issues. Verdict: CONTINUE.",
+  "timestamp": "2026-05-04T20:00:00"
+}

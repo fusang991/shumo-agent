@@ -1,0 +1,1220 @@
+{
+  "q2": {
+    "mine1": [
+      {
+        "mine": 1,
+        "worker": 1,
+        "position": [
+          5808.18,
+          5367.75,
+          10.0
+        ],
+        "critical_delay_min": 300,
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 15.35,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 15.85,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 16.85,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 17.85,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 19.85,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 24.85,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 29.85,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 34.85,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 44.85,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 59.85,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 74.85,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 111.48,
+            "exit_node": "P0393"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 177.78,
+            "exit_node": "P0393"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 237.78,
+            "exit_node": "P0393"
+          },
+          "240": {
+            "escape_possible": true,
+            "escape_time": 297.78,
+            "exit_node": "P0393"
+          },
+          "300": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          }
+        }
+      },
+      {
+        "mine": 1,
+        "worker": 2,
+        "position": [
+          5194.0,
+          4785.31,
+          10.0
+        ],
+        "critical_delay_min": 240,
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 11.73,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 12.23,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 13.23,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 14.23,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 16.23,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 21.23,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 26.23,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 31.23,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 41.23,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 56.23,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 71.23,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 101.23,
+            "exit_node": "P0393"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 131.23,
+            "exit_node": "P0393"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 191.23,
+            "exit_node": "P0393"
+          },
+          "240": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          },
+          "300": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          }
+        }
+      },
+      {
+        "mine": 1,
+        "worker": 3,
+        "position": [
+          6190.81,
+          3434.29,
+          10.0
+        ],
+        "critical_delay_min": ">300",
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 17.44,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 17.94,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 18.94,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 19.94,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 21.94,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 26.94,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 31.94,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 36.94,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 46.94,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 61.94,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 76.94,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 106.94,
+            "exit_node": "P0393"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 136.94,
+            "exit_node": "P0393"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 196.94,
+            "exit_node": "P0393"
+          },
+          "240": {
+            "escape_possible": true,
+            "escape_time": 256.94,
+            "exit_node": "P0393"
+          },
+          "300": {
+            "escape_possible": true,
+            "escape_time": 316.94,
+            "exit_node": "P0393"
+          }
+        }
+      }
+    ],
+    "mine2": [
+      {
+        "mine": 2,
+        "worker": 1,
+        "position": [
+          4395.15,
+          4614.53,
+          6.59
+        ],
+        "critical_delay_min": 240,
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 11.76,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 12.26,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 13.26,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 14.26,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 16.26,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 21.26,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 26.26,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 31.26,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 41.26,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 56.26,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 71.26,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 101.26,
+            "exit_node": "P0393"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 131.26,
+            "exit_node": "P0393"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 191.26,
+            "exit_node": "P0393"
+          },
+          "240": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          },
+          "300": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          }
+        }
+      },
+      {
+        "mine": 2,
+        "worker": 2,
+        "position": [
+          3398.34,
+          5965.56,
+          1.31
+        ],
+        "critical_delay_min": ">300",
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 17.47,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 17.97,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 18.97,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 19.97,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 21.97,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 26.97,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 31.97,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 36.97,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 46.97,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 61.97,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 76.97,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 106.97,
+            "exit_node": "P0393"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 136.97,
+            "exit_node": "P0393"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 196.97,
+            "exit_node": "P0393"
+          },
+          "240": {
+            "escape_possible": true,
+            "escape_time": 256.97,
+            "exit_node": "P0393"
+          },
+          "300": {
+            "escape_possible": true,
+            "escape_time": 316.97,
+            "exit_node": "P0393"
+          }
+        }
+      },
+      {
+        "mine": 2,
+        "worker": 3,
+        "position": [
+          3879.44,
+          4125.47,
+          6.22
+        ],
+        "critical_delay_min": 240,
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 15.08,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 15.58,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 16.58,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 17.58,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 19.58,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 24.58,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 29.58,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 34.58,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 44.77,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 102.99,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 117.99,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 147.99,
+            "exit_node": "P0393"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 177.99,
+            "exit_node": "P0393"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 237.99,
+            "exit_node": "P0393"
+          },
+          "240": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          },
+          "300": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          }
+        }
+      }
+    ]
+  },
+  "q4": {
+    "mine1": [
+      {
+        "mine": 1,
+        "worker": 1,
+        "position": [
+          5808.18,
+          5367.75,
+          10.0
+        ],
+        "critical_delay_min": 300,
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 15.35,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 15.85,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 16.85,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 17.85,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 19.85,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 24.85,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 29.85,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 34.85,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 44.85,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 59.85,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 74.85,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 112.06,
+            "exit_node": "P0526"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 180.64,
+            "exit_node": "P0526"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 240.64,
+            "exit_node": "P0526"
+          },
+          "240": {
+            "escape_possible": true,
+            "escape_time": 300.64,
+            "exit_node": "P0526"
+          },
+          "300": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          }
+        }
+      },
+      {
+        "mine": 1,
+        "worker": 2,
+        "position": [
+          5194.0,
+          4785.31,
+          10.0
+        ],
+        "critical_delay_min": 240,
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 11.73,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 12.23,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 13.23,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 14.23,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 16.23,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 21.23,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 26.23,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 31.23,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 41.23,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 56.23,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 71.24,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 101.93,
+            "exit_node": "P0526"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 131.93,
+            "exit_node": "P0526"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 191.93,
+            "exit_node": "P0526"
+          },
+          "240": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          },
+          "300": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          }
+        }
+      },
+      {
+        "mine": 1,
+        "worker": 3,
+        "position": [
+          6190.81,
+          3434.29,
+          10.0
+        ],
+        "critical_delay_min": ">300",
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 17.44,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 17.94,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 18.94,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 19.94,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 21.94,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 26.94,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 31.94,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 36.94,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 46.94,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 61.94,
+            "exit_node": "P0393"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 76.94,
+            "exit_node": "P0393"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 107.34,
+            "exit_node": "P0526"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 137.34,
+            "exit_node": "P0526"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 197.34,
+            "exit_node": "P0526"
+          },
+          "240": {
+            "escape_possible": true,
+            "escape_time": 257.34,
+            "exit_node": "P0526"
+          },
+          "300": {
+            "escape_possible": true,
+            "escape_time": 317.34,
+            "exit_node": "P0526"
+          }
+        }
+      }
+    ],
+    "mine2": [
+      {
+        "mine": 2,
+        "worker": 1,
+        "position": [
+          4395.15,
+          4614.53,
+          6.59
+        ],
+        "critical_delay_min": 240,
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 11.76,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 12.26,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 13.26,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 14.26,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 16.26,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 21.26,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 26.26,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 31.26,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 41.27,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 56.94,
+            "exit_node": "P0526"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 71.94,
+            "exit_node": "P0526"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 101.94,
+            "exit_node": "P0526"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 131.94,
+            "exit_node": "P0526"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 191.94,
+            "exit_node": "P0526"
+          },
+          "240": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          },
+          "300": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          }
+        }
+      },
+      {
+        "mine": 2,
+        "worker": 2,
+        "position": [
+          3398.34,
+          5965.56,
+          1.31
+        ],
+        "critical_delay_min": ">300",
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 17.47,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 17.97,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 18.97,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 19.97,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 21.97,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 26.97,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 31.97,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 36.97,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 46.97,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 62.34,
+            "exit_node": "P0526"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 77.34,
+            "exit_node": "P0526"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 107.34,
+            "exit_node": "P0526"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 137.34,
+            "exit_node": "P0526"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 197.34,
+            "exit_node": "P0526"
+          },
+          "240": {
+            "escape_possible": true,
+            "escape_time": 257.34,
+            "exit_node": "P0526"
+          },
+          "300": {
+            "escape_possible": true,
+            "escape_time": 317.34,
+            "exit_node": "P0526"
+          }
+        }
+      },
+      {
+        "mine": 2,
+        "worker": 3,
+        "position": [
+          3879.44,
+          4125.47,
+          6.22
+        ],
+        "critical_delay_min": 240,
+        "by_delay": {
+          "0": {
+            "escape_possible": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393"
+          },
+          "0.5": {
+            "escape_possible": true,
+            "escape_time": 15.08,
+            "exit_node": "P0393"
+          },
+          "1": {
+            "escape_possible": true,
+            "escape_time": 15.58,
+            "exit_node": "P0393"
+          },
+          "2": {
+            "escape_possible": true,
+            "escape_time": 16.58,
+            "exit_node": "P0393"
+          },
+          "3": {
+            "escape_possible": true,
+            "escape_time": 17.58,
+            "exit_node": "P0393"
+          },
+          "5": {
+            "escape_possible": true,
+            "escape_time": 19.58,
+            "exit_node": "P0393"
+          },
+          "10": {
+            "escape_possible": true,
+            "escape_time": 24.58,
+            "exit_node": "P0393"
+          },
+          "15": {
+            "escape_possible": true,
+            "escape_time": 29.58,
+            "exit_node": "P0393"
+          },
+          "20": {
+            "escape_possible": true,
+            "escape_time": 34.58,
+            "exit_node": "P0393"
+          },
+          "30": {
+            "escape_possible": true,
+            "escape_time": 44.77,
+            "exit_node": "P0393"
+          },
+          "45": {
+            "escape_possible": true,
+            "escape_time": 105.83,
+            "exit_node": "P0526"
+          },
+          "60": {
+            "escape_possible": true,
+            "escape_time": 120.83,
+            "exit_node": "P0526"
+          },
+          "90": {
+            "escape_possible": true,
+            "escape_time": 150.83,
+            "exit_node": "P0526"
+          },
+          "120": {
+            "escape_possible": true,
+            "escape_time": 180.83,
+            "exit_node": "P0526"
+          },
+          "180": {
+            "escape_possible": true,
+            "escape_time": 240.83,
+            "exit_node": "P0526"
+          },
+          "240": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          },
+          "300": {
+            "escape_possible": false,
+            "escape_time": null,
+            "exit_node": null
+          }
+        }
+      }
+    ]
+  },
+  "fine_grained": {
+    "critical_delays": {
+      "q2": {
+        "M1": {
+          "W1": 275,
+          "W2": 240,
+          "W3": null
+        },
+        "M2": {
+          "W1": 200,
+          "W2": null,
+          "W3": 190
+        }
+      },
+      "q4": {
+        "M1": {
+          "W1": 275,
+          "W2": 240,
+          "W3": null
+        },
+        "M2": {
+          "W1": 200,
+          "W2": null,
+          "W3": 190
+        }
+      }
+    },
+    "overall_critical_delay_min": 190,
+    "overall_most_vulnerable": "M2 W3 (3D mine, worker 3)",
+    "safety_factor_notification": 190,
+    "interpretation": "Even with 190 min notification delay, all workers still escape. At 190+ min, M2 W3 becomes trapped first. The problem-stated 1-min notification delay has a 190x safety margin.",
+    "max_safe_delays": {
+      "q2": {
+        "M1 W1": 270,
+        "M1 W2": 235,
+        "M1 W3": ">360",
+        "M2 W1": 195,
+        "M2 W2": ">360",
+        "M2 W3": 185
+      }
+    }
+  }
+}

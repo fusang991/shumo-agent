@@ -1,0 +1,394 @@
+{
+  "q2": {
+    "mine1": {
+      "depth_time_stats": {
+        "tunnels_compared": 977,
+        "mean_diff_min": -1.595,
+        "max_diff_min": -0.09,
+        "mean_diff_pct": -0.187
+      },
+      "workers": [
+        {
+          "mine": 1,
+          "worker": 1,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        },
+        {
+          "mine": 1,
+          "worker": 2,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        },
+        {
+          "mine": 1,
+          "worker": 3,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        }
+      ],
+      "tunnel_examples": {
+        "H0000": {
+          "entry_time": 834.43,
+          "fill_time": 855.03,
+          "t_unsafe_A": 836.49,
+          "t_unsafe_B": 835.85,
+          "diff_B_minus_A": -0.64,
+          "diff_pct": -0.08
+        },
+        "H0001": {
+          "entry_time": 893.13,
+          "fill_time": 953.5,
+          "t_unsafe_A": 899.17,
+          "t_unsafe_B": 897.29,
+          "diff_B_minus_A": -1.87,
+          "diff_pct": -0.21
+        },
+        "H0002": {
+          "entry_time": 621.72,
+          "fill_time": 948.71,
+          "t_unsafe_A": 654.42,
+          "t_unsafe_B": 644.27,
+          "diff_B_minus_A": -10.15,
+          "diff_pct": -1.55
+        },
+        "H0003": {
+          "entry_time": 359.82,
+          "fill_time": 365.81,
+          "t_unsafe_A": 360.42,
+          "t_unsafe_B": 360.23,
+          "diff_B_minus_A": -0.19,
+          "diff_pct": -0.05
+        },
+        "H0004": {
+          "entry_time": 365.81,
+          "fill_time": 400.97,
+          "t_unsafe_A": 369.33,
+          "t_unsafe_B": 368.23,
+          "diff_B_minus_A": -1.09,
+          "diff_pct": -0.3
+        }
+      }
+    },
+    "mine2": {
+      "depth_time_stats": {
+        "tunnels_compared": 977,
+        "mean_diff_min": -1.596,
+        "max_diff_min": -0.09,
+        "mean_diff_pct": -0.203
+      },
+      "workers": [
+        {
+          "mine": 2,
+          "worker": 1,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        },
+        {
+          "mine": 2,
+          "worker": 2,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        },
+        {
+          "mine": 2,
+          "worker": 3,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        }
+      ],
+      "tunnel_examples": {
+        "H0000": {
+          "entry_time": 794.72,
+          "fill_time": 815.31,
+          "t_unsafe_A": 796.78,
+          "t_unsafe_B": 796.14,
+          "diff_B_minus_A": -0.64,
+          "diff_pct": -0.08
+        },
+        "H0001": {
+          "entry_time": 1085.51,
+          "fill_time": 1145.88,
+          "t_unsafe_A": 1091.55,
+          "t_unsafe_B": 1089.67,
+          "diff_B_minus_A": -1.87,
+          "diff_pct": -0.17
+        },
+        "H0002": {
+          "entry_time": 758.53,
+          "fill_time": 1085.51,
+          "t_unsafe_A": 791.23,
+          "t_unsafe_B": 781.08,
+          "diff_B_minus_A": -10.15,
+          "diff_pct": -1.28
+        },
+        "H0003": {
+          "entry_time": 357.44,
+          "fill_time": 363.52,
+          "t_unsafe_A": 358.05,
+          "t_unsafe_B": 357.86,
+          "diff_B_minus_A": -0.19,
+          "diff_pct": -0.05
+        },
+        "H0004": {
+          "entry_time": 357.44,
+          "fill_time": 392.62,
+          "t_unsafe_A": 360.96,
+          "t_unsafe_B": 359.87,
+          "diff_B_minus_A": -1.09,
+          "diff_pct": -0.3
+        }
+      }
+    }
+  },
+  "q4": {
+    "mine1": {
+      "depth_time_stats": {
+        "tunnels_compared": 977,
+        "mean_diff_min": -1.595,
+        "max_diff_min": -0.09,
+        "mean_diff_pct": -0.22
+      },
+      "workers": [
+        {
+          "mine": 1,
+          "worker": 1,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        },
+        {
+          "mine": 1,
+          "worker": 2,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        },
+        {
+          "mine": 1,
+          "worker": 3,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        }
+      ],
+      "tunnel_examples": {
+        "H0000": {
+          "entry_time": 834.43,
+          "fill_time": 855.03,
+          "t_unsafe_A": 836.49,
+          "t_unsafe_B": 835.85,
+          "diff_B_minus_A": -0.64,
+          "diff_pct": -0.08
+        },
+        "H0001": {
+          "entry_time": 893.13,
+          "fill_time": 953.5,
+          "t_unsafe_A": 899.17,
+          "t_unsafe_B": 897.29,
+          "diff_B_minus_A": -1.87,
+          "diff_pct": -0.21
+        },
+        "H0002": {
+          "entry_time": 621.72,
+          "fill_time": 948.71,
+          "t_unsafe_A": 654.42,
+          "t_unsafe_B": 644.27,
+          "diff_B_minus_A": -10.15,
+          "diff_pct": -1.55
+        },
+        "H0003": {
+          "entry_time": 359.82,
+          "fill_time": 365.81,
+          "t_unsafe_A": 360.42,
+          "t_unsafe_B": 360.23,
+          "diff_B_minus_A": -0.19,
+          "diff_pct": -0.05
+        },
+        "H0004": {
+          "entry_time": 365.81,
+          "fill_time": 400.97,
+          "t_unsafe_A": 369.33,
+          "t_unsafe_B": 368.23,
+          "diff_B_minus_A": -1.09,
+          "diff_pct": -0.3
+        }
+      }
+    },
+    "mine2": {
+      "depth_time_stats": {
+        "tunnels_compared": 977,
+        "mean_diff_min": -1.596,
+        "max_diff_min": -0.09,
+        "mean_diff_pct": -0.25
+      },
+      "workers": [
+        {
+          "mine": 2,
+          "worker": 1,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        },
+        {
+          "mine": 2,
+          "worker": 2,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        },
+        {
+          "mine": 2,
+          "worker": 3,
+          "model_A": {
+            "escape_possible": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393"
+          },
+          "model_B": {
+            "escape_possible": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393"
+          },
+          "status": "IDENTICAL"
+        }
+      ],
+      "tunnel_examples": {
+        "H0000": {
+          "entry_time": 794.72,
+          "fill_time": 815.31,
+          "t_unsafe_A": 796.78,
+          "t_unsafe_B": 796.14,
+          "diff_B_minus_A": -0.64,
+          "diff_pct": -0.08
+        },
+        "H0001": {
+          "entry_time": 1085.51,
+          "fill_time": 1145.88,
+          "t_unsafe_A": 1091.55,
+          "t_unsafe_B": 1089.67,
+          "diff_B_minus_A": -1.87,
+          "diff_pct": -0.17
+        },
+        "H0002": {
+          "entry_time": 758.53,
+          "fill_time": 1085.51,
+          "t_unsafe_A": 791.23,
+          "t_unsafe_B": 781.08,
+          "diff_B_minus_A": -10.15,
+          "diff_pct": -1.28
+        },
+        "H0003": {
+          "entry_time": 357.44,
+          "fill_time": 363.52,
+          "t_unsafe_A": 358.05,
+          "t_unsafe_B": 357.86,
+          "diff_B_minus_A": -0.19,
+          "diff_pct": -0.05
+        },
+        "H0004": {
+          "entry_time": 357.44,
+          "fill_time": 392.62,
+          "t_unsafe_A": 360.96,
+          "t_unsafe_B": 359.87,
+          "diff_B_minus_A": -1.09,
+          "diff_pct": -0.3
+        }
+      }
+    }
+  }
+}

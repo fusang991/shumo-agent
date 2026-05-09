@@ -1,0 +1,192 @@
+{
+  "mines": {
+    "mine1": {
+      "exit_nodes": {
+        "1": "P0393",
+        "2": "P0526"
+      },
+      "workers": [
+        {
+          "mine": 1,
+          "worker": 1,
+          "position": [
+            5808.18,
+            5367.75,
+            10.0
+          ],
+          "both_exits": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 14.85
+          },
+          "exit1_blocked": {
+            "safe": true,
+            "exit_node": "P0526",
+            "escape_time_min": 15.42,
+            "time_penalty_min": 0.57
+          },
+          "exit2_blocked": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 14.85,
+            "time_penalty_min": 0.0
+          }
+        },
+        {
+          "mine": 1,
+          "worker": 2,
+          "position": [
+            5194.0,
+            4785.31,
+            10.0
+          ],
+          "both_exits": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 11.23
+          },
+          "exit1_blocked": {
+            "safe": true,
+            "exit_node": "P0526",
+            "escape_time_min": 11.93,
+            "time_penalty_min": 0.7
+          },
+          "exit2_blocked": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 11.23,
+            "time_penalty_min": 0.0
+          }
+        },
+        {
+          "mine": 1,
+          "worker": 3,
+          "position": [
+            6190.81,
+            3434.29,
+            10.0
+          ],
+          "both_exits": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 16.94
+          },
+          "exit1_blocked": {
+            "safe": true,
+            "exit_node": "P0526",
+            "escape_time_min": 17.34,
+            "time_penalty_min": 0.4
+          },
+          "exit2_blocked": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 16.94,
+            "time_penalty_min": 0.0
+          }
+        }
+      ],
+      "all_safe_both": true,
+      "all_safe_exit1_blocked": true,
+      "all_safe_exit2_blocked": true
+    },
+    "mine2": {
+      "exit_nodes": {
+        "1": "P0393",
+        "2": "P0526"
+      },
+      "workers": [
+        {
+          "mine": 2,
+          "worker": 1,
+          "position": [
+            4395.15,
+            4614.53,
+            6.59
+          ],
+          "both_exits": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 11.26
+          },
+          "exit1_blocked": {
+            "safe": true,
+            "exit_node": "P0526",
+            "escape_time_min": 11.94,
+            "time_penalty_min": 0.68
+          },
+          "exit2_blocked": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 11.26,
+            "time_penalty_min": 0.0
+          }
+        },
+        {
+          "mine": 2,
+          "worker": 2,
+          "position": [
+            3398.34,
+            5965.56,
+            1.31
+          ],
+          "both_exits": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 16.97
+          },
+          "exit1_blocked": {
+            "safe": true,
+            "exit_node": "P0526",
+            "escape_time_min": 17.34,
+            "time_penalty_min": 0.37
+          },
+          "exit2_blocked": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 16.97,
+            "time_penalty_min": 0.0
+          }
+        },
+        {
+          "mine": 2,
+          "worker": 3,
+          "position": [
+            3879.44,
+            4125.47,
+            6.22
+          ],
+          "both_exits": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 14.58
+          },
+          "exit1_blocked": {
+            "safe": true,
+            "exit_node": "P0526",
+            "escape_time_min": 15.25,
+            "time_penalty_min": 0.68
+          },
+          "exit2_blocked": {
+            "safe": true,
+            "exit_node": "P0393",
+            "escape_time_min": 14.58,
+            "time_penalty_min": 0.0
+          }
+        }
+      ],
+      "all_safe_both": true,
+      "all_safe_exit1_blocked": true,
+      "all_safe_exit2_blocked": true
+    }
+  },
+  "summary": {
+    "both_exits_all_safe": true,
+    "exit1_blocked_all_safe": true,
+    "exit2_blocked_all_safe": true,
+    "max_penalty_exit1_blocked_min": 0.7,
+    "worst_worker_exit1_blocked": "M1 W2",
+    "max_penalty_exit2_blocked_min": 0,
+    "worst_worker_exit2_blocked": null,
+    "conclusion": "All 6 workers can safely evacuate via Exit 2 if Exit 1 is blocked; All 6 workers can safely evacuate via Exit 1 if Exit 2 is blocked; Max time penalty from exit blocking: Exit1 blocked=0.70min (M1 W2), Exit2 blocked=0.00min (None)"
+  }
+}

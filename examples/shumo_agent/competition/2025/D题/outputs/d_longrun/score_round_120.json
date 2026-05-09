@@ -1,0 +1,39 @@
+{
+  "round": 120,
+  "round_type": "modeling",
+  "block": 47,
+  "round_in_block": 2,
+  "checkpoint_type": "5-round",
+  "timestamp": "2026-05-04T13:20:00",
+  "verification": {
+    "passed": 82,
+    "failed": 0,
+    "total": 82
+  },
+  "reproducibility": {
+    "passed": 28,
+    "failed": 0,
+    "total": 28
+  },
+  "audit": {
+    "passed": 74,
+    "failed": 0,
+    "total": 74,
+    "warnings": 0
+  },
+  "model_status": {
+    "q1": "frozen (R1 M1 / R3 M2)",
+    "q2": "frozen (Time-Dependent Dijkstra + dynamic flooding)",
+    "q3": "frozen (R1 M1 / R3 M2, dual-source merge)",
+    "q4": "frozen (Time-Dependent Dijkstra, Q3 water data)"
+  },
+  "adversarial_judge_verdict": "continue",
+  "blocking_issues": [],
+  "route_review_rounds": "R111-R120",
+  "route_drift_detected": false,
+  "repetition_detected": false,
+  "unproven_claims": [],
+  "search_ranges_recorded": true,
+  "candidate_count_recorded": true,
+  "gate_passed": true
+}

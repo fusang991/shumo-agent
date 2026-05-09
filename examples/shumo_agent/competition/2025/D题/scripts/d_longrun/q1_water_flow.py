@@ -254,11 +254,7 @@ if __name__ == '__main__':
     # Test all models on both mines
     from data_reader import load_mine
 
-    # Q1 source locations from problem statement
-    sources = {
-        1: 'P####',  # Will need to find nearest node to A1 (5349.03, 4931.90, 10.00)
-        2: 'P####',  # Will need to find nearest node to A2 (4143.12, 4376.28, 6.33)
-    }
+    # Q1 source coordinates (auto-matched to nearest graph node below)
 
     for mid in [1, 2]:
         nodes, edges = load_mine(mid)

@@ -1,0 +1,996 @@
+{
+  "method": "Pedestrian flow theory (Fruin)",
+  "tunnel_width_m": 4.0,
+  "side_by_side_capacity": 4,
+  "mines": {
+    "mine1": {
+      "worker_paths": {
+        "w1": {
+          "total_time_min": 14.8464,
+          "path_length_m": 3563.1,
+          "exit_node": "P0393",
+          "n_edges": 41,
+          "n_nodes": 42
+        },
+        "w2": {
+          "total_time_min": 11.234,
+          "path_length_m": 2696.2,
+          "exit_node": "P0393",
+          "n_edges": 29,
+          "n_nodes": 30
+        },
+        "w3": {
+          "total_time_min": 16.9386,
+          "path_length_m": 4065.3,
+          "exit_node": "P0393",
+          "n_edges": 39,
+          "n_nodes": 40
+        }
+      },
+      "shared_edge_analysis": {
+        "H0160": {
+          "workers": [
+            2,
+            1
+          ],
+          "entry_times_min": [
+            2.8835,
+            6.4959
+          ],
+          "entry_gaps_min": [
+            3.6124
+          ],
+          "min_gap_min": 3.6124,
+          "traversal_time_min": 0.1143,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0901": {
+          "workers": [
+            2,
+            1
+          ],
+          "entry_times_min": [
+            2.9978,
+            6.6103
+          ],
+          "entry_gaps_min": [
+            3.6125
+          ],
+          "min_gap_min": 3.6125,
+          "traversal_time_min": 0.2108,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0899": {
+          "workers": [
+            2,
+            1
+          ],
+          "entry_times_min": [
+            3.2086,
+            6.821
+          ],
+          "entry_gaps_min": [
+            3.6124
+          ],
+          "min_gap_min": 3.6124,
+          "traversal_time_min": 0.2031,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0155": {
+          "workers": [
+            2,
+            1
+          ],
+          "entry_times_min": [
+            3.4117,
+            7.0241
+          ],
+          "entry_gaps_min": [
+            3.6124
+          ],
+          "min_gap_min": 3.6124,
+          "traversal_time_min": 0.1024,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0135": {
+          "workers": [
+            2,
+            1
+          ],
+          "entry_times_min": [
+            3.5141,
+            7.1265
+          ],
+          "entry_gaps_min": [
+            3.6124
+          ],
+          "min_gap_min": 3.6124,
+          "traversal_time_min": 1.2596,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0134": {
+          "workers": [
+            2,
+            1
+          ],
+          "entry_times_min": [
+            4.7737,
+            8.3861
+          ],
+          "entry_gaps_min": [
+            3.6124
+          ],
+          "min_gap_min": 3.6124,
+          "traversal_time_min": 1.2514,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0138": {
+          "workers": [
+            2,
+            1,
+            3
+          ],
+          "entry_times_min": [
+            6.0251,
+            9.6375,
+            11.7297
+          ],
+          "entry_gaps_min": [
+            3.6124,
+            2.0922
+          ],
+          "min_gap_min": 2.0922,
+          "traversal_time_min": 1.248,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0652": {
+          "workers": [
+            2,
+            1,
+            3
+          ],
+          "entry_times_min": [
+            7.2731,
+            10.8855,
+            12.9777
+          ],
+          "entry_gaps_min": [
+            3.6124,
+            2.0922
+          ],
+          "min_gap_min": 2.0922,
+          "traversal_time_min": 0.4171,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0649": {
+          "workers": [
+            2,
+            1,
+            3
+          ],
+          "entry_times_min": [
+            7.6902,
+            11.3026,
+            13.3949
+          ],
+          "entry_gaps_min": [
+            3.6124,
+            2.0923
+          ],
+          "min_gap_min": 2.0923,
+          "traversal_time_min": 1.2522,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0646": {
+          "workers": [
+            2,
+            1,
+            3
+          ],
+          "entry_times_min": [
+            8.9424,
+            12.5548,
+            14.647
+          ],
+          "entry_gaps_min": [
+            3.6124,
+            2.0922
+          ],
+          "min_gap_min": 2.0922,
+          "traversal_time_min": 1.0407,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0454": {
+          "workers": [
+            2,
+            1,
+            3
+          ],
+          "entry_times_min": [
+            9.9831,
+            13.5955,
+            15.6877
+          ],
+          "entry_gaps_min": [
+            3.6124,
+            2.0922
+          ],
+          "min_gap_min": 2.0922,
+          "traversal_time_min": 0.8317,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0452": {
+          "workers": [
+            2,
+            1,
+            3
+          ],
+          "entry_times_min": [
+            10.8148,
+            14.4272,
+            16.5194
+          ],
+          "entry_gaps_min": [
+            3.6124,
+            2.0922
+          ],
+          "min_gap_min": 2.0922,
+          "traversal_time_min": 0.4192,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        }
+      },
+      "exit_portal_queue": {
+        "exit_node": "P0393",
+        "n_workers": 3,
+        "assumption": "single-file worst case",
+        "sec_per_person": 1.0,
+        "total_queue_delay_min": 0.0,
+        "max_individual_delay_min": 0.0,
+        "details": [
+          {
+            "worker": 2,
+            "arrival_min": 11.234,
+            "exit_min": 11.234,
+            "queue_delay_min": 0.0
+          },
+          {
+            "worker": 1,
+            "arrival_min": 14.8464,
+            "exit_min": 14.8464,
+            "queue_delay_min": 0.0
+          },
+          {
+            "worker": 3,
+            "arrival_min": 16.9386,
+            "exit_min": 16.9386,
+            "queue_delay_min": 0.0
+          }
+        ]
+      },
+      "max_simultaneous_in_edge": 1,
+      "findings": {
+        "max_queue_delay_min": 0.0,
+        "most_vulnerable_safety_margin_min": 62.28,
+        "queue_consumes_safety_pct": 0.0,
+        "independent_evacuation_assumption_valid": "True"
+      }
+    },
+    "mine2": {
+      "worker_paths": {
+        "w1": {
+          "total_time_min": 11.2618,
+          "path_length_m": 2702.8,
+          "exit_node": "P0393",
+          "n_edges": 29,
+          "n_nodes": 30
+        },
+        "w2": {
+          "total_time_min": 16.9669,
+          "path_length_m": 4072.1,
+          "exit_node": "P0393",
+          "n_edges": 39,
+          "n_nodes": 40
+        },
+        "w3": {
+          "total_time_min": 14.5751,
+          "path_length_m": 3498.0,
+          "exit_node": "P0393",
+          "n_edges": 31,
+          "n_nodes": 32
+        }
+      },
+      "shared_edge_analysis": {
+        "H0389": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            0.0,
+            3.3133
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1275,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0385": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            0.1275,
+            3.4408
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1642,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0387": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            0.2917,
+            3.605
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.2174,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0369": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            0.5091,
+            3.8224
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.0604,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0368": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            0.5695,
+            3.8828
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.0759,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0371": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            0.6454,
+            3.9587
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.0722,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0918": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            0.7176,
+            4.0309
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.4402,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0850": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            1.1578,
+            4.4711
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.2055,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0848": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            1.3633,
+            4.6766
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1567,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0356": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            1.52,
+            4.8333
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1585,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0484": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            1.6785,
+            4.9918
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1119,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0894": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            1.7904,
+            5.1037
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.0549,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0893": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            1.8453,
+            5.1586
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.0922,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0174": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            1.9375,
+            5.2508
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1046,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0170": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            2.0421,
+            5.3554
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.4144,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0856": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            2.4565,
+            5.7698
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1111,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0857": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            2.5676,
+            5.8809
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.3168,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0160": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            2.8844,
+            6.1977
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1144,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0901": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            2.9988,
+            6.3121
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.2107,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0899": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            3.2095,
+            6.5228
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.2031,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0155": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            3.4126,
+            6.7259
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 0.1024,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0135": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            3.515,
+            6.8283
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 1.2596,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0134": {
+          "workers": [
+            1,
+            3
+          ],
+          "entry_times_min": [
+            4.7746,
+            8.0879
+          ],
+          "entry_gaps_min": [
+            3.3133
+          ],
+          "min_gap_min": 3.3133,
+          "traversal_time_min": 1.2514,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": false,
+          "queuing_delay_min": 0.0
+        },
+        "H0138": {
+          "workers": [
+            1,
+            3,
+            2
+          ],
+          "entry_times_min": [
+            6.026,
+            9.3393,
+            11.7311
+          ],
+          "entry_gaps_min": [
+            3.3133,
+            2.3918
+          ],
+          "min_gap_min": 2.3918,
+          "traversal_time_min": 1.2481,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0652": {
+          "workers": [
+            1,
+            3,
+            2
+          ],
+          "entry_times_min": [
+            7.2741,
+            10.5874,
+            12.9792
+          ],
+          "entry_gaps_min": [
+            3.3133,
+            2.3918
+          ],
+          "min_gap_min": 2.3918,
+          "traversal_time_min": 0.4171,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0649": {
+          "workers": [
+            1,
+            3,
+            2
+          ],
+          "entry_times_min": [
+            7.6912,
+            11.0045,
+            13.3963
+          ],
+          "entry_gaps_min": [
+            3.3133,
+            2.3918
+          ],
+          "min_gap_min": 2.3918,
+          "traversal_time_min": 1.267,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0646": {
+          "workers": [
+            1,
+            3,
+            2
+          ],
+          "entry_times_min": [
+            8.9582,
+            12.2715,
+            14.6633
+          ],
+          "entry_gaps_min": [
+            3.3133,
+            2.3918
+          ],
+          "min_gap_min": 2.3918,
+          "traversal_time_min": 1.0438,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0454": {
+          "workers": [
+            1,
+            3,
+            2
+          ],
+          "entry_times_min": [
+            10.002,
+            13.3153,
+            15.7071
+          ],
+          "entry_gaps_min": [
+            3.3133,
+            2.3918
+          ],
+          "min_gap_min": 2.3918,
+          "traversal_time_min": 0.8362,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        },
+        "H0452": {
+          "workers": [
+            1,
+            3,
+            2
+          ],
+          "entry_times_min": [
+            10.8382,
+            14.1515,
+            16.5433
+          ],
+          "entry_gaps_min": [
+            3.3133,
+            2.3918
+          ],
+          "min_gap_min": 2.3918,
+          "traversal_time_min": 0.4236,
+          "simultaneous_workers": 1,
+          "side_by_side_capacity": 4,
+          "capacity_ok": true,
+          "is_exit_corridor": true,
+          "queuing_delay_min": 0.0
+        }
+      },
+      "exit_portal_queue": {
+        "exit_node": "P0393",
+        "n_workers": 3,
+        "assumption": "single-file worst case",
+        "sec_per_person": 1.0,
+        "total_queue_delay_min": 0.0,
+        "max_individual_delay_min": 0.0,
+        "details": [
+          {
+            "worker": 1,
+            "arrival_min": 11.2618,
+            "exit_min": 11.2618,
+            "queue_delay_min": 0.0
+          },
+          {
+            "worker": 3,
+            "arrival_min": 14.5751,
+            "exit_min": 14.5751,
+            "queue_delay_min": 0.0
+          },
+          {
+            "worker": 2,
+            "arrival_min": 16.9669,
+            "exit_min": 16.9669,
+            "queue_delay_min": 0.0
+          }
+        ]
+      },
+      "max_simultaneous_in_edge": 1,
+      "findings": {
+        "max_queue_delay_min": 0.0,
+        "most_vulnerable_safety_margin_min": 8.86,
+        "queue_consumes_safety_pct": 0.0,
+        "independent_evacuation_assumption_valid": "True"
+      }
+    }
+  },
+  "summary": {
+    "independent_evacuation_assumption_valid": true,
+    "worker_arrival_spread_min": [
+      5.704600000000001,
+      5.7051
+    ],
+    "max_queue_delay_min": 0.0,
+    "conclusion": "Independent evacuation assumption is valid. All 3 workers per mine evacuate with 5+ minute arrival spread, 4m wide tunnel allows side-by-side passage, and worst-case single-file exit queue is <0.01 min. Queuing does not affect any safety conclusion."
+  }
+}

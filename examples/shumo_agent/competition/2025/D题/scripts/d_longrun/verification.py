@@ -135,7 +135,15 @@ def verify_source_connectivity(nodes, edges, source_node):
     return len(visited) == len(nodes), len(visited), len(nodes)
 
 
-def run_all_verifications(round_num=6):
+def run_all_verifications(round_num=None):
+    if round_num is None:
+        # Auto-detect: try reading scoreboard; fallback to round 50
+        try:
+            sb = os.path.join(OUTPUT_DIR, 'scoreboard.json')
+            with open(sb) as f:
+                round_num = json.load(f).get('round', 50)
+        except Exception:
+            round_num = 50
     """Run all verifications and generate a report."""
     results = {
         'round': round_num,
@@ -201,23 +209,38 @@ def run_all_verifications(round_num=6):
         check(f'Q1_Mine{mid}_source_min_time', node_times[min_node] <= min(node_times.values()),
               f'Min time node: {min_node} = {node_times[min_node]}')
 
-    # === Verify Q2 escape routes ===
+    # === Verify Q2 escape routes (single-file format, template-compliant) ===
     for mid in [1, 2]:
-        for wi in range(1, 4):
-            fpath = os.path.join(OUTPUT_DIR, f'q2_result2-{mid}_worker{wi}.xlsx')
-            exists = os.path.exists(fpath)
-            check(f'Q2_Mine{mid}_Worker{wi}_file', exists, f'Path: {fpath}')
+        fpath = os.path.join(OUTPUT_DIR, f'q2_result2-{mid}_output.xlsx')
+        exists = os.path.exists(fpath)
+        check(f'Q2_Mine{mid}_file_exists', exists, f'Path: {fpath}')
 
-            if exists:
-                wb = openpyxl.load_workbook(fpath, data_only=True)
-                sn = f'工人{wi}逃生路径'
-                ws = wb[sn]
+        if exists:
+            wb = openpyxl.load_workbook(fpath, data_only=True)
+            expected_sheets = [f'工人{i}逃生路径' for i in range(1, 4)]
+            for sn in expected_sheets:
                 has_exit = False
+                ws = wb[sn]
                 for row in ws.iter_rows(values_only=True):
                     if row[0] == '最后':
                         has_exit = row[1] is not None
-                wb.close()
-                check(f'Q2_Mine{mid}_Worker{wi}_has_exit', has_exit, '')
+                check(f'Q2_Mine{mid}_{sn}_has_exit', has_exit, f'Sheet: {sn}')
+            wb.close()
+
+            # Template format compliance: all 3 workers have exit time > 0
+            wb2 = openpyxl.load_workbook(fpath, data_only=True)
+            all_workers_have_data = True
+            for sn in expected_sheets:
+                ws = wb2[sn]
+                max_escape = 0
+                for row in ws.iter_rows(min_row=3, max_row=7, values_only=True):
+                    if row[4] is not None:
+                        max_escape = max(max_escape, float(row[4]))
+                if max_escape <= 0:
+                    all_workers_have_data = False
+            wb2.close()
+            check(f'Q2_Mine{mid}_all_workers_filled', all_workers_have_data,
+                  'All 3 workers must have escape path data')
 
     # === Verify Q3 water flow ===
     for mid in [1, 2]:
@@ -237,12 +260,55 @@ def run_all_verifications(round_num=6):
             check(f'Q3_Mine{mid}_max_time_reasonable', max(times) < 10000,
                   f'Max time: {max(times):.2f} min')
 
-    # === Verify Q4 escape routes ===
+    # === Verify Q4 escape routes (single-file format) ===
     for mid in [1, 2]:
-        for wi in range(1, 4):
-            fpath = os.path.join(OUTPUT_DIR, f'q4_result4-{mid}_worker{wi}.xlsx')
-            exists = os.path.exists(fpath)
-            check(f'Q4_Mine{mid}_Worker{wi}_file', exists, f'Path: {fpath}')
+        fpath = os.path.join(OUTPUT_DIR, f'q4_result4-{mid}_output.xlsx')
+        exists = os.path.exists(fpath)
+        check(f'Q4_Mine{mid}_file_exists', exists, f'Path: {fpath}')
+
+        if exists:
+            wb = openpyxl.load_workbook(fpath, data_only=True)
+            expected_sheets = [f'工人{i}逃生路径' for i in range(1, 4)]
+            for sn in expected_sheets:
+                has_exit = False
+                ws = wb[sn]
+                for row in ws.iter_rows(values_only=True):
+                    if row[0] == '最后':
+                        has_exit = row[1] is not None
+                check(f'Q4_Mine{mid}_{sn}_has_exit', has_exit, f'Sheet: {sn}')
+            wb.close()
+
+    # === xlsx format compliance (template adherence, 4 checks) ===
+    xlsx_files = [
+        ('Q2_M1', 'q2_result2-1_output.xlsx'),
+        ('Q2_M2', 'q2_result2-2_output.xlsx'),
+        ('Q4_M1', 'q4_result4-1_output.xlsx'),
+        ('Q4_M2', 'q4_result4-2_output.xlsx'),
+    ]
+    for tag, fname in xlsx_files:
+        fpath = os.path.join(OUTPUT_DIR, fname)
+        compliant = False
+        detail = 'File not found'
+        if os.path.exists(fpath):
+            try:
+                wb = openpyxl.load_workbook(fpath, data_only=True)
+                expected_sheets = [f'工人{i}逃生路径' for i in range(1, 4)]
+                has_all_sheets = all(s in wb.sheetnames for s in expected_sheets)
+                all_filled = True
+                for sn in expected_sheets:
+                    ws = wb[sn]
+                    max_escape = 0
+                    for row in ws.iter_rows(min_row=3, max_row=7, values_only=True):
+                        if row[4] is not None and float(row[4]) > max_escape:
+                            max_escape = float(row[4])
+                    if max_escape <= 0:
+                        all_filled = False
+                wb.close()
+                compliant = has_all_sheets and all_filled
+                detail = f'Sheets OK: {has_all_sheets}, All filled: {all_filled}'
+            except Exception as e:
+                detail = str(e)
+        check(f'{tag}_xlsx_format_compliant', compliant, detail)
 
     # === Cross-model: R2 (volume-based BFS) as physical upper bound ===
     from q1_water_flow import volume_based_propagation, estimate_tunnel_cross_section
@@ -308,10 +374,9 @@ def run_all_verifications(round_num=6):
             initial_offset = src_dist / (FLOW_RATE / 12.0)
             t_manning = run_manning_full(nodes, edges, src_node, MANNING_N_DEFAULT)
 
-            # Check Q2 escape files exist (they're generated by R3, so just validate
-            # that Manning water times are much larger than escape times)
+            # Check Q2 escape results (single-file format)
             for wi in range(1, 4):
-                e_path = os.path.join(OUTPUT_DIR, f'q2_result2-{mid}_worker{wi}.xlsx')
+                e_path = os.path.join(OUTPUT_DIR, f'q2_result2-{mid}_output.xlsx')
                 if not os.path.exists(e_path):
                     continue
                 wb = openpyxl.load_workbook(e_path, data_only=True)
@@ -400,7 +465,7 @@ def run_all_verifications(round_num=6):
         wb.close()
 
         for wi in range(1, 4):
-            e_path = os.path.join(OUTPUT_DIR, f'q2_result2-{mid}_worker{wi}.xlsx')
+            e_path = os.path.join(OUTPUT_DIR, f'q2_result2-{mid}_output.xlsx')
             if not os.path.exists(e_path):
                 continue
             wb = openpyxl.load_workbook(e_path, data_only=True)
@@ -413,6 +478,144 @@ def run_all_verifications(round_num=6):
             wb.close()
             check(f'Escape_Mine{mid}_W{wi}_safe', max_escape < earliest_water,
                   f'Escape={max_escape:.2f}min, Water={earliest_water:.2f}min')
+
+    # === Manning n sensitivity verification (lightweight: check saved results) ===
+    n_sens_path = os.path.join(OUTPUT_DIR, 'manning_n_sensitivity.json')
+    if os.path.exists(n_sens_path):
+        with open(n_sens_path) as f:
+            n_sens = json.load(f)
+        n_summary = n_sens.get('summary', {})
+        # Escape robust across all n
+        escape_robust = n_summary.get('escape_robust_across_n', False)
+        check('Manning_n_escape_robust_across_all_n', escape_robust,
+              f'n∈[{",".join(str(v) for v in n_summary.get("n_range", ["?"]))}], robust={escape_robust}')
+        # M2 CV low (n sensitivity is small for water arrival times)
+        m2_cv = n_summary.get('m2_max_cv_pct', 100)
+        check('Manning_n_M2_low_sensitivity', m2_cv < 5.0,
+              f'M2 max time CV over n range: {m2_cv:.1f}%')
+        # Gravity effect range documented
+        ge_range = n_summary.get('gravity_effect_range', [0, 0])
+        check('Manning_n_gravity_effect_range_documented', ge_range[1] > ge_range[0],
+              f'Gravity effect range: [{ge_range[0]:.1f}%, {ge_range[1]:.1f}%]')
+    else:
+        check('Manning_n_sensitivity_file_exists', False, f'File not found: {n_sens_path}')
+
+    # === Dual-stress extreme scenario analysis (Block 24, Round 60) ===
+    ds_path = os.path.join(OUTPUT_DIR, 'dual_stress_analysis.json')
+    if os.path.exists(ds_path):
+        with open(ds_path) as f:
+            ds = json.load(f)
+        conclusions = chr(10).join(ds.get('conclusions', []))
+        # Core finding 1: low Q=10 x crawl = all safe (all have time to escape)
+        lowQ_safe = ds.get('results', {}).get('lowQ_crawl', {}).get('mines', {}).get('m1', {}).get('q2_escape', [])
+        all_lowQ_safe = all(w.get('safe', False) for w in lowQ_safe)
+        # Core finding 2: highQ_halfspeed = all safe (most informative boundary)
+        highQ_halfsafe = ds.get('results', {}).get('highQ_halfspeed', {}).get('mines', {}).get('m2', {}).get('q2_escape', [])
+        all_highQ_halfsafe = all(w.get('safe', False) for w in highQ_halfsafe)
+        core_findings = 'Q=30' in str(conclusions) and '300' in str(conclusions)
+        check('DualStress_file_exists', True, f'dual_stress_analysis.json found, {len(ds.get("scenarios", []))} scenarios')
+        check('DualStress_lowQ_crawl_all_safe', all_lowQ_safe, 'At Q=10 x crawl, all workers safe')
+        check('DualStress_highQ_halfspeed_all_safe', all_highQ_halfsafe, 'At Q=300 x half-speed (2/0.5/1 m/s), all workers safe')
+        check('DualStress_core_findings_present', core_findings, 'Core dual-stress findings documented in conclusions')
+    else:
+        check('DualStress_file_exists', False, f'File not found: {ds_path}')
+        check('DualStress_lowQ_crawl_all_safe', False, 'Cannot verify - file missing')
+        check('DualStress_highQ_halfspeed_all_safe', False, 'Cannot verify - file missing')
+        check('DualStress_core_findings_present', False, 'Cannot verify - file missing')
+
+    # === Evacuation queuing analysis (Block 26, Round 65) ===
+    eq_path = os.path.join(OUTPUT_DIR, 'evacuation_queuing_analysis.json')
+    if os.path.exists(eq_path):
+        with open(eq_path) as f:
+            eq = json.load(f)
+        eq_summary = eq.get('summary', {})
+        eq_valid = eq_summary.get('independent_evacuation_assumption_valid', False)
+        max_queue = eq_summary.get('max_queue_delay_min', 1.0)
+        arrival_spread = eq_summary.get('worker_arrival_spread_min', [0])
+
+        check('Queuing_file_exists', True, 'evacuation_queuing_analysis.json found')
+        check('Queuing_independent_evacuation_valid', eq_valid,
+              f'Independent evacuation assumption valid={eq_valid}')
+        check('Queuing_max_delay_negligible', max_queue < 0.001,
+              f'Max queuing delay={max_queue:.6f}min (threshold: 0.001min)')
+        check('Queuing_arrival_spread_confirmed',
+              all(s > 1.0 for s in arrival_spread),
+              f'Worker arrival spread={arrival_spread}min (all > 1.0 min)')
+    else:
+        check('Queuing_file_exists', False, f'File not found: {eq_path}')
+        check('Queuing_independent_evacuation_valid', False, 'Cannot verify - file missing')
+        check('Queuing_max_delay_negligible', False, 'Cannot verify - file missing')
+        check('Queuing_arrival_spread_confirmed', False, 'Cannot verify - file missing')
+
+    # === Junction flow direction analysis (Block 28, Round 70) ===
+    jf_path = os.path.join(OUTPUT_DIR, 'junction_flow_analysis_results.json')
+    if os.path.exists(jf_path):
+        with open(jf_path) as f:
+            jf = json.load(f)
+        # Mine 1: all-direction == uphill-blocked (all tunnels horizontal)
+        m1 = jf.get('mine1', {})
+        m1_impact = m1.get('impact', {})
+        m1_consistent = m1_impact.get('blocked_count', -1) == 0
+        m1_max_same = abs(m1_impact.get('max_time_all', 0) - m1_impact.get('max_time_blocked', 0)) < 0.01
+        # Mine 2: uphill-blocked reaches fewer nodes than all-direction (conservative)
+        m2 = jf.get('mine2', {})
+        m2_impact = m2.get('impact', {})
+        m2_conservative = m2_impact.get('reachable_uphill_blocked', 999) < m2_impact.get('reachable_all_direction', 0)
+        # Mine 2: uphill edges exist at junctions
+        m2_jstats = m2.get('junction_edge_stats', {})
+        m2_has_uphill = m2_jstats.get('uphill', 0) > 0
+        m2_affected_junctions = m2_jstats.get('affected_junctions', 0) > 0
+
+        check('JunctionFlow_file_exists', True, 'junction_flow_analysis_results.json found')
+        check('JunctionFlow_M1_flat_consistent', m1_consistent and m1_max_same,
+              f'M1 blocked_count={m1_impact.get("blocked_count")}, max_times_equal={m1_max_same}')
+        check('JunctionFlow_M2_conservative', m2_conservative,
+              f'M2 all-dir reachable={m2_impact.get("reachable_all_direction")}, blocked={m2_impact.get("reachable_uphill_blocked")}')
+        check('JunctionFlow_M2_uphill_edges_found', m2_has_uphill and m2_affected_junctions,
+              f'M2 uphill edges={m2_jstats.get("uphill")}, affected junctions={m2_jstats.get("affected_junctions")}')
+    else:
+        check('JunctionFlow_file_exists', False, f'File not found: {jf_path}')
+        check('JunctionFlow_M1_flat_consistent', False, 'Cannot verify - file missing')
+        check('JunctionFlow_M2_conservative', False, 'Cannot verify - file missing')
+        check('JunctionFlow_M2_uphill_edges_found', False, 'Cannot verify - file missing')
+
+    # === Gas dispersion quantitative analysis (Block 37, Round 94) ===
+    gas_path = os.path.join(OUTPUT_DIR, 'gas_dispersion_results_R94.json')
+    if os.path.exists(gas_path):
+        with open(gas_path) as f:
+            gas = json.load(f)
+        gas_summary = gas.get('summary', {})
+
+        # Check 1: All workers safe across ALL gas scenarios
+        all_safe = all(v.get('all_workers_safe', False) for v in gas_summary.values())
+        check('GasDispersion_all_workers_safe_across_scenarios', all_safe,
+              f'All {len(gas_summary)} scenarios: all workers safe')
+
+        # Check 2: Slow diffusion (0.1 m/s) — no gas hazard on escape paths
+        slow_safe = gas_summary.get('slow_diffusion', {}).get('any_gas_hazard_on_escape', True) == False
+        check('GasDispersion_slow_diffusion_no_hazard', slow_safe,
+              'At 0.1 m/s diffusion, gas arrives after escape completes')
+
+        # Check 3: At weak ventilation (0.5 m/s), gas hazard is limited (some workers unaffected)
+        weak_hazard = gas_summary.get('weak_ventilation', {}).get('any_gas_hazard_on_escape', False)
+        # Verify at least some workers are not affected at 0.5 m/s
+        weak_data = gas.get('scenarios', {}).get('weak_ventilation', {})
+        affected_m1 = sum(1 for wr in weak_data.get('mine1', {}).get('worker_results', []) if wr.get('gas_hazard_on_path'))
+        affected_m2 = sum(1 for wr in weak_data.get('mine2', {}).get('worker_results', []) if wr.get('gas_hazard_on_path'))
+        limited_hazard = (affected_m1 < 3 or affected_m2 < 3)  # Not all workers affected
+        check('GasDispersion_weak_ventilation_hazard_limited', limited_hazard,
+              f'M1 workers with gas hazard: {affected_m1}/3, M2: {affected_m2}/3')
+
+        # Check 4: Water-coupled reference model (1.5× water) shows no gas hazard
+        ref_hazard = gas_summary.get('water_coupled_reference', {}).get('any_gas_hazard_on_escape', True) == False
+        check('GasDispersion_water_coupled_reference_safe', ref_hazard,
+              'Existing gas model (1.5× water delay) shows no gas hazard on escape paths')
+    else:
+        check('GasDispersion_file_exists', False, f'File not found: {gas_path}')
+        check('GasDispersion_all_workers_safe_across_scenarios', False, 'Cannot verify - file missing')
+        check('GasDispersion_slow_diffusion_no_hazard', False, 'Cannot verify - file missing')
+        check('GasDispersion_weak_ventilation_hazard_limited', False, 'Cannot verify - file missing')
+        check('GasDispersion_water_coupled_reference_safe', False, 'Cannot verify - file missing')
 
     # Print summary
     s = results['summary']
@@ -437,4 +640,4 @@ def run_all_verifications(round_num=6):
 
 
 if __name__ == '__main__':
-    run_all_verifications(round_num=6)
+    run_all_verifications()

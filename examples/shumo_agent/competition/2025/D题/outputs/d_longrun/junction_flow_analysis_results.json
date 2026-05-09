@@ -1,0 +1,58 @@
+{
+  "mine1": {
+    "degree_dist": {
+      "1": 19,
+      "2": 70,
+      "3": 501,
+      "4": 73
+    },
+    "junctions_count": 574,
+    "junction_edge_stats": {
+      "horizontal": 1795,
+      "downhill": 0,
+      "uphill": 0,
+      "affected_junctions": 0
+    },
+    "impact": {
+      "reachable_all_direction": 663,
+      "reachable_uphill_blocked": 663,
+      "blocked_count": 0,
+      "max_time_all": 3038.2891221919363,
+      "max_time_blocked": 3038.2891221919363,
+      "mean_time_all": 1105.643281733098,
+      "mean_time_blocked": 1105.643281733098,
+      "arrival_time_ratio_mean": 1.0,
+      "arrival_time_ratio_max": 1.0,
+      "arrival_time_diff_mean": 0.0,
+      "nodes_with_changed_times": 662
+    }
+  },
+  "mine2": {
+    "degree_dist": {
+      "1": 19,
+      "2": 70,
+      "3": 501,
+      "4": 73
+    },
+    "junctions_count": 574,
+    "junction_edge_stats": {
+      "horizontal": 698,
+      "downhill": 548,
+      "uphill": 549,
+      "affected_junctions": 335
+    },
+    "impact": {
+      "reachable_all_direction": 663,
+      "reachable_uphill_blocked": 41,
+      "blocked_count": 622,
+      "max_time_all": 3038.3942740264933,
+      "max_time_blocked": 1503.0205538845314,
+      "mean_time_all": 1106.162083637373,
+      "mean_time_blocked": 658.6759169958457,
+      "arrival_time_ratio_mean": 1.0014310048951534,
+      "arrival_time_ratio_max": 1.0151594610617916,
+      "arrival_time_diff_mean": 1.9613993124519937,
+      "nodes_with_changed_times": 40
+    }
+  }
+}

@@ -1,0 +1,1120 @@
+{
+  "round": 32,
+  "critical_q_sweep": {
+    "mine1": {
+      "30": {
+        "flow_rate": 30,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 3117.51,
+        "min_water_time": 79.22,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 42
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "60": {
+        "flow_rate": 60,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 1558.75,
+        "min_water_time": 39.61,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 42
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "120": {
+        "flow_rate": 120,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 779.38,
+        "min_water_time": 19.8,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 42
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "240": {
+        "flow_rate": 240,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 389.69,
+        "min_water_time": 9.9,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 42
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "360": {
+        "flow_rate": 360,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 259.79,
+        "min_water_time": 6.6,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 42
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "480": {
+        "flow_rate": 480,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 194.84,
+        "min_water_time": 4.95,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 42
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "720": {
+        "flow_rate": 720,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 129.9,
+        "min_water_time": 3.3,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 42
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "960": {
+        "flow_rate": 960,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 97.42,
+        "min_water_time": 2.48,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 42
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "1440": {
+        "flow_rate": 1440,
+        "workers_safe": 2,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 64.95,
+        "min_water_time": 1.65,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 40
+          }
+        ]
+      },
+      "1920": {
+        "flow_rate": 1920,
+        "workers_safe": 1,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 48.71,
+        "min_water_time": 1.24,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "2880": {
+        "flow_rate": 2880,
+        "workers_safe": 1,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 32.47,
+        "min_water_time": 0.83,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "3840": {
+        "flow_rate": 3840,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 24.36,
+        "min_water_time": 0.62,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "5760": {
+        "flow_rate": 5760,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 16.24,
+        "min_water_time": 0.41,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "7680": {
+        "flow_rate": 7680,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 12.18,
+        "min_water_time": 0.31,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "11520": {
+        "flow_rate": 11520,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 8.12,
+        "min_water_time": 0.21,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "15360": {
+        "flow_rate": 15360,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 6.09,
+        "min_water_time": 0.15,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      }
+    },
+    "mine2": {
+      "30": {
+        "flow_rate": 30,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 3064.23,
+        "min_water_time": 25.83,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393",
+            "path_length": 32
+          }
+        ]
+      },
+      "60": {
+        "flow_rate": 60,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 1532.11,
+        "min_water_time": 12.92,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393",
+            "path_length": 32
+          }
+        ]
+      },
+      "120": {
+        "flow_rate": 120,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 766.06,
+        "min_water_time": 6.46,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393",
+            "path_length": 32
+          }
+        ]
+      },
+      "240": {
+        "flow_rate": 240,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 383.03,
+        "min_water_time": 3.23,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 14.58,
+            "exit_node": "P0393",
+            "path_length": 32
+          }
+        ]
+      },
+      "360": {
+        "flow_rate": 360,
+        "workers_safe": 3,
+        "workers_total": 3,
+        "all_safe": true,
+        "max_water_time": 255.35,
+        "min_water_time": 2.15,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": true,
+            "escape_time": 14.76,
+            "exit_node": "P0393",
+            "path_length": 42
+          }
+        ]
+      },
+      "480": {
+        "flow_rate": 480,
+        "workers_safe": 2,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 191.51,
+        "min_water_time": 1.61,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "720": {
+        "flow_rate": 720,
+        "workers_safe": 2,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 127.68,
+        "min_water_time": 1.08,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "960": {
+        "flow_rate": 960,
+        "workers_safe": 2,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 95.76,
+        "min_water_time": 0.81,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "1440": {
+        "flow_rate": 1440,
+        "workers_safe": 2,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 63.84,
+        "min_water_time": 0.54,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 40
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "1920": {
+        "flow_rate": 1920,
+        "workers_safe": 1,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 47.88,
+        "min_water_time": 0.4,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "2880": {
+        "flow_rate": 2880,
+        "workers_safe": 1,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 31.92,
+        "min_water_time": 0.27,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 30
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "3840": {
+        "flow_rate": 3840,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 23.94,
+        "min_water_time": 0.2,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "5760": {
+        "flow_rate": 5760,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 15.96,
+        "min_water_time": 0.13,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "7680": {
+        "flow_rate": 7680,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 11.97,
+        "min_water_time": 0.1,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "11520": {
+        "flow_rate": 11520,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 7.98,
+        "min_water_time": 0.07,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      },
+      "15360": {
+        "flow_rate": 15360,
+        "workers_safe": 0,
+        "workers_total": 3,
+        "all_safe": false,
+        "max_water_time": 5.98,
+        "min_water_time": 0.05,
+        "worker_details": [
+          {
+            "worker": 1,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 2,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          },
+          {
+            "worker": 3,
+            "safe": false,
+            "escape_time": null,
+            "exit_node": null,
+            "path_length": 0
+          }
+        ]
+      }
+    }
+  },
+  "adaptive_critical_q": {
+    "mine1": 995.9,
+    "mine2": 424.8
+  },
+  "worker_vulnerability": {
+    "mine1": [
+      {
+        "worker": 1,
+        "escape_time": 14.85,
+        "safe": true,
+        "exit_node": "P0393",
+        "path_length": 42,
+        "min_water_on_path": 90.15,
+        "safety_margin_min": 75.3,
+        "safety_margin_ratio": 6.07
+      },
+      {
+        "worker": 2,
+        "escape_time": 11.23,
+        "safe": true,
+        "exit_node": "P0393",
+        "path_length": 30,
+        "min_water_on_path": 237.66,
+        "safety_margin_min": 226.43,
+        "safety_margin_ratio": 21.16
+      },
+      {
+        "worker": 3,
+        "escape_time": 16.94,
+        "safe": true,
+        "exit_node": "P0393",
+        "path_length": 40,
+        "min_water_on_path": 481.92,
+        "safety_margin_min": 464.98,
+        "safety_margin_ratio": 28.45
+      }
+    ],
+    "mine2": [
+      {
+        "worker": 1,
+        "escape_time": 11.26,
+        "safe": true,
+        "exit_node": "P0393",
+        "path_length": 30,
+        "min_water_on_path": 184.27,
+        "safety_margin_min": 173.01,
+        "safety_margin_ratio": 16.36
+      },
+      {
+        "worker": 2,
+        "escape_time": 16.97,
+        "safe": true,
+        "exit_node": "P0393",
+        "path_length": 40,
+        "min_water_on_path": 428.75,
+        "safety_margin_min": 411.78,
+        "safety_margin_ratio": 25.27
+      },
+      {
+        "worker": 3,
+        "escape_time": 14.58,
+        "safe": true,
+        "exit_node": "P0393",
+        "path_length": 32,
+        "min_water_on_path": 25.83,
+        "safety_margin_min": 11.25,
+        "safety_margin_ratio": 1.77
+      }
+    ]
+  },
+  "source_proximity": {
+    "mine1": [
+      {
+        "worker": 1,
+        "critical_fraction": null,
+        "critical_position": null,
+        "dist_from_original_source": null
+      },
+      {
+        "worker": 2,
+        "critical_fraction": null,
+        "critical_position": null,
+        "dist_from_original_source": null
+      },
+      {
+        "worker": 3,
+        "critical_fraction": null,
+        "critical_position": null,
+        "dist_from_original_source": null
+      }
+    ],
+    "mine2": [
+      {
+        "worker": 1,
+        "critical_fraction": null,
+        "critical_position": null,
+        "dist_from_original_source": null
+      },
+      {
+        "worker": 2,
+        "critical_fraction": null,
+        "critical_position": null,
+        "dist_from_original_source": null
+      },
+      {
+        "worker": 3,
+        "critical_fraction": null,
+        "critical_position": null,
+        "dist_from_original_source": null
+      }
+    ]
+  },
+  "summary_table": {
+    "problem_flow_rate": 30.0,
+    "mine1_critical_q": 995.9,
+    "mine1_safety_factor": 33.2,
+    "mine2_critical_q": 424.8,
+    "mine2_safety_factor": 14.2
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "round": 90,
+  "round_type": "modeling",
+  "block": 35,
+  "checkpoint_type": "5_round",
+  "previous_checkpoint_round": 85,
+  "previous_checkpoint_verdict": "CONTINUE",
+  "current_verdict": "CONTINUE",
+  "verification": {
+    "passed": 78,
+    "failed": 0,
+    "total": 78,
+    "last_verification": "round_088"
+  },
+  "model_status": {
+    "q1": "frozen (R1 M1 / R3 M2)",
+    "q2": "frozen (Time-dependent Dijkstra)",
+    "q3": "frozen (R1 M1 / R3 M2)",
+    "q4": "frozen (Time-dependent Dijkstra)"
+  },
+  "changes_since_last_checkpoint": [
+    "Round 86: Pipeline reproducibility (28/28 + 78/78 + 74/74)",
+    "Round 87: Block 33 summary + handoff",
+    "Round 88: Paper optimization (Block 34, R1)",
+    "Round 89: Directionality constraint verification (cascade model +225-469% for M2 uphill nodes, escape unaffected)",
+    "Round 90: Formal model assumption audit (22 assumptions, 0 weak evidence)"
+  ],
+  "blocking_issues": [],
+  "gate_passed": true,
+  "judge_report": "judge_round_090.md",
+  "summary": "5-round checkpoint at Round 90. All models frozen. Directionality constraint quantified (cascade model challenger). Assumption audit complete (22 items). No blocking issues. Verdict: CONTINUE.",
+  "timestamp": "2026-05-04T19:00:00"
+}

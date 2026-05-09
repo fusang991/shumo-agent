@@ -1,0 +1,43 @@
+{
+  "round": 85,
+  "round_type": "modeling",
+  "block": 33,
+  "checkpoint_type": "5_round",
+  "previous_checkpoint_round": 80,
+  "previous_checkpoint_verdict": "CONTINUE",
+  "current_verdict": "CONTINUE",
+  "verification": {
+    "passed": 78,
+    "failed": 0,
+    "total": 78,
+    "last_verification": "round_085"
+  },
+  "audit": {
+    "passed": 74,
+    "failed": 0,
+    "total": 74
+  },
+  "reproducibility": {
+    "passed": 28,
+    "failed": 0,
+    "total": 28
+  },
+  "model_status": {
+    "q1": "frozen (R1 M1 / R3 M2)",
+    "q2": "frozen (Time-dependent Dijkstra)",
+    "q3": "frozen (R1 M1 / R3 M2)",
+    "q4": "frozen (Time-dependent Dijkstra)"
+  },
+  "changes_since_last_checkpoint": [
+    "Round 81: Submission audit (72/74, 2 minor fails)",
+    "Round 82: Pipeline reproducibility (28/28)",
+    "Round 83: Block 32 summary",
+    "Round 84: xlsx-JSON consistency fix (audit 72/74 -> 74/74)",
+    "Round 85: Adversarial judge -> CONTINUE"
+  ],
+  "blocking_issues": [],
+  "gate_passed": true,
+  "judge_report": "judge_round_085.md",
+  "summary": "5-round checkpoint at Round 85. All models frozen. xlsx-JSON consistency fixed. Verification 78/78. Audit 74/74. Pipeline reproducible. No blocking issues. Verdict: CONTINUE.",
+  "timestamp": "2026-05-04T15:00:00"
+}

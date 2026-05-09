@@ -1,0 +1,1892 @@
+{
+  "round": 96,
+  "block": 37,
+  "description": "Combined worst-case: cascade directionality-constrained water + independent gas propagation",
+  "scenarios": {
+    "slow_diffusion": {
+      "mine1": {
+        "gas_speed_m_per_min": 6.0,
+        "description": "0.1 m/s \u2014 molecular diffusion / weak natural convection",
+        "water_model": "R1",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 80.28,
+            "water_arrival_at_worker": 192.66
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 66.02,
+            "water_arrival_at_worker": 158.44
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 382.29,
+            "water_arrival_at_worker": 917.49
+          }
+        ]
+      },
+      "mine2": {
+        "gas_speed_m_per_min": 6.0,
+        "description": "0.1 m/s \u2014 molecular diffusion / weak natural convection",
+        "water_model": "cascade_flood",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 66.02,
+            "water_arrival_at_worker": 4207.04
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 382.44,
+            "water_arrival_at_worker": 6883.71
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 14.77,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 66.52,
+            "water_arrival_at_worker": 159.64
+          }
+        ]
+      }
+    },
+    "weak_ventilation": {
+      "mine1": {
+        "gas_speed_m_per_min": 30.0,
+        "description": "0.5 m/s \u2014 very weak mechanical ventilation",
+        "water_model": "R1",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 16.06,
+            "water_arrival_at_worker": 192.66
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 13.2,
+            "water_arrival_at_worker": 158.44
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 76.46,
+            "water_arrival_at_worker": 917.49
+          }
+        ]
+      },
+      "mine2": {
+        "gas_speed_m_per_min": 30.0,
+        "description": "0.5 m/s \u2014 very weak mechanical ventilation",
+        "water_model": "cascade_flood",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 13.2,
+            "water_arrival_at_worker": 4207.04
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 76.49,
+            "water_arrival_at_worker": 6883.71
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 14.77,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 13.3,
+            "water_arrival_at_worker": 159.64
+          }
+        ]
+      }
+    },
+    "moderate_ventilation": {
+      "mine1": {
+        "gas_speed_m_per_min": 60.0,
+        "description": "1.0 m/s \u2014 moderate mine ventilation",
+        "water_model": "R1",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 8.03,
+            "water_arrival_at_worker": 192.66
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 6.6,
+            "water_arrival_at_worker": 158.44
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 38.23,
+            "water_arrival_at_worker": 917.49
+          }
+        ]
+      },
+      "mine2": {
+        "gas_speed_m_per_min": 60.0,
+        "description": "1.0 m/s \u2014 moderate mine ventilation",
+        "water_model": "cascade_flood",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 6.6,
+            "water_arrival_at_worker": 4207.04
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 38.24,
+            "water_arrival_at_worker": 6883.71
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 14.77,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 6.65,
+            "water_arrival_at_worker": 159.64
+          }
+        ]
+      }
+    },
+    "strong_ventilation": {
+      "mine1": {
+        "gas_speed_m_per_min": 150.0,
+        "description": "2.5 m/s \u2014 strong ventilation (\u2248 base water speed)",
+        "water_model": "R1",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 3.21,
+            "water_arrival_at_worker": 192.66
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 2.64,
+            "water_arrival_at_worker": 158.44
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 15.29,
+            "water_arrival_at_worker": 917.49
+          }
+        ]
+      },
+      "mine2": {
+        "gas_speed_m_per_min": 150.0,
+        "description": "2.5 m/s \u2014 strong ventilation (\u2248 base water speed)",
+        "water_model": "cascade_flood",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": false,
+            "gas_arrival_at_worker": 2.64,
+            "water_arrival_at_worker": 4207.04
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 15.3,
+            "water_arrival_at_worker": 6883.71
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 14.77,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 2.66,
+            "water_arrival_at_worker": 159.64
+          }
+        ]
+      }
+    },
+    "very_fast_ventilation": {
+      "mine1": {
+        "gas_speed_m_per_min": 300.0,
+        "description": "5.0 m/s \u2014 very strong ventilation",
+        "water_model": "R1",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 1.61,
+            "water_arrival_at_worker": 192.66
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 1.32,
+            "water_arrival_at_worker": 158.44
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 7.65,
+            "water_arrival_at_worker": 917.49
+          }
+        ]
+      },
+      "mine2": {
+        "gas_speed_m_per_min": 300.0,
+        "description": "5.0 m/s \u2014 very strong ventilation",
+        "water_model": "cascade_flood",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 1.32,
+            "water_arrival_at_worker": 4207.04
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 7.65,
+            "water_arrival_at_worker": 6883.71
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 14.77,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 1.33,
+            "water_arrival_at_worker": 159.64
+          }
+        ]
+      }
+    },
+    "extreme_ventilation": {
+      "mine1": {
+        "gas_speed_m_per_min": 600.0,
+        "description": "10.0 m/s \u2014 upper bound ventilation",
+        "water_model": "R1",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 0.8,
+            "water_arrival_at_worker": 192.66
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 0.66,
+            "water_arrival_at_worker": 158.44
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 3.82,
+            "water_arrival_at_worker": 917.49
+          }
+        ]
+      },
+      "mine2": {
+        "gas_speed_m_per_min": 600.0,
+        "description": "10.0 m/s \u2014 upper bound ventilation",
+        "water_model": "cascade_flood",
+        "worker_results": [
+          {
+            "worker_id": 1,
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 0.66,
+            "water_arrival_at_worker": 4207.04
+          },
+          {
+            "worker_id": 2,
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 3.82,
+            "water_arrival_at_worker": 6883.71
+          },
+          {
+            "worker_id": 3,
+            "safe": true,
+            "escape_time": 14.77,
+            "exit_node": "P0393",
+            "gas_hazard_on_path": true,
+            "gas_arrival_at_worker": 0.67,
+            "water_arrival_at_worker": 159.64
+          }
+        ]
+      }
+    },
+    "water_coupled_reference": {
+      "gas_speed_m_per_min": null,
+      "description": "Reference: gas = 1.5 \u00d7 water arrival time",
+      "mine1": {
+        "water_model": "R1",
+        "worker_results": [
+          {
+            "safe": true,
+            "escape_time": 14.85,
+            "exit_node": "P0393",
+            "path_length": 41,
+            "gas_arrival_at_start": 288.99,
+            "gas_arrival_at_exit": 1855.37,
+            "gas_before_escape": [
+              {
+                "edge": "P0661->P0659",
+                "worker_pass_time": 0.23,
+                "gas_arrival": 255.58,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0659->P0357",
+                "worker_pass_time": 1.89,
+                "gas_arrival": 16.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0357->P0352",
+                "worker_pass_time": 3.55,
+                "gas_arrival": 16.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0352->P0350",
+                "worker_pass_time": 3.67,
+                "gas_arrival": 254.45,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0350->P0347",
+                "worker_pass_time": 3.83,
+                "gas_arrival": 272.17,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0347->P0345",
+                "worker_pass_time": 4.06,
+                "gas_arrival": 295.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0345->P0658",
+                "worker_pass_time": 4.12,
+                "gas_arrival": 327.9,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0658->P0653",
+                "worker_pass_time": 4.19,
+                "gas_arrival": 336.45,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0653->P0651",
+                "worker_pass_time": 4.26,
+                "gas_arrival": 346.83,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0651->P0652",
+                "worker_pass_time": 4.3,
+                "gas_arrival": 352.42,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0652->P0053",
+                "worker_pass_time": 4.51,
+                "gas_arrival": 352.42,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0053->P0338",
+                "worker_pass_time": 4.72,
+                "gas_arrival": 382.18,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0338->P0641",
+                "worker_pass_time": 4.79,
+                "gas_arrival": 412.47,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0641->P0625",
+                "worker_pass_time": 4.83,
+                "gas_arrival": 423.61,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0625->P0317",
+                "worker_pass_time": 4.99,
+                "gas_arrival": 429.01,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0317->P0316",
+                "worker_pass_time": 5.11,
+                "gas_arrival": 451.83,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0316->P0430",
+                "worker_pass_time": 5.16,
+                "gas_arrival": 468.92,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0430->P0313",
+                "worker_pass_time": 5.22,
+                "gas_arrival": 475.75,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0313->P0315",
+                "worker_pass_time": 5.26,
+                "gas_arrival": 484.42,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0315->P0314",
+                "worker_pass_time": 5.29,
+                "gas_arrival": 489.99,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0314->P0637",
+                "worker_pass_time": 5.33,
+                "gas_arrival": 495.48,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0637->P0635",
+                "worker_pass_time": 5.37,
+                "gas_arrival": 500.21,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0635->P0193",
+                "worker_pass_time": 5.4,
+                "gas_arrival": 506.36,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0193->P0195",
+                "worker_pass_time": 5.51,
+                "gas_arrival": 510.78,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0195->P0645",
+                "worker_pass_time": 5.7,
+                "gas_arrival": 526.71,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0645->P0644",
+                "worker_pass_time": 6.08,
+                "gas_arrival": 553.52,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0644->P0419",
+                "worker_pass_time": 6.16,
+                "gas_arrival": 608.89,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0419->P0420",
+                "worker_pass_time": 6.38,
+                "gas_arrival": 620.74,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0420->P0170",
+                "worker_pass_time": 6.5,
+                "gas_arrival": 652.54,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0170->P0169",
+                "worker_pass_time": 6.61,
+                "gas_arrival": 652.89,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0169->P0649",
+                "worker_pass_time": 6.82,
+                "gas_arrival": 669.36,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0649->P0160",
+                "worker_pass_time": 7.02,
+                "gas_arrival": 699.7,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0160->P0151",
+                "worker_pass_time": 7.13,
+                "gas_arrival": 728.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0151->P0147",
+                "worker_pass_time": 8.39,
+                "gas_arrival": 743.69,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0147->P0150",
+                "worker_pass_time": 9.64,
+                "gas_arrival": 925.08,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0150->P0153",
+                "worker_pass_time": 10.89,
+                "gas_arrival": 1105.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0153->P0520",
+                "worker_pass_time": 11.3,
+                "gas_arrival": 1284.99,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0520->P0518",
+                "worker_pass_time": 12.55,
+                "gas_arrival": 1345.06,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0518->P0395",
+                "worker_pass_time": 13.6,
+                "gas_arrival": 1525.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0395->P0392",
+                "worker_pass_time": 14.43,
+                "gas_arrival": 1675.23,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0392->P0393",
+                "worker_pass_time": 14.85,
+                "gas_arrival": 1794.99,
+                "gas_before_worker": false
+              }
+            ],
+            "gas_hazard_on_path": false
+          },
+          {
+            "safe": true,
+            "escape_time": 11.23,
+            "exit_node": "P0393",
+            "path_length": 29,
+            "gas_arrival_at_start": 237.67,
+            "gas_arrival_at_exit": 1855.37,
+            "gas_before_escape": [
+              {
+                "edge": "P0351->P0349",
+                "worker_pass_time": 0.13,
+                "gas_arrival": 237.67,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0349->P0348",
+                "worker_pass_time": 0.29,
+                "gas_arrival": 256.02,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0348->P0332",
+                "worker_pass_time": 0.51,
+                "gas_arrival": 279.68,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0332->P0330",
+                "worker_pass_time": 0.57,
+                "gas_arrival": 310.97,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0330->P0331",
+                "worker_pass_time": 0.65,
+                "gas_arrival": 319.67,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0331->P0052",
+                "worker_pass_time": 0.72,
+                "gas_arrival": 330.59,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0052->P0327",
+                "worker_pass_time": 1.16,
+                "gas_arrival": 340.99,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0327->P0627",
+                "worker_pass_time": 1.36,
+                "gas_arrival": 404.38,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0627->P0319",
+                "worker_pass_time": 1.52,
+                "gas_arrival": 433.96,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0319->P0321",
+                "worker_pass_time": 1.68,
+                "gas_arrival": 456.51,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0321->P0416",
+                "worker_pass_time": 1.79,
+                "gas_arrival": 479.32,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0416->P0648",
+                "worker_pass_time": 1.84,
+                "gas_arrival": 495.43,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0648->P0185",
+                "worker_pass_time": 1.94,
+                "gas_arrival": 503.3,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0185->P0181",
+                "worker_pass_time": 2.04,
+                "gas_arrival": 516.58,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0181->P0182",
+                "worker_pass_time": 2.46,
+                "gas_arrival": 531.59,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0182->P0631",
+                "worker_pass_time": 2.57,
+                "gas_arrival": 591.26,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0631->P0170",
+                "worker_pass_time": 2.88,
+                "gas_arrival": 607.27,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0170->P0169",
+                "worker_pass_time": 3.0,
+                "gas_arrival": 652.89,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0169->P0649",
+                "worker_pass_time": 3.21,
+                "gas_arrival": 669.36,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0649->P0160",
+                "worker_pass_time": 3.41,
+                "gas_arrival": 699.7,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0160->P0151",
+                "worker_pass_time": 3.51,
+                "gas_arrival": 728.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0151->P0147",
+                "worker_pass_time": 4.77,
+                "gas_arrival": 743.69,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0147->P0150",
+                "worker_pass_time": 6.03,
+                "gas_arrival": 925.08,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0150->P0153",
+                "worker_pass_time": 7.27,
+                "gas_arrival": 1105.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0153->P0520",
+                "worker_pass_time": 7.69,
+                "gas_arrival": 1284.99,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0520->P0518",
+                "worker_pass_time": 8.94,
+                "gas_arrival": 1345.06,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0518->P0395",
+                "worker_pass_time": 9.98,
+                "gas_arrival": 1525.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0395->P0392",
+                "worker_pass_time": 10.81,
+                "gas_arrival": 1675.23,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0392->P0393",
+                "worker_pass_time": 11.23,
+                "gas_arrival": 1794.99,
+                "gas_before_worker": false
+              }
+            ],
+            "gas_hazard_on_path": false
+          },
+          {
+            "safe": true,
+            "escape_time": 16.94,
+            "exit_node": "P0393",
+            "path_length": 39,
+            "gas_arrival_at_start": 1376.23,
+            "gas_arrival_at_exit": 1855.37,
+            "gas_before_escape": [
+              {
+                "edge": "P0010->P0024",
+                "worker_pass_time": 1.1,
+                "gas_arrival": 1217.91,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0024->P0022",
+                "worker_pass_time": 1.2,
+                "gas_arrival": 1203.82,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0022->P0023",
+                "worker_pass_time": 1.31,
+                "gas_arrival": 1187.15,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0023->P0121",
+                "worker_pass_time": 1.4,
+                "gas_arrival": 1174.33,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0121->P0126",
+                "worker_pass_time": 1.55,
+                "gas_arrival": 1152.85,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0126->P0369",
+                "worker_pass_time": 1.66,
+                "gas_arrival": 1137.03,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0369->P0606",
+                "worker_pass_time": 1.69,
+                "gas_arrival": 1132.44,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0606->P0607",
+                "worker_pass_time": 1.78,
+                "gas_arrival": 1119.85,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0607->P0611",
+                "worker_pass_time": 1.82,
+                "gas_arrival": 1113.64,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0611->P0612",
+                "worker_pass_time": 1.93,
+                "gas_arrival": 1097.75,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0612->P0370",
+                "worker_pass_time": 2.07,
+                "gas_arrival": 1078.03,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0370->P0139",
+                "worker_pass_time": 4.84,
+                "gas_arrival": 678.8,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0139->P0137",
+                "worker_pass_time": 5.07,
+                "gas_arrival": 678.8,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0137->P0134",
+                "worker_pass_time": 5.23,
+                "gas_arrival": 702.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0134->P0133",
+                "worker_pass_time": 5.35,
+                "gas_arrival": 696.38,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0133->P0136",
+                "worker_pass_time": 5.4,
+                "gas_arrival": 696.38,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0136->P0201",
+                "worker_pass_time": 5.61,
+                "gas_arrival": 703.65,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0201->P0561",
+                "worker_pass_time": 6.12,
+                "gas_arrival": 733.03,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0561->P0205",
+                "worker_pass_time": 6.27,
+                "gas_arrival": 806.66,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0205->P0365",
+                "worker_pass_time": 7.76,
+                "gas_arrival": 615.61,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0365->P0367",
+                "worker_pass_time": 7.86,
+                "gas_arrival": 612.82,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0367->P0342",
+                "worker_pass_time": 7.95,
+                "gas_arrival": 604.06,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0342->P0566",
+                "worker_pass_time": 8.18,
+                "gas_arrival": 604.06,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0566->P0565",
+                "worker_pass_time": 8.24,
+                "gas_arrival": 631.12,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0565->P0161",
+                "worker_pass_time": 8.4,
+                "gas_arrival": 631.12,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0161->P0155",
+                "worker_pass_time": 8.56,
+                "gas_arrival": 654.78,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0155->P0163",
+                "worker_pass_time": 8.85,
+                "gas_arrival": 677.3,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0163->P0164",
+                "worker_pass_time": 9.1,
+                "gas_arrival": 719.07,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0164->P0158",
+                "worker_pass_time": 9.35,
+                "gas_arrival": 754.88,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0158->P0149",
+                "worker_pass_time": 9.53,
+                "gas_arrival": 788.44,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0149->P0146",
+                "worker_pass_time": 10.37,
+                "gas_arrival": 788.44,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0146->P0148",
+                "worker_pass_time": 11.62,
+                "gas_arrival": 910.42,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0148->P0150",
+                "worker_pass_time": 11.73,
+                "gas_arrival": 1090.19,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0150->P0153",
+                "worker_pass_time": 12.98,
+                "gas_arrival": 1105.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0153->P0520",
+                "worker_pass_time": 13.39,
+                "gas_arrival": 1284.99,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0520->P0518",
+                "worker_pass_time": 14.65,
+                "gas_arrival": 1345.06,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0518->P0395",
+                "worker_pass_time": 15.69,
+                "gas_arrival": 1525.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0395->P0392",
+                "worker_pass_time": 16.52,
+                "gas_arrival": 1675.23,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0392->P0393",
+                "worker_pass_time": 16.94,
+                "gas_arrival": 1794.99,
+                "gas_before_worker": false
+              }
+            ],
+            "gas_hazard_on_path": false
+          }
+        ]
+      },
+      "mine2": {
+        "water_model": "cascade_flood",
+        "worker_results": [
+          {
+            "safe": true,
+            "escape_time": 11.26,
+            "exit_node": "P0393",
+            "path_length": 29,
+            "gas_arrival_at_start": 6310.55,
+            "gas_arrival_at_exit": 16312.53,
+            "gas_before_escape": [
+              {
+                "edge": "P0351->P0349",
+                "worker_pass_time": 0.13,
+                "gas_arrival": 6310.55,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0349->P0348",
+                "worker_pass_time": 0.29,
+                "gas_arrival": 6347.36,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0348->P0332",
+                "worker_pass_time": 0.51,
+                "gas_arrival": 6621.25,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0332->P0330",
+                "worker_pass_time": 0.57,
+                "gas_arrival": 6800.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0330->P0331",
+                "worker_pass_time": 0.65,
+                "gas_arrival": 7004.55,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0331->P0052",
+                "worker_pass_time": 0.72,
+                "gas_arrival": 7425.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0052->P0327",
+                "worker_pass_time": 1.16,
+                "gas_arrival": 7425.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0327->P0627",
+                "worker_pass_time": 1.36,
+                "gas_arrival": 7425.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0627->P0319",
+                "worker_pass_time": 1.52,
+                "gas_arrival": 7514.34,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0319->P0321",
+                "worker_pass_time": 1.68,
+                "gas_arrival": 8148.47,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0321->P0416",
+                "worker_pass_time": 1.79,
+                "gas_arrival": 8224.84,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0416->P0648",
+                "worker_pass_time": 1.85,
+                "gas_arrival": 8701.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0648->P0185",
+                "worker_pass_time": 1.94,
+                "gas_arrival": 8701.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0185->P0181",
+                "worker_pass_time": 2.04,
+                "gas_arrival": 8994.52,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0181->P0182",
+                "worker_pass_time": 2.46,
+                "gas_arrival": 9171.32,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0182->P0631",
+                "worker_pass_time": 2.57,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0631->P0170",
+                "worker_pass_time": 2.88,
+                "gas_arrival": 9534.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0170->P0169",
+                "worker_pass_time": 3.0,
+                "gas_arrival": 10325.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0169->P0649",
+                "worker_pass_time": 3.21,
+                "gas_arrival": 10818.19,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0649->P0160",
+                "worker_pass_time": 3.41,
+                "gas_arrival": 11431.81,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0160->P0151",
+                "worker_pass_time": 3.51,
+                "gas_arrival": 12232.79,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0151->P0147",
+                "worker_pass_time": 4.77,
+                "gas_arrival": 12232.79,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0147->P0150",
+                "worker_pass_time": 6.03,
+                "gas_arrival": 13062.31,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0150->P0153",
+                "worker_pass_time": 7.27,
+                "gas_arrival": 13968.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0153->P0520",
+                "worker_pass_time": 7.69,
+                "gas_arrival": 14663.24,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0520->P0518",
+                "worker_pass_time": 8.96,
+                "gas_arrival": 14932.66,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0518->P0395",
+                "worker_pass_time": 10.0,
+                "gas_arrival": 15479.98,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0395->P0392",
+                "worker_pass_time": 10.84,
+                "gas_arrival": 15930.9,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0392->P0393",
+                "worker_pass_time": 11.26,
+                "gas_arrival": 16251.53,
+                "gas_before_worker": false
+              }
+            ],
+            "gas_hazard_on_path": false
+          },
+          {
+            "safe": true,
+            "escape_time": 16.97,
+            "exit_node": "P0393",
+            "path_length": 39,
+            "gas_arrival_at_start": 10325.56,
+            "gas_arrival_at_exit": 16312.53,
+            "gas_before_escape": [
+              {
+                "edge": "P0010->P0024",
+                "worker_pass_time": 1.1,
+                "gas_arrival": 9534.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0024->P0022",
+                "worker_pass_time": 1.2,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0022->P0023",
+                "worker_pass_time": 1.31,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0023->P0121",
+                "worker_pass_time": 1.4,
+                "gas_arrival": 9534.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0121->P0126",
+                "worker_pass_time": 1.55,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0126->P0369",
+                "worker_pass_time": 1.66,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0369->P0606",
+                "worker_pass_time": 1.69,
+                "gas_arrival": 9534.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0606->P0607",
+                "worker_pass_time": 1.78,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0607->P0611",
+                "worker_pass_time": 1.82,
+                "gas_arrival": 9171.32,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0611->P0612",
+                "worker_pass_time": 1.93,
+                "gas_arrival": 8994.52,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0612->P0370",
+                "worker_pass_time": 2.07,
+                "gas_arrival": 8701.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0370->P0139",
+                "worker_pass_time": 4.84,
+                "gas_arrival": 8224.84,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0139->P0137",
+                "worker_pass_time": 5.07,
+                "gas_arrival": 8224.84,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0137->P0134",
+                "worker_pass_time": 5.23,
+                "gas_arrival": 8701.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0134->P0133",
+                "worker_pass_time": 5.35,
+                "gas_arrival": 8994.52,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0133->P0136",
+                "worker_pass_time": 5.4,
+                "gas_arrival": 9171.32,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0136->P0201",
+                "worker_pass_time": 5.61,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0201->P0561",
+                "worker_pass_time": 6.12,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0561->P0205",
+                "worker_pass_time": 6.27,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0205->P0365",
+                "worker_pass_time": 7.76,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0365->P0367",
+                "worker_pass_time": 7.86,
+                "gas_arrival": 9171.32,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0367->P0342",
+                "worker_pass_time": 7.95,
+                "gas_arrival": 9171.32,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0342->P0566",
+                "worker_pass_time": 8.18,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0566->P0565",
+                "worker_pass_time": 8.24,
+                "gas_arrival": 9534.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0565->P0161",
+                "worker_pass_time": 8.41,
+                "gas_arrival": 10325.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0161->P0155",
+                "worker_pass_time": 8.56,
+                "gas_arrival": 10818.19,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0155->P0163",
+                "worker_pass_time": 8.85,
+                "gas_arrival": 10818.19,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0163->P0164",
+                "worker_pass_time": 9.1,
+                "gas_arrival": 11431.81,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0164->P0158",
+                "worker_pass_time": 9.35,
+                "gas_arrival": 12232.79,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0158->P0149",
+                "worker_pass_time": 9.53,
+                "gas_arrival": 13062.31,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0149->P0146",
+                "worker_pass_time": 10.38,
+                "gas_arrival": 13968.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0146->P0148",
+                "worker_pass_time": 11.62,
+                "gas_arrival": 13968.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0148->P0150",
+                "worker_pass_time": 11.73,
+                "gas_arrival": 13968.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0150->P0153",
+                "worker_pass_time": 12.98,
+                "gas_arrival": 13968.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0153->P0520",
+                "worker_pass_time": 13.4,
+                "gas_arrival": 14663.24,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0520->P0518",
+                "worker_pass_time": 14.66,
+                "gas_arrival": 14932.66,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0518->P0395",
+                "worker_pass_time": 15.71,
+                "gas_arrival": 15479.98,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0395->P0392",
+                "worker_pass_time": 16.54,
+                "gas_arrival": 15930.9,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0392->P0393",
+                "worker_pass_time": 16.97,
+                "gas_arrival": 16251.53,
+                "gas_before_worker": false
+              }
+            ],
+            "gas_hazard_on_path": false
+          },
+          {
+            "safe": true,
+            "escape_time": 14.77,
+            "exit_node": "P0393",
+            "path_length": 41,
+            "gas_arrival_at_start": 239.46,
+            "gas_arrival_at_exit": 16312.53,
+            "gas_before_escape": [
+              {
+                "edge": "P0660->P0659",
+                "worker_pass_time": 0.12,
+                "gas_arrival": 239.46,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0659->P0357",
+                "worker_pass_time": 1.78,
+                "gas_arrival": 16.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0357->P0352",
+                "worker_pass_time": 3.44,
+                "gas_arrival": 16.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0352->P0350",
+                "worker_pass_time": 3.56,
+                "gas_arrival": 6310.55,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0350->P0347",
+                "worker_pass_time": 3.72,
+                "gas_arrival": 6347.36,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0347->P0345",
+                "worker_pass_time": 3.95,
+                "gas_arrival": 6621.25,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0345->P0658",
+                "worker_pass_time": 4.01,
+                "gas_arrival": 6800.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0658->P0653",
+                "worker_pass_time": 4.08,
+                "gas_arrival": 7004.55,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0653->P0651",
+                "worker_pass_time": 4.15,
+                "gas_arrival": 7425.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0651->P0652",
+                "worker_pass_time": 4.19,
+                "gas_arrival": 7462.91,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0652->P0053",
+                "worker_pass_time": 4.4,
+                "gas_arrival": 8148.47,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0053->P0338",
+                "worker_pass_time": 4.61,
+                "gas_arrival": 8224.84,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0338->P0641",
+                "worker_pass_time": 4.69,
+                "gas_arrival": 8701.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0641->P0625",
+                "worker_pass_time": 4.72,
+                "gas_arrival": 8701.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0625->P0317",
+                "worker_pass_time": 4.88,
+                "gas_arrival": 8701.94,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0317->P0316",
+                "worker_pass_time": 5.0,
+                "gas_arrival": 8994.52,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0316->P0430",
+                "worker_pass_time": 5.05,
+                "gas_arrival": 9171.32,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0430->P0313",
+                "worker_pass_time": 5.11,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0313->P0315",
+                "worker_pass_time": 5.15,
+                "gas_arrival": 9534.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0315->P0314",
+                "worker_pass_time": 5.18,
+                "gas_arrival": 10325.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0314->P0637",
+                "worker_pass_time": 5.22,
+                "gas_arrival": 10325.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0637->P0635",
+                "worker_pass_time": 5.26,
+                "gas_arrival": 9534.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0635->P0193",
+                "worker_pass_time": 5.29,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0193->P0195",
+                "worker_pass_time": 5.4,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0195->P0645",
+                "worker_pass_time": 5.59,
+                "gas_arrival": 9454.28,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0645->P0644",
+                "worker_pass_time": 5.97,
+                "gas_arrival": 9534.37,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0644->P0419",
+                "worker_pass_time": 6.06,
+                "gas_arrival": 10325.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0419->P0420",
+                "worker_pass_time": 6.28,
+                "gas_arrival": 10818.19,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0420->P0170",
+                "worker_pass_time": 6.39,
+                "gas_arrival": 10325.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0170->P0169",
+                "worker_pass_time": 6.5,
+                "gas_arrival": 10325.56,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0169->P0649",
+                "worker_pass_time": 6.71,
+                "gas_arrival": 10818.19,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0649->P0160",
+                "worker_pass_time": 6.92,
+                "gas_arrival": 11431.81,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0160->P0151",
+                "worker_pass_time": 7.02,
+                "gas_arrival": 12232.79,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0151->P0147",
+                "worker_pass_time": 8.28,
+                "gas_arrival": 12232.79,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0147->P0150",
+                "worker_pass_time": 9.53,
+                "gas_arrival": 13062.31,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0150->P0153",
+                "worker_pass_time": 10.78,
+                "gas_arrival": 13968.4,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0153->P0520",
+                "worker_pass_time": 11.2,
+                "gas_arrival": 14663.24,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0520->P0518",
+                "worker_pass_time": 12.46,
+                "gas_arrival": 14932.66,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0518->P0395",
+                "worker_pass_time": 13.51,
+                "gas_arrival": 15479.98,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0395->P0392",
+                "worker_pass_time": 14.34,
+                "gas_arrival": 15930.9,
+                "gas_before_worker": false
+              },
+              {
+                "edge": "P0392->P0393",
+                "worker_pass_time": 14.77,
+                "gas_arrival": 16251.53,
+                "gas_before_worker": false
+              }
+            ],
+            "gas_hazard_on_path": false
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "slow_diffusion": {
+      "all_workers_safe": true,
+      "any_gas_hazard_on_escape": false,
+      "gas_hazard_workers": [],
+      "min_escape_time": 11.23,
+      "max_escape_time": 16.97
+    },
+    "weak_ventilation": {
+      "all_workers_safe": true,
+      "any_gas_hazard_on_escape": true,
+      "gas_hazard_workers": [
+        "mine1_W1",
+        "mine2_W3"
+      ],
+      "min_escape_time": 11.23,
+      "max_escape_time": 16.97
+    },
+    "moderate_ventilation": {
+      "all_workers_safe": true,
+      "any_gas_hazard_on_escape": true,
+      "gas_hazard_workers": [
+        "mine1_W1",
+        "mine2_W3"
+      ],
+      "min_escape_time": 11.23,
+      "max_escape_time": 16.97
+    },
+    "strong_ventilation": {
+      "all_workers_safe": true,
+      "any_gas_hazard_on_escape": true,
+      "gas_hazard_workers": [
+        "mine1_W1",
+        "mine1_W3",
+        "mine2_W2",
+        "mine2_W3"
+      ],
+      "min_escape_time": 11.23,
+      "max_escape_time": 16.97
+    },
+    "very_fast_ventilation": {
+      "all_workers_safe": true,
+      "any_gas_hazard_on_escape": true,
+      "gas_hazard_workers": [
+        "mine1_W1",
+        "mine1_W2",
+        "mine1_W3",
+        "mine2_W1",
+        "mine2_W2",
+        "mine2_W3"
+      ],
+      "min_escape_time": 11.23,
+      "max_escape_time": 16.97
+    },
+    "extreme_ventilation": {
+      "all_workers_safe": true,
+      "any_gas_hazard_on_escape": true,
+      "gas_hazard_workers": [
+        "mine1_W1",
+        "mine1_W2",
+        "mine1_W3",
+        "mine2_W1",
+        "mine2_W2",
+        "mine2_W3"
+      ],
+      "min_escape_time": 11.23,
+      "max_escape_time": 16.97
+    },
+    "water_coupled_reference": {
+      "all_workers_safe": true,
+      "any_gas_hazard_on_escape": false,
+      "gas_hazard_workers": [],
+      "min_escape_time": 11.23,
+      "max_escape_time": 16.97
+    }
+  },
+  "key_finding": "All workers safe, but gas hazard detected on escape path at 0.5 m/s (same as R3 + gas analysis \u2014 cascade water does not change gas risk)"
+}

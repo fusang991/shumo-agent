@@ -8,8 +8,10 @@
     4931.9,
     10.0
   ],
-  "nodes_count": 663,
+  "nodes_count": 662,
   "max_arrival_time": 3117.51,
-  "mean_arrival_time": 1184.86,
-  "min_arrival_time": 79.22
+  "mean_arrival_time": 1185.39,
+  "min_arrival_time": 79.22,
+  "xlsx_template_node_count": 662,
+  "graph_total_node_count": 663
 }

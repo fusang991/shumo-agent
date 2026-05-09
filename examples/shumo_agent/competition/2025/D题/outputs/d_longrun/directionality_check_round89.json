@@ -1,0 +1,112 @@
+{
+  "M1_R1_vs_DC": {
+    "mine_id": 1,
+    "model_compared": "R1 (Dijkstra) vs R1+DC (direction-constrained)",
+    "total_nodes": 663,
+    "champion": {
+      "reachable": 663,
+      "max_time": 3117.51,
+      "mean_time": 1184.86
+    },
+    "direction_constrained": {
+      "reachable": 663,
+      "max_time": 3117.51,
+      "mean_time": 1184.86
+    },
+    "difference": {
+      "newly_unreachable": 0,
+      "newly_unreachable_pct": 0.0,
+      "max_time_diff_pct": 0.0
+    },
+    "affected_nodes_sample": [],
+    "affected_node_count": 0
+  },
+  "M1_R3vsDC": {
+    "mine_id": 1,
+    "model_compared": "R3 (gravity) vs R3+DC (gravity+direction)",
+    "total_nodes": 663,
+    "champion": {
+      "reachable": 663,
+      "max_time": 3117.51,
+      "mean_time": 1184.86
+    },
+    "direction_constrained": {
+      "reachable": 663,
+      "max_time": 3117.51,
+      "mean_time": 1184.86
+    },
+    "difference": {
+      "newly_unreachable": 0,
+      "newly_unreachable_pct": 0.0,
+      "max_time_diff_pct": 0.0
+    },
+    "affected_nodes_sample": [],
+    "affected_node_count": 0
+  },
+  "M2_R1_vs_DC_R1": {
+    "mine_id": 2,
+    "model_compared": "R1 (Dijkstra) vs R1+DC (direction-constrained)",
+    "total_nodes": 663,
+    "champion": {
+      "reachable": 663,
+      "max_time": 3064.23,
+      "mean_time": 1131.99
+    },
+    "direction_constrained": {
+      "reachable": 28,
+      "max_time": 1426.4,
+      "mean_time": 762.2
+    },
+    "difference": {
+      "newly_unreachable": 635,
+      "newly_unreachable_pct": 95.8,
+      "max_time_diff_pct": -53.9
+    },
+    "affected_nodes_sample": [
+      "P0000",
+      "P0001",
+      "P0002",
+      "P0003",
+      "P0004",
+      "P0005",
+      "P0006",
+      "P0007",
+      "P0008",
+      "P0009"
+    ],
+    "affected_node_count": 635
+  },
+  "M2_R3_vs_DC_R3": {
+    "mine_id": 2,
+    "model_compared": "R3 (gravity) vs R3+DC (gravity+direction)",
+    "total_nodes": 663,
+    "champion": {
+      "reachable": 663,
+      "max_time": 4048.5,
+      "mean_time": 1354.29
+    },
+    "direction_constrained": {
+      "reachable": 28,
+      "max_time": 1426.4,
+      "mean_time": 762.2
+    },
+    "difference": {
+      "newly_unreachable": 635,
+      "newly_unreachable_pct": 95.8,
+      "max_time_diff_pct": -65.2
+    },
+    "affected_nodes_sample": [
+      "P0000",
+      "P0001",
+      "P0002",
+      "P0003",
+      "P0004",
+      "P0005",
+      "P0006",
+      "P0007",
+      "P0008",
+      "P0009"
+    ],
+    "affected_node_count": 635
+  }
+}

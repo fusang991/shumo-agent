@@ -1,0 +1,335 @@
+{
+  "round": 92,
+  "timestamp": "2026-05-04T11:55:11.903550",
+  "verifications": {
+    "Mine1_exits_connected": {
+      "passed": true,
+      "detail": "Disconnected exits: []"
+    },
+    "Mine1_graph_connected": {
+      "passed": true,
+      "detail": "Visited 663/663 nodes"
+    },
+    "Mine2_exits_connected": {
+      "passed": true,
+      "detail": "Disconnected exits: []"
+    },
+    "Mine2_graph_connected": {
+      "passed": true,
+      "detail": "Visited 663/663 nodes"
+    },
+    "Q1_Mine1_monotonic": {
+      "passed": true,
+      "detail": "Monotonicity violations: 0/975"
+    },
+    "Q1_Mine1_source_min_time": {
+      "passed": true,
+      "detail": "Min time node: P0358 = 79.22"
+    },
+    "Q1_Mine2_monotonic": {
+      "passed": true,
+      "detail": "Monotonicity violations: 0/975"
+    },
+    "Q1_Mine2_source_min_time": {
+      "passed": true,
+      "detail": "Min time node: P0358 = 25.83"
+    },
+    "Q2_Mine1_file_exists": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-1_output.xlsx"
+    },
+    "Q2_Mine1_\u5de5\u4eba1\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba1\u9003\u751f\u8def\u5f84"
+    },
+    "Q2_Mine1_\u5de5\u4eba2\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba2\u9003\u751f\u8def\u5f84"
+    },
+    "Q2_Mine1_\u5de5\u4eba3\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba3\u9003\u751f\u8def\u5f84"
+    },
+    "Q2_Mine1_all_workers_filled": {
+      "passed": true,
+      "detail": "All 3 workers must have escape path data"
+    },
+    "Q2_Mine2_file_exists": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q2_result2-2_output.xlsx"
+    },
+    "Q2_Mine2_\u5de5\u4eba1\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba1\u9003\u751f\u8def\u5f84"
+    },
+    "Q2_Mine2_\u5de5\u4eba2\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba2\u9003\u751f\u8def\u5f84"
+    },
+    "Q2_Mine2_\u5de5\u4eba3\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba3\u9003\u751f\u8def\u5f84"
+    },
+    "Q2_Mine2_all_workers_filled": {
+      "passed": true,
+      "detail": "All 3 workers must have escape path data"
+    },
+    "Q3_Mine1_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q3_result3-1_output.xlsx"
+    },
+    "Q3_Mine1_has_data": {
+      "passed": true,
+      "detail": "662 nodes have times"
+    },
+    "Q3_Mine1_max_time_reasonable": {
+      "passed": true,
+      "detail": "Max time: 3046.97 min"
+    },
+    "Q3_Mine2_file": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q3_result3-2_output.xlsx"
+    },
+    "Q3_Mine2_has_data": {
+      "passed": true,
+      "detail": "662 nodes have times"
+    },
+    "Q3_Mine2_max_time_reasonable": {
+      "passed": true,
+      "detail": "Max time: 4048.50 min"
+    },
+    "Q4_Mine1_file_exists": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-1_output.xlsx"
+    },
+    "Q4_Mine1_\u5de5\u4eba1\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba1\u9003\u751f\u8def\u5f84"
+    },
+    "Q4_Mine1_\u5de5\u4eba2\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba2\u9003\u751f\u8def\u5f84"
+    },
+    "Q4_Mine1_\u5de5\u4eba3\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba3\u9003\u751f\u8def\u5f84"
+    },
+    "Q4_Mine2_file_exists": {
+      "passed": true,
+      "detail": "Path: D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\2025\\D\u9898\\outputs\\d_longrun\\q4_result4-2_output.xlsx"
+    },
+    "Q4_Mine2_\u5de5\u4eba1\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba1\u9003\u751f\u8def\u5f84"
+    },
+    "Q4_Mine2_\u5de5\u4eba2\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba2\u9003\u751f\u8def\u5f84"
+    },
+    "Q4_Mine2_\u5de5\u4eba3\u9003\u751f\u8def\u5f84_has_exit": {
+      "passed": true,
+      "detail": "Sheet: \u5de5\u4eba3\u9003\u751f\u8def\u5f84"
+    },
+    "Q2_M1_xlsx_format_compliant": {
+      "passed": true,
+      "detail": "Sheets OK: True, All filled: True"
+    },
+    "Q2_M2_xlsx_format_compliant": {
+      "passed": true,
+      "detail": "Sheets OK: True, All filled: True"
+    },
+    "Q4_M1_xlsx_format_compliant": {
+      "passed": true,
+      "detail": "Sheets OK: True, All filled: True"
+    },
+    "Q4_M2_xlsx_format_compliant": {
+      "passed": true,
+      "detail": "Sheets OK: True, All filled: True"
+    },
+    "R2_Mine1_upper_bound": {
+      "passed": true,
+      "detail": "R2 max=9006.05min, nodes=663"
+    },
+    "R2_Mine1_exceeds_R1": {
+      "passed": true,
+      "detail": "R2 max=9006.05min (should be >> R1 ~3100min)"
+    },
+    "R2_Mine2_upper_bound": {
+      "passed": true,
+      "detail": "R2 max=8952.76min, nodes=663"
+    },
+    "R2_Mine2_exceeds_R1": {
+      "passed": true,
+      "detail": "R2 max=8952.76min (should be >> R1 ~3100min)"
+    },
+    "Manning_Mine1_runs": {
+      "passed": true,
+      "detail": "Manning reached 663/663 nodes"
+    },
+    "Manning_Mine2_runs": {
+      "passed": true,
+      "detail": "Manning reached 663/663 nodes"
+    },
+    "Manning_M2_less_conservative_than_R3": {
+      "passed": true,
+      "detail": "Manning max=3263.55 < R3 max=4048.50"
+    },
+    "Manning_M2_gravity_effect_detectable": {
+      "passed": true,
+      "detail": "Manning M2 max=3263.55 > M1 equivalent +5%"
+    },
+    "Manning_Escape_M1_W1_safe": {
+      "passed": true,
+      "detail": "Escape=3.67min, Manning water min=79.22min"
+    },
+    "Manning_Escape_M1_W2_safe": {
+      "passed": true,
+      "detail": "Escape=1.00min, Manning water min=79.22min"
+    },
+    "Manning_Escape_M1_W3_safe": {
+      "passed": true,
+      "detail": "Escape=1.40min, Manning water min=79.22min"
+    },
+    "Manning_Escape_M2_W1_safe": {
+      "passed": true,
+      "detail": "Escape=1.00min, Manning water min=25.83min"
+    },
+    "Manning_Escape_M2_W2_safe": {
+      "passed": true,
+      "detail": "Escape=1.40min, Manning water min=25.83min"
+    },
+    "Manning_Escape_M2_W3_safe": {
+      "passed": true,
+      "detail": "Escape=3.61min, Manning water min=25.83min"
+    },
+    "Cross_Q1vQ3_Mine1_different": {
+      "passed": true,
+      "detail": "Q1 mean: 1188.73, Q3 mean: 1112.16"
+    },
+    "Cross_Q1vQ3_Mine2_different": {
+      "passed": true,
+      "detail": "Q1 mean: 1349.72, Q3 mean: 1258.32"
+    },
+    "Mine1_flat_z": {
+      "passed": true,
+      "detail": "Z range = 0.00m"
+    },
+    "Mine2_3d_z": {
+      "passed": true,
+      "detail": "Z range = 71.53m"
+    },
+    "Q1_Mine1_has_times": {
+      "passed": true,
+      "detail": "662 times"
+    },
+    "Q1_Mine2_has_times": {
+      "passed": true,
+      "detail": "662 times"
+    },
+    "Gravity_mine2_different_from_mine1": {
+      "passed": true,
+      "detail": "Mine1 max=3117.51, Mine2 max=4048.50, ratio=1.2986"
+    },
+    "Escape_Mine1_W1_safe": {
+      "passed": true,
+      "detail": "Escape=3.67min, Water=79.22min"
+    },
+    "Escape_Mine1_W2_safe": {
+      "passed": true,
+      "detail": "Escape=1.00min, Water=79.22min"
+    },
+    "Escape_Mine1_W3_safe": {
+      "passed": true,
+      "detail": "Escape=1.40min, Water=79.22min"
+    },
+    "Escape_Mine2_W1_safe": {
+      "passed": true,
+      "detail": "Escape=1.00min, Water=25.83min"
+    },
+    "Escape_Mine2_W2_safe": {
+      "passed": true,
+      "detail": "Escape=1.40min, Water=25.83min"
+    },
+    "Escape_Mine2_W3_safe": {
+      "passed": true,
+      "detail": "Escape=3.61min, Water=25.83min"
+    },
+    "Manning_n_escape_robust_across_all_n": {
+      "passed": true,
+      "detail": "n\u2208[0.02,0.07], robust=True"
+    },
+    "Manning_n_M2_low_sensitivity": {
+      "passed": true,
+      "detail": "M2 max time CV over n range: 0.7%"
+    },
+    "Manning_n_gravity_effect_range_documented": {
+      "passed": true,
+      "detail": "Gravity effect range: [3.5%, 6.1%]"
+    },
+    "DualStress_file_exists": {
+      "passed": true,
+      "detail": "dual_stress_analysis.json found, 7 scenarios"
+    },
+    "DualStress_lowQ_crawl_all_safe": {
+      "passed": true,
+      "detail": "At Q=10 x crawl, all workers safe"
+    },
+    "DualStress_highQ_halfspeed_all_safe": {
+      "passed": true,
+      "detail": "At Q=300 x half-speed (2/0.5/1 m/s), all workers safe"
+    },
+    "DualStress_core_findings_present": {
+      "passed": true,
+      "detail": "Core dual-stress findings documented in conclusions"
+    },
+    "Queuing_file_exists": {
+      "passed": true,
+      "detail": "evacuation_queuing_analysis.json found"
+    },
+    "Queuing_independent_evacuation_valid": {
+      "passed": true,
+      "detail": "Independent evacuation assumption valid=True"
+    },
+    "Queuing_max_delay_negligible": {
+      "passed": true,
+      "detail": "Max queuing delay=0.000000min (threshold: 0.001min)"
+    },
+    "Queuing_arrival_spread_confirmed": {
+      "passed": true,
+      "detail": "Worker arrival spread=[5.704600000000001, 5.7051]min (all > 1.0 min)"
+    },
+    "JunctionFlow_file_exists": {
+      "passed": true,
+      "detail": "junction_flow_analysis_results.json found"
+    },
+    "JunctionFlow_M1_flat_consistent": {
+      "passed": true,
+      "detail": "M1 blocked_count=0, max_times_equal=True"
+    },
+    "JunctionFlow_M2_conservative": {
+      "passed": true,
+      "detail": "M2 all-dir reachable=663, blocked=41"
+    },
+    "JunctionFlow_M2_uphill_edges_found": {
+      "passed": true,
+      "detail": "M2 uphill edges=549, affected junctions=335"
+    }
+  },
+  "summary": {
+    "passed": 78,
+    "failed": 0,
+    "total": 78
+  },
+  "q1_mine_times": {
+    "mine1": {
+      "max": 3117.51,
+      "mean": 1185.39,
+      "count": 662
+    },
+    "mine2": {
+      "max": 4048.5,
+      "mean": 1355.14,
+      "count": 662
+    }
+  }
+}

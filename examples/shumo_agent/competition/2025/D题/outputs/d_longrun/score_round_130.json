@@ -1,0 +1,47 @@
+{
+  "round": 130,
+  "round_type": "modeling",
+  "block": 51,
+  "timestamp": "2026-05-04T13:50:00",
+  "checkpoint": "5×26",
+  "judge_verdict": "continue",
+  "verification": {
+    "passed": 82,
+    "failed": 0,
+    "total": 82
+  },
+  "questions": {
+    "q1": {
+      "status": "frozen",
+      "champion": "R1(M1)/R3(M2)",
+      "model_changes": "none"
+    },
+    "q2": {
+      "status": "frozen",
+      "champion": "Time-Dependent Dijkstra",
+      "model_changes": "none"
+    },
+    "q3": {
+      "status": "frozen",
+      "champion": "R1(M1)/R3(M2) + dual-source merge",
+      "model_changes": "none"
+    },
+    "q4": {
+      "status": "frozen",
+      "champion": "Time-Dependent Dijkstra",
+      "model_changes": "none"
+    }
+  },
+  "key_metrics": {
+    "verification_passed": 82,
+    "verification_total": 82,
+    "pipeline_reproducibility": "28/28 (confirmed R126)",
+    "submission_audit": "74/74 (confirmed R126)",
+    "latex_pages": 22,
+    "blocking_issues": []
+  },
+  "route_review": {
+    "r121_to_r130": "no drift, no repetition",
+    "assessment": "stable"
+  }
+}

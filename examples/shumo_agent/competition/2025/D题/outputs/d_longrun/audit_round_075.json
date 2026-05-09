@@ -1,0 +1,242 @@
+{
+  "checks": [
+    {
+      "name": "Q1_M1_max_positive",
+      "passed": true,
+      "detail": "max=3117.51"
+    },
+    {
+      "name": "Q1_M1_mean_positive",
+      "passed": true,
+      "detail": "mean=1184.86"
+    },
+    {
+      "name": "Q1_M2_max_positive",
+      "passed": true,
+      "detail": "max=4048.5"
+    },
+    {
+      "name": "Q1_M2_mean_positive",
+      "passed": true,
+      "detail": "mean=1354.29"
+    },
+    {
+      "name": "result1-1.xlsx_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result1-1.xlsx_sheets",
+      "passed": true,
+      "detail": "node=True, edge=True"
+    },
+    {
+      "name": "result1-1.xlsx_node_times_nonempty",
+      "passed": true,
+      "detail": "662 nodes"
+    },
+    {
+      "name": "result1-2.xlsx_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result1-2.xlsx_sheets",
+      "passed": true,
+      "detail": "node=True, edge=True"
+    },
+    {
+      "name": "result1-2.xlsx_node_times_nonempty",
+      "passed": true,
+      "detail": "662 nodes"
+    },
+    {
+      "name": "result2-1.xlsx_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result2-1.xlsx_sheets",
+      "passed": true,
+      "detail": "sheets=['\u5de5\u4eba1\u9003\u751f\u8def\u5f84', '\u5de5\u4eba2\u9003\u751f\u8def\u5f84', '\u5de5\u4eba3\u9003\u751f\u8def\u5f84']"
+    },
+    {
+      "name": "result2-1.xlsx_W1_has_escape",
+      "passed": true,
+      "detail": "escape=3.67min"
+    },
+    {
+      "name": "result2-1.xlsx_W2_has_escape",
+      "passed": true,
+      "detail": "escape=1.00min"
+    },
+    {
+      "name": "result2-1.xlsx_W3_has_escape",
+      "passed": true,
+      "detail": "escape=1.40min"
+    },
+    {
+      "name": "result2-2.xlsx_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result2-2.xlsx_sheets",
+      "passed": true,
+      "detail": "sheets=['\u5de5\u4eba1\u9003\u751f\u8def\u5f84', '\u5de5\u4eba2\u9003\u751f\u8def\u5f84', '\u5de5\u4eba3\u9003\u751f\u8def\u5f84']"
+    },
+    {
+      "name": "result2-2.xlsx_W1_has_escape",
+      "passed": true,
+      "detail": "escape=1.00min"
+    },
+    {
+      "name": "result2-2.xlsx_W2_has_escape",
+      "passed": true,
+      "detail": "escape=1.40min"
+    },
+    {
+      "name": "result2-2.xlsx_W3_has_escape",
+      "passed": true,
+      "detail": "escape=3.61min"
+    },
+    {
+      "name": "result3-1.xlsx_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result3-1.xlsx_sheets",
+      "passed": true,
+      "detail": "node=True, edge=True"
+    },
+    {
+      "name": "result3-1.xlsx_node_times_nonempty",
+      "passed": true,
+      "detail": "662 nodes"
+    },
+    {
+      "name": "result3-2.xlsx_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result3-2.xlsx_sheets",
+      "passed": true,
+      "detail": "node=True, edge=True"
+    },
+    {
+      "name": "result3-2.xlsx_node_times_nonempty",
+      "passed": true,
+      "detail": "662 nodes"
+    },
+    {
+      "name": "result4-1.xlsx_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result4-1.xlsx_sheets",
+      "passed": true,
+      "detail": "sheets=['\u5de5\u4eba1\u9003\u751f\u8def\u5f84', '\u5de5\u4eba2\u9003\u751f\u8def\u5f84', '\u5de5\u4eba3\u9003\u751f\u8def\u5f84']"
+    },
+    {
+      "name": "result4-1.xlsx_W1_has_escape",
+      "passed": true,
+      "detail": "escape=3.67min"
+    },
+    {
+      "name": "result4-1.xlsx_W2_has_escape",
+      "passed": true,
+      "detail": "escape=1.00min"
+    },
+    {
+      "name": "result4-1.xlsx_W3_has_escape",
+      "passed": true,
+      "detail": "escape=1.40min"
+    },
+    {
+      "name": "result4-2.xlsx_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "result4-2.xlsx_sheets",
+      "passed": true,
+      "detail": "sheets=['\u5de5\u4eba1\u9003\u751f\u8def\u5f84', '\u5de5\u4eba2\u9003\u751f\u8def\u5f84', '\u5de5\u4eba3\u9003\u751f\u8def\u5f84']"
+    },
+    {
+      "name": "result4-2.xlsx_W1_has_escape",
+      "passed": true,
+      "detail": "escape=1.00min"
+    },
+    {
+      "name": "result4-2.xlsx_W2_has_escape",
+      "passed": true,
+      "detail": "escape=1.40min"
+    },
+    {
+      "name": "result4-2.xlsx_W3_has_escape",
+      "passed": true,
+      "detail": "escape=3.61min"
+    },
+    {
+      "name": "Q1_M1_result_vs_q_prefix_consistent",
+      "passed": true,
+      "detail": "662/662 nodes match"
+    },
+    {
+      "name": "Q1_M2_result_vs_q_prefix_consistent",
+      "passed": true,
+      "detail": "662/662 nodes match"
+    },
+    {
+      "name": "Paper_contains_value_3117",
+      "passed": true,
+      "detail": "Found 1 times"
+    },
+    {
+      "name": "Paper_contains_value_4048",
+      "passed": true,
+      "detail": "Found 2 times"
+    },
+    {
+      "name": "Paper_contains_value_1184",
+      "passed": false,
+      "detail": "Found 0 times"
+    },
+    {
+      "name": "Paper_contains_value_1354",
+      "passed": false,
+      "detail": "Found 0 times"
+    },
+    {
+      "name": "Paper_contains_value_3064",
+      "passed": false,
+      "detail": "Found 0 times"
+    },
+    {
+      "name": "Paper_contains_value_3263",
+      "passed": false,
+      "detail": "Found 0 times"
+    },
+    {
+      "name": "Paper_contains_escape_11.23",
+      "passed": true,
+      "detail": "Found 1 times"
+    },
+    {
+      "name": "Paper_contains_escape_16.97",
+      "passed": true,
+      "detail": "Found 1 times"
+    },
+    {
+      "name": "Paper_contains_verification_78",
+      "passed": false,
+      "detail": "Found 1 times"
+    }
+  ],
+  "passed": 42,
+  "failed": 5,
+  "total": 47
+}

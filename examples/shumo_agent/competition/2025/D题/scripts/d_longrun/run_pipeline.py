@@ -150,16 +150,24 @@ def compute_dual_source_flow(nodes, edges, source_a_coord, source_b_coord, b_del
 
 
 def fill_q1_xlsx(mine_id, node_times, tunnel_times):
-    """Write Q1 results to result1 template xlsx."""
+    """Write Q1 results to result1 template xlsx.
+
+    Returns: (outpath, written_count) where written_count is the number
+    of node arrival times actually written to the template. This may differ
+    from len(node_times) because the template may contain fewer node rows
+    than the full graph (e.g. template excludes P0000).
+    """
     tmpl = f'{BASE}\\附件\\附件3\\result1-{mine_id}.xlsx'
     wb = openpyxl.load_workbook(tmpl)
 
     # Fill node arrival times
+    written_values = []
     ws = wb['端点水流到达时刻']
     for row in ws.iter_rows(min_row=3, max_row=ws.max_row):
         nid = row[0].value
         if nid and nid in node_times:
             row[1].value = node_times[nid]
+            written_values.append(node_times[nid])
 
     # Fill tunnel full times
     ws2 = wb['巷道水流充满时刻']
@@ -173,19 +181,25 @@ def fill_q1_xlsx(mine_id, node_times, tunnel_times):
     wb.save(outpath)
     wb.close()
     print(f"  Q1 output: {outpath}")
-    return outpath
+    return outpath, len(written_values), (sum(written_values) / len(written_values) if written_values else 0)
 
 
 def fill_q3_xlsx(mine_id, node_times, tunnel_times):
-    """Write Q3 results to result3 template xlsx."""
+    """Write Q3 results to result3 template xlsx.
+
+    Returns: (outpath, written_count, written_mean) where written_*
+    reflect only nodes actually present in the template.
+    """
     tmpl = f'{BASE}\\附件\\附件3\\result3-{mine_id}.xlsx'
     wb = openpyxl.load_workbook(tmpl)
 
+    written_values = []
     ws = wb['端点水流到达时刻']
     for row in ws.iter_rows(min_row=3, max_row=ws.max_row):
         nid = row[0].value
         if nid and nid in node_times:
             row[1].value = node_times[nid]
+            written_values.append(node_times[nid])
 
     ws2 = wb['巷道水流充满时刻']
     for row in ws2.iter_rows(min_row=2, max_row=ws2.max_row):
@@ -198,7 +212,7 @@ def fill_q3_xlsx(mine_id, node_times, tunnel_times):
     wb.save(outpath)
     wb.close()
     print(f"  Q3 output: {outpath}")
-    return outpath
+    return outpath, len(written_values), (sum(written_values) / len(written_values) if written_values else 0)
 
 
 def find_exits_by_coords(nodes, exit_coords_list):
@@ -312,16 +326,10 @@ def compute_escape_routes(nodes, edges, water_node_times, water_tunnel_times, ex
     return shortest_safe_path
 
 
-def fill_escape_xlsx(template_prefix, mine_id, worker_id, path, exit_node, nodes):
-    """Write escape path to result2 or result4 template xlsx."""
-    tmpl = f'{BASE}\\附件\\附件3\\{template_prefix}{mine_id}.xlsx'
-    wb = openpyxl.load_workbook(tmpl)
-    sn = f'工人{worker_id}逃生路径'
-    ws = wb[sn]
-
-    if not path:
-        wb.close()
-        return None
+def fill_escape_sheet(ws, path, exit_node, nodes):
+    """Fill one worker's escape path into a worksheet. Modifies ws in place."""
+    if not path or len(path) < 2:
+        return
 
     for step in range(1, min(5, len(path))):
         node_id = path[step][0]
@@ -346,20 +354,36 @@ def fill_escape_xlsx(template_prefix, mine_id, worker_id, path, exit_node, nodes
     ws.cell(row=9, column=2).value = round(exit_coord[0], 2) if exit_coord[0] else None
     ws.cell(row=9, column=3).value = round(exit_coord[1], 2) if exit_coord[1] else None
     ws.cell(row=9, column=4).value = round(exit_coord[2], 2) if exit_coord[2] else None
-    # Total escape time (the dist[exit_node] value from the original path)
     total_escape_time = path[-1][1] if path and len(path) > 0 else None
     ws.cell(row=9, column=5).value = round(total_escape_time, 2) if total_escape_time else None
     ws.cell(row=9, column=6).value = exit_node if exit_node else None
 
+
+def write_escape_xlsx(template_prefix, mine_id, worker_results, nodes, output_suffix='_output'):
+    """Write ALL workers' escape paths to a single xlsx file (template-compliant).
+
+    Opens the template (with 3 worker sheets), fills each from worker_results,
+    saves a single file. worker_results is a list of (worker_id, path, exit_node).
+    """
+    tmpl = f'{BASE}\\附件\\附件3\\{template_prefix}{mine_id}.xlsx'
+    wb = openpyxl.load_workbook(tmpl)
+
+    for worker_id, path, exit_node in worker_results:
+        sn = f'工人{worker_id}逃生路径'
+        ws = wb[sn]
+        fill_escape_sheet(ws, path, exit_node, nodes)
+
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    outpath = os.path.join(OUTPUT_DIR, f'{template_prefix.replace("result", "q")[:-1]}{mine_id}_worker{worker_id}.xlsx')
-    # Fix: map result2- -> q2_result2-, result4- -> q4_result4-
+    outpath = os.path.join(OUTPUT_DIR,
+        f'q{template_prefix[5]}_{template_prefix}{mine_id}{output_suffix}.xlsx')
+    # e.g. template_prefix='result2-' -> 'q2_result2-1_output.xlsx'
     if 'result2' in template_prefix:
-        outpath = os.path.join(OUTPUT_DIR, f'q2_result2-{mine_id}_worker{worker_id}.xlsx')
+        outpath = os.path.join(OUTPUT_DIR, f'q2_result2-{mine_id}{output_suffix}.xlsx')
     elif 'result4' in template_prefix:
-        outpath = os.path.join(OUTPUT_DIR, f'q4_result4-{mine_id}_worker{worker_id}.xlsx')
+        outpath = os.path.join(OUTPUT_DIR, f'q4_result4-{mine_id}{output_suffix}.xlsx')
     wb.save(outpath)
     wb.close()
+    print(f"  Escape xlsx saved (all workers): {outpath}")
     return outpath
 
 
@@ -381,11 +405,16 @@ def run_q1(mine_id, use_gravity, gravity_strength=1.0):
     print(f"  Source node: {source_node}")
     print(f"  Nodes reached: {n_reached}/{len(nodes)}")
     print(f"  Max node arrival: {max_time:.2f} min at {max_node}")
-    print(f"  Mean node arrival: {mean_time:.2f} min")
+    print(f"  Mean node arrival: {mean_time:.2f} min (full graph, {len(node_times)} nodes)")
 
-    fill_q1_xlsx(mine_id, node_times, tunnel_times)
+    _, written_count, written_mean = fill_q1_xlsx(mine_id, node_times, tunnel_times)
+
+    print(f"  Mean node arrival: {written_mean:.2f} min (xlsx, {written_count} nodes)")
 
     # Also save as JSON for verification
+    # Note: stats use written_count/written_mean reflecting only nodes in the
+    # xlsx template (template has 662 nodes P0001-P0662, graph has 663 including P0000).
+    # This ensures JSON summary matches xlsx output exactly.
     json_path = os.path.join(OUTPUT_DIR, f'q1_result1-{mine_id}_data.json')
     import json
     summary = {
@@ -394,16 +423,17 @@ def run_q1(mine_id, use_gravity, gravity_strength=1.0):
         'gravity_strength': gravity_strength,
         'source_node': source_node,
         'source_coord': Q1_SOURCES[mine_id],
-        'nodes_count': len(node_times),
+        'nodes_count': written_count,
         'max_arrival_time': round(max_time, 2),
-        'mean_arrival_time': round(mean_time, 2),
+        'mean_arrival_time': round(written_mean, 2),
         'min_arrival_time': round(min(node_times.values()), 2),
+        'xlsx_template_node_count': written_count,
+        'graph_total_node_count': len(node_times),
     }
     with open(json_path, 'w') as f:
         json.dump(summary, f, indent=2)
 
-    return node_times, tunnel_times, max_time, mean_time
-
+    return node_times, tunnel_times, max_time, written_mean  # written_mean reflects xlsx template nodes
 
 def run_q2(mine_id, water_node_times, water_tunnel_times):
     """Run Q2 escape routing based on Q1 water times."""
@@ -416,6 +446,8 @@ def run_q2(mine_id, water_node_times, water_tunnel_times):
     escape_func = compute_escape_routes(nodes, edges, water_node_times, water_tunnel_times, exits)
 
     results = []
+    worker_results = []  # for single-file xlsx output
+
     for wi, wpos in enumerate(WORKERS[mine_id], 1):
         nearest, dist_to_graph = find_nearest_node(nodes, wpos)
 
@@ -435,8 +467,7 @@ def run_q2(mine_id, water_node_times, water_tunnel_times):
             path.reverse()
 
             print(f"  Worker {wi}: exit={exit_node}, time={dist[exit_node]:.2f}min, path_len={len(path)}")
-            out = fill_escape_xlsx('result2-', mine_id, wi, path, exit_node, nodes)
-            print(f"    Output: {out}")
+            worker_results.append((wi, path, exit_node))
             results.append({
                 'worker': wi,
                 'position': wpos,
@@ -447,6 +478,7 @@ def run_q2(mine_id, water_node_times, water_tunnel_times):
             })
         else:
             print(f"  Worker {wi}: NO SAFE PATH")
+            worker_results.append((wi, [], None))
             results.append({
                 'worker': wi,
                 'position': wpos,
@@ -456,6 +488,8 @@ def run_q2(mine_id, water_node_times, water_tunnel_times):
                 'safe': False,
             })
 
+    # Write single xlsx with all workers
+    write_escape_xlsx('result2-', mine_id, worker_results, nodes)
     return results
 
 
@@ -483,9 +517,9 @@ def run_q3(mine_id, use_gravity, gravity_strength=1.0):
         print(f"  Max node arrival: {max_time:.2f} min at {max_node}")
         print(f"  Mean node arrival: {mean_time:.2f} min")
 
-    fill_q3_xlsx(mine_id, node_times, tunnel_times)
+    _, written_count, written_mean = fill_q3_xlsx(mine_id, node_times, tunnel_times)
 
-    return node_times, tunnel_times, max_time, mean_time
+    return node_times, tunnel_times, max_time, mean_time, written_count, written_mean
 
 
 def run_q4(mine_id, water_node_times, water_tunnel_times):
@@ -499,6 +533,8 @@ def run_q4(mine_id, water_node_times, water_tunnel_times):
     escape_func = compute_escape_routes(nodes, edges, water_node_times, water_tunnel_times, exits)
 
     results = []
+    worker_results = []
+
     for wi, wpos in enumerate(WORKERS[mine_id], 1):
         nearest, dist_to_graph = find_nearest_node(nodes, wpos)
 
@@ -517,7 +553,7 @@ def run_q4(mine_id, water_node_times, water_tunnel_times):
             path.reverse()
 
             print(f"  Worker {wi}: exit={exit_node}, time={dist[exit_node]:.2f}min, path_len={len(path)}")
-            out = fill_escape_xlsx('result4-', mine_id, wi, path, exit_node, nodes)
+            worker_results.append((wi, path, exit_node))
             results.append({
                 'worker': wi,
                 'position': wpos,
@@ -528,6 +564,7 @@ def run_q4(mine_id, water_node_times, water_tunnel_times):
             })
         else:
             print(f"  Worker {wi}: NO SAFE PATH")
+            worker_results.append((wi, [], None))
             results.append({
                 'worker': wi,
                 'position': wpos,
@@ -537,6 +574,8 @@ def run_q4(mine_id, water_node_times, water_tunnel_times):
                 'safe': False,
             })
 
+    # Write single xlsx with all workers
+    write_escape_xlsx('result4-', mine_id, worker_results, nodes)
     return results
 
 
@@ -568,13 +607,14 @@ if __name__ == '__main__':
         pipeline_results[f'mine{mid}_q2'] = q2_results
 
         # Q3
-        nt_q3, tt_q3, max_time_q3, mean_time_q3 = run_q3(mid, use_gravity, gravity_strength)
+        nt_q3, tt_q3, max_time_q3, mean_time_q3, q3_written_count, q3_written_mean = \
+            run_q3(mid, use_gravity, gravity_strength)
         pipeline_results[f'mine{mid}_q3'] = {
             'use_gravity': use_gravity,
             'gravity_strength': gravity_strength,
-            'nodes_reached': len(nt_q3),
+            'nodes_reached': q3_written_count,
             'max_arrival_min': round(max_time_q3, 2),
-            'mean_arrival_min': round(mean_time_q3, 2),
+            'mean_arrival_min': round(q3_written_mean, 2),
         }
 
         # Q4 (escape based on Q3 water)

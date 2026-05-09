@@ -1,0 +1,92 @@
+{
+  "round": 125,
+  "round_type": "modeling",
+  "checkpoint": "5-round",
+  "block": 49,
+  "round_in_block": 2,
+  "questions": {
+    "q1": "frozen (R1 for M1 / R3 for M2)",
+    "q2": "frozen (Time-Dependent Dijkstra + dynamic flooding + problem speeds)",
+    "q3": "frozen (R1/R3 per mine, dual-source merge)",
+    "q4": "frozen (same as Q2 with Q3 water data)",
+    "question_mapping": "q1=water arrival (Q1), q2=escape (Q2), q3=water flow dual (Q3), q4=escape dual (Q4)"
+  },
+  "main_route": {
+    "route_candidates_count": 3,
+    "gate_passed": true,
+    "champion": "R1 (M1) / R3 (M2)",
+    "challenger": "R2 (volume BFS), Manning, Cascade, Gas, PSA",
+    "candidate": "Multi-constraint evacuation framework"
+  },
+  "model_selection": {
+    "model_hypothesis_count": 15,
+    "champion_by_question": {
+      "q1": "R1(M1)/R3(M2)",
+      "q2": "Time-Dependent Dijkstra + dynamic flooding + problem speeds",
+      "q3": "R1(M1)/R3(M2)",
+      "q4": "Time-Dependent Dijkstra + dynamic flooding + problem speeds"
+    },
+    "frozen_by_question": {
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "q4": true
+    }
+  },
+  "verification": {
+    "has_independent_verifier": true,
+    "last_verification": "round_124",
+    "passed": 82,
+    "failed": 0,
+    "total": 82
+  },
+  "consistency": {
+    "xlsx_json_consistent": "pass",
+    "xlsx_json_note": "Confirmed since Block 33 fix.",
+    "paper_json_consistent": "pass",
+    "paper_json_note": "Confirmed at R123 compilation. All key values consistent."
+  },
+  "claims": {
+    "unproven_optimal_or_infeasible_claims": [],
+    "search_ranges_recorded": true,
+    "candidate_count_recorded": true,
+    "blocking_issues": []
+  },
+  "comparisons": {
+    "has_old_new_comparison": true,
+    "has_cross_model_comparison": true,
+    "has_manning_comparison": true,
+    "has_multi_constraint_comparison": true,
+    "has_boundary_analysis": true,
+    "has_notification_delay_sensitivity": true,
+    "has_water_depth_refinement": true,
+    "has_escape_bottleneck_analysis": true,
+    "has_manning_n_sensitivity": true,
+    "has_extended_uncertainty_with_n": true,
+    "has_exit_blocking_analysis": true,
+    "has_dual_stress_analysis": true,
+    "has_evacuation_queuing_analysis": true,
+    "has_junction_flow_analysis": true,
+    "has_submission_audit": true,
+    "has_pipeline_reproducibility": true,
+    "has_directionality_check": true,
+    "has_cascade_flood_comparison": true,
+    "has_assumption_audit": true,
+    "has_narrative_rationale": true,
+    "has_gas_dispersion_analysis": true,
+    "has_combined_worst_case_analysis": true,
+    "has_probabilistic_safety_assessment": true
+  },
+  "gate_passed": true,
+  "blocking_issues": [],
+  "10_round_review": {
+    "range": "R116-R125",
+    "drift_detected": false,
+    "repetition_detected": false,
+    "assessment": "No drift. All 4 questions remain frozen. Block 49 is standard maintenance following established pattern.",
+    "adversarial_judge_verdict": "CONTINUE",
+    "adversarial_judge_questions_passed": 7,
+    "adversarial_judge_blocking_issues": 0
+  },
+  "next_suggestion": "R126: Deep verification sweep (pipeline + verification + reproducibility + audit + LaTeX). R127: Block summary."
+}

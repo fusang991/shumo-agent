@@ -5,7 +5,7 @@
     "gravity_strength": 1.0,
     "nodes_reached": 663,
     "max_arrival_min": 3117.51,
-    "mean_arrival_min": 1184.86
+    "mean_arrival_min": 1185.39
   },
   "mine1_q2": [
     {
@@ -48,9 +48,9 @@
   "mine1_q3": {
     "use_gravity": false,
     "gravity_strength": 1.0,
-    "nodes_reached": 663,
+    "nodes_reached": 662,
     "max_arrival_min": 3046.97,
-    "mean_arrival_min": 1105.85
+    "mean_arrival_min": 1106.26
   },
   "mine1_q4": [
     {
@@ -95,7 +95,7 @@
     "gravity_strength": 1.0,
     "nodes_reached": 663,
     "max_arrival_min": 4048.5,
-    "mean_arrival_min": 1354.29
+    "mean_arrival_min": 1355.14
   },
   "mine2_q2": [
     {
@@ -138,9 +138,9 @@
   "mine2_q3": {
     "use_gravity": true,
     "gravity_strength": 1.0,
-    "nodes_reached": 663,
+    "nodes_reached": 662,
     "max_arrival_min": 4048.5,
-    "mean_arrival_min": 1262.89
+    "mean_arrival_min": 1263.6
   },
   "mine2_q4": [
     {

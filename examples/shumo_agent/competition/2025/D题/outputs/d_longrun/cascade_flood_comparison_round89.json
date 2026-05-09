@@ -1,0 +1,18 @@
+{
+  "model": "cascade_vs_r3_m2",
+  "r3": {
+    "max_arrival": 4048.5,
+    "mean_arrival": 1354.29
+  },
+  "cascade": {
+    "max_arrival": 13159.66,
+    "mean_arrival": 7713.47,
+    "num_phases": 37
+  },
+  "template_impact": {
+    "r3_mean": 1355.14,
+    "cascade_mean": 7716.69,
+    "pct_diff": 469.4
+  },
+  "escape_impact": "none"
+}

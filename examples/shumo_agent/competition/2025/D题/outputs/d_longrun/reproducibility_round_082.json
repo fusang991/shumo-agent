@@ -1,0 +1,151 @@
+{
+  "round": 82,
+  "timestamp": "2026-05-04T13:43:01.462129",
+  "checks": [
+    {
+      "name": "M1 Q1 runs successfully",
+      "status": "PASS",
+      "detail": "max=3117.51"
+    },
+    {
+      "name": "M1 Q2 runs successfully",
+      "status": "PASS",
+      "detail": "workers=3"
+    },
+    {
+      "name": "M1 Q2 Worker 1 safe",
+      "status": "PASS",
+      "detail": "time=14.85"
+    },
+    {
+      "name": "M1 Q2 Worker 2 safe",
+      "status": "PASS",
+      "detail": "time=11.23"
+    },
+    {
+      "name": "M1 Q2 Worker 3 safe",
+      "status": "PASS",
+      "detail": "time=16.94"
+    },
+    {
+      "name": "M1 Q3 runs successfully",
+      "status": "PASS",
+      "detail": "max=3046.97"
+    },
+    {
+      "name": "M1 Q4 runs successfully",
+      "status": "PASS",
+      "detail": "workers=3"
+    },
+    {
+      "name": "M1 Q4 Worker 1 safe",
+      "status": "PASS",
+      "detail": "time=14.85"
+    },
+    {
+      "name": "M1 Q4 Worker 2 safe",
+      "status": "PASS",
+      "detail": "time=11.23"
+    },
+    {
+      "name": "M1 Q4 Worker 3 safe",
+      "status": "PASS",
+      "detail": "time=16.94"
+    },
+    {
+      "name": "M1 Q1 max matches reference",
+      "status": "PASS",
+      "detail": "new=3117.51, ref=3117.51"
+    },
+    {
+      "name": "M1 Q1 mean matches reference",
+      "status": "PASS",
+      "detail": "new=1185.39, ref=1185.39"
+    },
+    {
+      "name": "M1 Q3 max matches reference",
+      "status": "PASS",
+      "detail": "new=3046.97, ref=3046.97"
+    },
+    {
+      "name": "M2 Q1 runs successfully",
+      "status": "PASS",
+      "detail": "max=4048.50"
+    },
+    {
+      "name": "M2 Q2 runs successfully",
+      "status": "PASS",
+      "detail": "workers=3"
+    },
+    {
+      "name": "M2 Q2 Worker 1 safe",
+      "status": "PASS",
+      "detail": "time=11.26"
+    },
+    {
+      "name": "M2 Q2 Worker 2 safe",
+      "status": "PASS",
+      "detail": "time=16.97"
+    },
+    {
+      "name": "M2 Q2 Worker 3 safe",
+      "status": "PASS",
+      "detail": "time=14.58"
+    },
+    {
+      "name": "M2 Q3 runs successfully",
+      "status": "PASS",
+      "detail": "max=4048.50"
+    },
+    {
+      "name": "M2 Q4 runs successfully",
+      "status": "PASS",
+      "detail": "workers=3"
+    },
+    {
+      "name": "M2 Q4 Worker 1 safe",
+      "status": "PASS",
+      "detail": "time=11.26"
+    },
+    {
+      "name": "M2 Q4 Worker 2 safe",
+      "status": "PASS",
+      "detail": "time=16.97"
+    },
+    {
+      "name": "M2 Q4 Worker 3 safe",
+      "status": "PASS",
+      "detail": "time=14.58"
+    },
+    {
+      "name": "M2 Q1 max matches reference",
+      "status": "PASS",
+      "detail": "new=4048.5, ref=4048.5"
+    },
+    {
+      "name": "M2 Q1 mean matches reference",
+      "status": "PASS",
+      "detail": "new=1355.14, ref=1355.14"
+    },
+    {
+      "name": "M2 Q3 max matches reference",
+      "status": "PASS",
+      "detail": "new=4048.5, ref=4048.5"
+    },
+    {
+      "name": "Verification_R82_all_passed",
+      "status": "PASS",
+      "detail": "passed=82/82"
+    },
+    {
+      "name": "Verification_R82_full_count",
+      "status": "PASS",
+      "detail": "total=82"
+    }
+  ],
+  "summary": {
+    "passed": 28,
+    "failed": 0,
+    "total": 28
+  }
+}

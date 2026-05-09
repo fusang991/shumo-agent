@@ -1,0 +1,382 @@
+{
+  "round": 81,
+  "timestamp": "2026-05-04T13:43:04.699459",
+  "checks": [
+    {
+      "name": "File exists: q1_result1-1_output.xlsx",
+      "status": "PASS",
+      "detail": "size=32961"
+    },
+    {
+      "name": "File exists: q2_result2-1_output.xlsx",
+      "status": "PASS",
+      "detail": "size=7886"
+    },
+    {
+      "name": "File exists: q3_result3-1_output.xlsx",
+      "status": "PASS",
+      "detail": "size=32904"
+    },
+    {
+      "name": "File exists: q4_result4-1_output.xlsx",
+      "status": "PASS",
+      "detail": "size=7886"
+    },
+    {
+      "name": "File exists: q1_result1-1_data.json",
+      "status": "PASS",
+      "detail": "size=352"
+    },
+    {
+      "name": "File exists: q1_result1-2_output.xlsx",
+      "status": "PASS",
+      "detail": "size=32957"
+    },
+    {
+      "name": "File exists: q2_result2-2_output.xlsx",
+      "status": "PASS",
+      "detail": "size=7960"
+    },
+    {
+      "name": "File exists: q3_result3-2_output.xlsx",
+      "status": "PASS",
+      "detail": "size=32897"
+    },
+    {
+      "name": "File exists: q4_result4-2_output.xlsx",
+      "status": "PASS",
+      "detail": "size=7894"
+    },
+    {
+      "name": "File exists: q1_result1-2_data.json",
+      "status": "PASS",
+      "detail": "size=351"
+    },
+    {
+      "name": "Q1 M1: node arrival sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q1 M1: tunnel fill sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q1 M1: node data rows > 0",
+      "status": "PASS",
+      "detail": "count=662"
+    },
+    {
+      "name": "Q1 M1: max_time > 0",
+      "status": "PASS",
+      "detail": "max=3117.51"
+    },
+    {
+      "name": "Q1 M1: tunnel data rows > 0",
+      "status": "PASS",
+      "detail": "count=976"
+    },
+    {
+      "name": "Q1 M2: node arrival sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q1 M2: tunnel fill sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q1 M2: node data rows > 0",
+      "status": "PASS",
+      "detail": "count=662"
+    },
+    {
+      "name": "Q1 M2: max_time > 0",
+      "status": "PASS",
+      "detail": "max=4048.50"
+    },
+    {
+      "name": "Q1 M2: tunnel data rows > 0",
+      "status": "PASS",
+      "detail": "count=976"
+    },
+    {
+      "name": "Q3 M1: node arrival sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q3 M1: tunnel fill sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q3 M1: node data rows > 0",
+      "status": "PASS",
+      "detail": "count=662"
+    },
+    {
+      "name": "Q3 M1: max_time > 0",
+      "status": "PASS",
+      "detail": "max=3046.97"
+    },
+    {
+      "name": "Q3 M1: tunnel data rows > 0",
+      "status": "PASS",
+      "detail": "count=976"
+    },
+    {
+      "name": "Q3 M2: node arrival sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q3 M2: tunnel fill sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q3 M2: node data rows > 0",
+      "status": "PASS",
+      "detail": "count=662"
+    },
+    {
+      "name": "Q3 M2: max_time > 0",
+      "status": "PASS",
+      "detail": "max=4048.50"
+    },
+    {
+      "name": "Q3 M2: tunnel data rows > 0",
+      "status": "PASS",
+      "detail": "count=976"
+    },
+    {
+      "name": "Q2 M1: sheet 工人1逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M1: 工人1逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M1: sheet 工人2逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M1: 工人2逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M1: sheet 工人3逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M1: 工人3逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M2: sheet 工人1逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M2: 工人1逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M2: sheet 工人2逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M2: 工人2逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M2: sheet 工人3逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 M2: 工人3逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M1: sheet 工人1逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M1: 工人1逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M1: sheet 工人2逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M1: 工人2逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M1: sheet 工人3逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M1: 工人3逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M2: sheet 工人1逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M2: 工人1逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M2: sheet 工人2逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M2: 工人2逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M2: sheet 工人3逃生路径",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 M2: 工人3逃生路径 exit reached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JSON-xlsx max consistent M1",
+      "status": "PASS",
+      "detail": "xlsx_max=3117.51, json_max=3117.51"
+    },
+    {
+      "name": "JSON-xlsx mean consistent M1",
+      "status": "PASS",
+      "detail": "xlsx_mean=1185.39, json_mean=1185.39"
+    },
+    {
+      "name": "Q1 M1 data has source_node",
+      "status": "PASS",
+      "detail": "source=P0358"
+    },
+    {
+      "name": "Q1 M1 data has use_gravity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "JSON-xlsx max consistent M2",
+      "status": "PASS",
+      "detail": "xlsx_max=4048.5, json_max=4048.5"
+    },
+    {
+      "name": "JSON-xlsx mean consistent M2",
+      "status": "PASS",
+      "detail": "xlsx_mean=1355.14, json_mean=1355.14"
+    },
+    {
+      "name": "Q1 M2 data has source_node",
+      "status": "PASS",
+      "detail": "source=P0358"
+    },
+    {
+      "name": "Q1 M2 data has use_gravity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Paper TEX exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Paper PDF exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Paper has sections",
+      "status": "PASS",
+      "detail": "length=33035"
+    },
+    {
+      "name": "Paper has equations",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Paper has figures",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Paper has tables",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Paper has Q1 M1 max arrival=3117.51",
+      "status": "PASS",
+      "detail": "value=3117.51"
+    },
+    {
+      "name": "Paper has Q1 M2 max arrival=4048.50",
+      "status": "PASS",
+      "detail": "value=4048.50"
+    },
+    {
+      "name": "Paper has Gravity effect %=29.9",
+      "status": "PASS",
+      "detail": "value=29.9"
+    },
+    {
+      "name": "Paper has M2 max Z=71.53",
+      "status": "PASS",
+      "detail": "value=71.53"
+    },
+    {
+      "name": "Paper has Safety factor M2=14",
+      "status": "PASS",
+      "detail": "value=14"
+    },
+    {
+      "name": "Paper has Safety factor M1=33",
+      "status": "PASS",
+      "detail": "value=33"
+    }
+  ],
+  "summary": {
+    "passed": 74,
+    "failed": 0,
+    "total": 74,
+    "warnings": 0
+  }
+}
