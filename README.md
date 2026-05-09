@@ -41,6 +41,7 @@ uv sync --extra convert
 - 模型接口可自由接入：接口密钥环境变量、基础地址、模型名、小模型名统一放在根目录 `model.yaml`，不需要改源码。
 - 完整闭环：每段内部跑 10 个会话；默认批处理为 10 段，共 100 个会话。每段都能继续读取历史产物，避免从头重复。
 - 强验证机制：通过 `MODEL_SELECTION.md`、`PAPER_STORYLINE.md`、`scoreboard.json`、阶段裁判报告和独立验证脚本，把“做了什么”和“为什么可信”留下证据。
+- 图表友好：数模论文默认鼓励使用信息密度高、可复现、彩色但克制的图表，让关键模型结论能被评委快速读出来。
 - 引擎边界清晰：`src/engine/` 尽量保持 Claude Code 原样，数模逻辑、提示词、技能和批处理都在外层组织。
 
 ## 快速开始与配置
@@ -104,6 +105,8 @@ uv run freeecode-markitdown .\competition\current\2026_MCM_Problem_B.pdf --outpu
 - `config/batch/*.json`：配置批处理文件名、日志目录、总段数、每段会话数，以及每段调用哪些运行配置。
 - `config/skills/shumo/`：放数模专用技能，例如问题框定、目标函数、裁判审稿、论文润色。
 - `config/templates/shumo/`：放论文模板、格式规范和提交模板。
+
+图表风格这类“比赛表达偏好”建议放在 `config/skills/shumo/`，尤其是 `shumo` 和 `paper-polish` 两个 skill 中。系统提示词只保留全局边界和长期稳定规则；彩色图、caption 写法、图表审稿标准更适合由 skill 控制，后续也方便按不同比赛或题型调整。
 
 默认当前题的配置是：
 

@@ -58,3 +58,12 @@ Choose the Markdown output location based on the project. Keep converted files c
 - Keep paper claims aligned with actual code outputs and data.
 - Maintain a single `champion` model per question; other models are challengers or rejected alternatives unless a documented switch occurs.
 - Strong claims such as "optimal", "infeasible", "robust", "significant", "diagnostic", or "clinically actionable" require recorded evidence and scope limits.
+
+## 图表与可视化规范
+
+- 数模论文优先使用能承载结论的彩色图表；当结果可以用图更快说明时，不要只堆文字或表格。
+- 颜色用于区分模型、场景、阶段、风险等级或空间区域，不能只做装饰。
+- 每张图必须来自可复现脚本，并保存到当前赛题的 `outputs/` 或 `paper/` 相关目录。
+- 优先使用色盲友好、高对比度、打印后仍可读的配色；不要让结论只依赖颜色，必要时同时使用线型、标记、标签或分面。
+- 图中必须有清楚的变量名、单位、图例和坐标含义；论文 caption 要直接写出这张图支持的结论。
+- 不要为了“好看”生成无法解释、无数据来源或与论文结论无关的图。

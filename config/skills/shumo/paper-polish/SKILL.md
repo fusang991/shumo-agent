@@ -31,6 +31,9 @@ Use this skill after the main modeling work has produced structured results and 
    - every figure/table needs a conclusion-bearing caption
    - tables should compare models or summarize final decisions, not dump logs
    - repeated numbers must match JSON/xlsx/paper consistency reports
+   - prefer clear color figures when they make scenarios, model comparisons, sensitivity ranges, spatial patterns, or time trends easier to judge
+   - color choices must remain readable in grayscale or print; use labels, markers, line styles, or facets when color alone is insufficient
+   - remove figures that are decorative, unverifiable, or not referenced by the result narrative
 6. Run or update consistency checks after edits:
    - LaTeX compile
    - paper-vs-JSON numeric check
