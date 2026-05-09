@@ -1,0 +1,128 @@
+% ============================================================
+% Section 7: Water Needs and Environmental Impact
+% ============================================================
+\section{Water Needs and Environmental Impact}
+\label{sec:water_environment}
+
+\subsection{Colony Water Demand}
+
+For a fully occupied colony of 100,000 persons, we model water demand using ISS-level recycling assumptions~\cite{iss_water}:
+
+\begin{align}
+W_{\text{total}} &= P \times (w_d + w_h) \times 365 \label{eq:water_total} \\
+W_{\text{makeup}} &= W_{\text{total}} \times (1 - r_{\text{recycle}}) \label{eq:water_makeup} \\
+W_{\text{earth}} &= W_{\text{makeup}} \times (1 - f_{\text{isru\_water}}) \label{eq:water_earth}
+\end{align}
+
+where \(P = 100{,}000\) is the population, \(w_d = 3\) L/person/day for drinking, \(w_h = 47\) L/person/day for hygiene, \(r_{\text{recycle}}\) is the water recycling rate, and \(f_{\text{isru\_water}} = 0.60\) is the fraction of makeup water provided by lunar ISRU.
+
+\begin{table}[H]
+\centering
+\caption{Annual Water Requirement by Recycling Scenario}
+\begin{tabular}{lcccc}
+\toprule
+Scenario & Recycling & Total Consumption & Makeup Water & Earth-Sourced \\
+ & Rate & (t/yr) & (t/yr) & (t/yr) \\
+\midrule
+Low recycling & 70\% & 1,825,000 & 547,500 & 219,000 \\
+\textbf{ISS-level} & \textbf{90\%} & \textbf{1,825,000} & \textbf{182,500} & \textbf{73,000} \\
+Advanced recycling & 97\% & 1,825,000 & 54,750 & 21,900 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under ISS-level recycling (our baseline), the total colony water consumption is 1,825,000 t/yr, of which 90\% is recycled. The makeup water requirement is 182,500 t/yr. With lunar ISRU supplying 60\% from polar ice~\cite{colaprete,pieters}, 73,000 t/yr must be transported from Earth.
+
+\subsection{Water Transport Implications}
+
+\begin{table}[H]
+\centering
+\caption{Annual Water Transport Cost (ISS-Level Recycling)}
+\begin{tabular}{lc}
+\toprule
+Method & Annual Cost \\
+\midrule
+Space Elevator (73,000 t/yr @ \$240K/t) & \$17.5B/yr \\
+Rocket launches (584 launches/yr) & \$14.6B/yr \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Water transport is an \textbf{operational} concern, not a construction constraint. The 73,000 t/yr Earth-sourced water represents 13.6\% of elevator capacity. Since water delivery begins \emph{after} the construction campaign is complete, the full 537,000 t/yr elevator capacity is available, requiring no construction timeline extension. At an ongoing cost of \$17.5B/yr under the elevator scenario, this is a manageable operational expense. Rocket launches for water are slightly cheaper per year but impose cumulative environmental costs.
+
+\subsection{Water Transport Optimization: Batch vs Continuous}
+
+All water delivery strategies (weekly to annual batch) use $\le$13.6\% of elevator capacity at the same annual cost (\$17.5B). The tradeoff is storage capacity vs delivery frequency: monthly delivery with a 30-day buffer (6,000~t storage, 900~t tank mass, \$0.05B one-time cost) provides the optimal balance. Annual batch delivery offers no transport cost advantage but increases tank mass by 12\(\times\) and introduces single-shipment risk. Water logistics are a manageable operational concern that does not change the overall transport strategy.
+
+\subsubsection{Water Demand Sensitivity}
+
+At a high-demand scenario of 150~L/person/day (comparable to water-scarce developed countries), total consumption rises to 5,475,000~t/yr. With 90\% recycling and 60\% lunar ISRU, Earth-sourced water becomes 219,000~t/yr (40.8\% of SE capacity vs 13.6\% baseline) at an annual cost of \$52.6B. This remains manageable within elevator throughput and does not change the strategic ranking.
+
+\subsection{Environmental Impact}
+
+We compare the environmental footprint of the two transport strategies across the full construction campaign:
+
+\begin{table}[H]
+\centering
+\caption{Environmental Impact Comparison (Moderate ISRU, 220,935 launches)}
+\begin{tabular}{lcc}
+\toprule
+Metric & Space Elevator & Rocket Only \\
+\midrule
+Total CO\(_2\) & 1.5 Mt & 243 Mt \\
+CO\(_2\)e (incl. black carbon) & 1.5 Mt & 384 Mt \\
+NO\(_x\) emissions & 0 & 5.5 Mt \\
+Ozone depletion (CFC-11 eq.) & 0 & 331,000 t \\
+Atmospheric pollution & None (electric) & Direct at all altitudes \\
+Launch noise & Minimal & 2.2\(\times\)10\(^{17}\) J acoustic \\
+Orbital debris & 0 & 1.66 Mt (441,000 objects) \\
+Hazardous materials & 0 & 110,000 t \\
+Land use & 90 km\textsuperscript{2} & 100 km\textsuperscript{2} \\
+\midrule
+\textbf{CO\(_2\) ratio} & \multicolumn{2}{c}{\textbf{1 : 162}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Space Elevator's indirect emissions (from electricity generation) are approximately 162 times lower than rocket emissions (Figure~\ref{fig:co2_bars}). If powered by renewable energy, direct atmospheric pollution is zero. Figure~\ref{fig:env_multimetric} extends the comparison across all six environmental metrics, showing that the Space Elevator achieves zero emissions across every non-CO\(_2\) category (NO\(_x\), ozone-depleting substances, orbital debris, hazardous materials) while rockets produce significant quantities of each. The qualitative ranking is robust across all metrics.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig4_co2_bars.pdf}
+\caption{CO\textsubscript{2} emissions comparison: operations-only (left) and full lifecycle (right). Rocket operations emit 243~Mt CO\(_2\) versus 1.5~Mt for the Space Elevator — a 162:1 ratio. The full lifecycle assessment (including manufacturing and propellant production) confirms a similar ratio of 1:157--228. Manufacturing and propellant do not change the environmental ranking.}
+\label{fig:co2_bars}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig7_environment_multimetric.pdf}
+\caption{Environmental impact comparison across all six quantified metrics. The Space Elevator produces zero emissions in every category except indirect CO\(_2\) from electricity generation. Rocket operations generate substantial NO\(_x\) (5.5~Mt), ozone-depleting substances (331~kt CFC-11 eq.), orbital debris (1.66~Mt), and hazardous materials (110~kt). The multi-metric advantage confirms that the environmental ranking is not driven by CO\(_2\) alone.}
+\label{fig:env_multimetric}
+\end{figure}
+
+\subsection{Full Lifecycle Assessment}
+
+A full lifecycle assessment including manufacturing and propellant production confirms the operations-only finding (Figure~\ref{fig:co2_bars}, right panel). For the Space Elevator, infrastructure manufacturing dominates (3.17~Mt); for rockets, propellant production dominates (380~Mt). The lifecycle ratio (1:157 grid / 1:228 renewable) is comparable to operations-only (1:162). Manufacturing and propellant do not change the environmental ranking.
+
+\subsection{Environmental Minimization Strategies}
+
+\begin{table}[H]
+\centering\small
+\caption{Quantified Environmental Minimization Strategies. S6 (Renewables + Zero Rockets) achieves 99.6\% CO\(_2\) reduction at negligible cost increase.}
+\begin{tabular}{lccc}
+\toprule
+Strategy & Add. Cost (\$T) & Timeline & CO\(_2\) Reduction \\
+\midrule
+S1: Renewables & +0.50 & Unchanged & -31\% lifecycle \\
+S2: Zero rockets & -55.23 & Unchanged & -99.4\% vs rocket \\
+S3: Methane propellant & +11.05 & Unchanged & -20\% \\
+S4: Carbon offsets & +0.15/yr & N/A & Net-zero \\
+S5: Lunar H\(_2\) & +2.80 & -2 yr & -8\% \\
+\textbf{S6: Combined (S1+S2)} & \textbf{+0.50} & \textbf{Unchanged} & \textbf{99.6\% vs rocket} \\
+S7: Extreme & +1.20 & +4 yr & 99.9\% vs rocket \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We recommend powering the Space Elevator with dedicated renewables (S1, +0.50T/\$0.5B/yr) and eliminating rocket launches entirely (S2). This combined strategy (S6) achieves 99.6\% CO\(_2\) reduction relative to any rocket-involving alternative at negligible timeline impact. For essential launches, hydrogen/methane propellants reduce black carbon and NO\(_x\); a carbon offset program covers remaining indirect emissions.
+\endinput

@@ -1,0 +1,24 @@
+% ============================================================
+% Section 1: Introduction
+% ============================================================
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Problem Context}
+
+The Moon Colony Management (MCM) Agency plans to build a Moon Colony housing 100,000 persons, beginning construction in 2050. The colony requires approximately 100 million metric tons of materials transported from the Earth's surface to the lunar surface. Two transport technologies are available: a Space Elevator System comprising three Galactic Harbours (each capable of moving 179,000 metric tons per year), and traditional rocket launches from Earth's ten existing launch sites (each capable of 100--150 tons per launch by 2050 using advanced Falcon Heavy-class vehicles).
+
+The core challenge is finite transport capacity against enormous material demand. The Space Elevator concept~\cite{edwards,isec} offers a total capacity of 537,000 t/yr with zero atmospheric pollution, while advanced Falcon Heavy-class rockets~\cite{spacex} offer flexibility of site selection and parallel launches at substantially higher per-ton cost and environmental cost.
+
+\subsection{Core Difficulty}
+
+The problem reduces to a multi-objective optimization: given total material \(M = 10^8\) metric tons, space elevator capacity \(C_e = 5.37 \times 10^5\) t/yr, rocket payload per launch \(p_r \in [100, 150]\) t, and ISRU reduction factor \(f_{\text{isru}} \in [0, 0.85]\), find the transport strategy \(s \in \{\text{elevator}, \text{rocket}, \text{hybrid}\}\) that simultaneously minimizes cost \(C(s)\), timeline \(T(s)\), and environmental impact \(E(s)\).
+
+Without ISRU, even the full Space Elevator System requires 189 years. This makes ISRU not merely beneficial but essential. Our key insight is that the choice of transport technology matters less than the choice of ISRU strategy.
+
+Our analysis employs four integrated methods: (1) deterministic throughput modeling with ISRU-dependent mass reduction, (2) site-specific physics-based launch vehicle performance, (3) TOPSIS multi-criteria decision analysis for formal strategy ranking, and (4) boundary analysis quantifying recommendation robustness to parameter uncertainty.
+
+\subsection{Paper Outline}
+
+Section 2 states our assumptions and variable definitions. Section 3 presents the three baseline transport models. Section 4 introduces ISRU analysis, Pareto-optimal hybrid allocation, ISRU break-even thresholds, and value of information. Section 5 refines the analysis with net present value discounting and physics-based launch site selection. Section 6 examines the impact of non-perfect operating conditions. Section 7 addresses water logistics and environmental impact, including quantified environmental minimization strategies. Section 8 validates the model through 612 automated checks, TOPSIS multi-criteria decision analysis, independent re-derivation, boundary robustness analysis, and sensitivity analysis. Section 9 presents our recommendation to the MCM Agency.
+\endinput

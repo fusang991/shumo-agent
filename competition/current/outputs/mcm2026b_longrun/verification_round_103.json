@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "script": "round103_final_verification_sweep.py",
+    "round": 103,
+    "segment": 11,
+    "total_checks": 29,
+    "passed": 29,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "check": "Scoreboard round >= 95 (found 111)",
+      "result": "PASS"
+    },
+    {
+      "check": "Scoreboard gate_passed = true",
+      "result": "PASS"
+    },
+    {
+      "check": "Scoreboard all_passed = true",
+      "result": "PASS"
+    },
+    {
+      "check": "Cumulative checks >= 500 (found 618)",
+      "result": "PASS"
+    },
+    {
+      "check": "Main route gate passed",
+      "result": "PASS"
+    },
+    {
+      "check": "Overall champion exists",
+      "result": "PASS"
+    },
+    {
+      "check": "SE has result",
+      "result": "PASS"
+    },
+    {
+      "check": "Rocket has result",
+      "result": "PASS"
+    },
+    {
+      "check": "Hybrid has result",
+      "result": "PASS"
+    },
+    {
+      "check": "At least 5 verification round files exist (found 12)",
+      "result": "PASS"
+    },
+    {
+      "check": "At least 3 score round files exist (found 5)",
+      "result": "PASS"
+    },
+    {
+      "check": "At least 3 judge reports exist (found 13)",
+      "result": "PASS"
+    },
+    {
+      "check": "verification_round_029.json exists",
+      "result": "PASS"
+    },
+    {
+      "check": "verification_round_087.json exists",
+      "result": "PASS"
+    },
+    {
+      "check": "score_round_090.json exists",
+      "result": "PASS"
+    },
+    {
+      "check": "score_round_100.json exists",
+      "result": "PASS"
+    },
+    {
+      "check": "Audit: >= 60/64 passed (found 64/64)",
+      "result": "PASS"
+    },
+    {
+      "check": "Audit overall_pass = true",
+      "result": "PASS"
+    },
+    {
+      "check": "Paper PDF exists",
+      "result": "PASS"
+    },
+    {
+      "check": "Paper PDF size > 100KB (found 374492 bytes)",
+      "result": "PASS"
+    },
+    {
+      "check": "Paper main.tex exists",
+      "result": "PASS"
+    },
+    {
+      "check": "All 9 paper sections exist",
+      "result": "PASS"
+    },
+    {
+      "check": "At least 6 figure PDFs exist (found 6)",
+      "result": "PASS"
+    },
+    {
+      "check": "AI Use Report exists",
+      "result": "PASS"
+    },
+    {
+      "check": "Submission ZIP exists",
+      "result": "PASS"
+    },
+    {
+      "check": "ZIP size > 100KB (found 523575 bytes)",
+      "result": "PASS"
+    },
+    {
+      "check": "MODEL_SELECTION.md exists and has content",
+      "result": "PASS"
+    },
+    {
+      "check": "PAPER_STORYLINE.md exists and has content",
+      "result": "PASS"
+    },
+    {
+      "check": "At least 1 handoff doc exists (found 9)",
+      "result": "PASS"
+    }
+  ],
+  "all_passed": true
+}

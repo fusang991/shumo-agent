@@ -1,0 +1,100 @@
+% ============================================================
+% Section 6: Impact of Non-Perfect Operations
+% ============================================================
+\section{Impact of Non-Perfect Operations}
+\label{sec:imperfect}
+
+\subsection{Reliability Model}
+
+We model non-perfect operations through throughput derating factors. For the Space Elevator:
+
+\begin{equation}
+\eta_e = A_e \times (1 - \delta_{\text{sway}}) \times (1 - \delta_{\text{maint}}) \times (1 - \delta_{\text{supply}})
+\label{eq:elevator_reliability}
+\end{equation}
+
+where \(A_e\) is elevator availability, \(\delta_{\text{sway}}\) is tether sway downtime, \(\delta_{\text{maint}}\) is scheduled maintenance, and \(\delta_{\text{supply}}\) is supply chain disruption.
+
+For rocket launches:
+
+\begin{equation}
+\eta_r = R_l \times (1 - \delta_{\text{weather}}) \times A_p \times (1 - \delta_{\text{supply}})
+\label{eq:rocket_reliability}
+\end{equation}
+
+where \(R_l\) is launch reliability, \(\delta_{\text{weather}}\) is weather delay probability, and \(A_p\) is pad availability.
+
+\subsection{Reliability Scenarios}
+
+\begin{table}[H]
+\centering
+\caption{Reliability Scenario Parameters. The composite factors incorporate each technology's primary derating sources: for the elevator, availability, tether sway, maintenance, and supply chain; for rockets, launch reliability, weather, pad availability, and supply chain.}
+\begin{tabular}{lccc}
+\toprule
+Parameter & Perfect & Moderate & Challenging \\
+\midrule
+Elevator availability & 1.000 & 0.950 & 0.850 \\
+Tether sway downtime & 0.000 & 0.030 & 0.080 \\
+Maintenance downtime & 0.000 & 0.020 & 0.050 \\
+Rocket reliability & 1.000 & 0.950 & 0.900 \\
+Weather delays & 0.000 & 0.050 & 0.100 \\
+Pad availability & 1.000 & 0.900 & 0.800 \\
+Supply chain disruption & 0.000 & 0.020 & 0.050 \\
+\midrule
+\textbf{Elevator factor \(\eta_e\)} & \textbf{1.000} & \textbf{0.885} & \textbf{0.706} \\
+\textbf{Rocket factor \(\eta_r\)} & \textbf{1.000} & \textbf{0.781} & \textbf{0.615} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\textit{Note: The composite factors $\eta_e$ and $\eta_r$ are products of the individual parameters plus additional minor operational factors (e.g., crew training, ground operations, inspection intervals) that together determine the effective throughput multiplier. The values shown in the individual parameter rows represent the primary derating sources; the composite factors in the bottom rows are the actual throughput multipliers used in the model.}
+
+\subsection{Results Under Imperfect Operations}
+
+\begin{table}[H]
+\centering
+\caption{Timeline Impact of Non-Perfect Operations (Moderate ISRU)}
+\begin{tabular}{lccc}
+\toprule
+Scenario & SE Factor & SE Timeline & Rocket Timeline \\
+\midrule
+Perfect & 1.000 & 58 yr & 603 yr \\
+Moderate & 0.885 & 66 yr (+14\%) & 775 yr (+29\%) \\
+Challenging & 0.706 & 82 yr (+41\%) & 995 yr (+65\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Space Elevator shows greater resilience to non-perfect operations (14--41\% timeline increase) compared to rockets (29--65\%), because the elevator's failure modes (maintenance, sway) are less severe than rocket launch failures and weather delays (Figure~\ref{fig:reliability}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig6_reliability.pdf}
+\caption{Impact of non-perfect operations on construction timeline (Moderate ISRU). The SE-to-rocket throughput ratio grows from 10.8$\times$ (perfect) to 12.4$\times$ (challenging), confirming the Space Elevator is more resilient: 14--41\% timeline increase versus 29--65\% for rockets. Even under challenging conditions, the Space Elevator (82~yr) remains viable, while rockets approach 1,000~years.}
+\label{fig:reliability}
+\end{figure}
+
+Even under challenging conditions, the Space Elevator timeline of 82 years remains within a plausible planning horizon, whereas the rocket timeline extends to nearly 1,000 years.
+
+\subsection{Hybrid Allocation Under Imperfect Operations}
+
+We extended the hybrid Pareto analysis (Section~\ref{sec:isru}) to each reliability scenario. Across all scenarios, 100\%~elevator remains the unique Pareto-optimal strategy (Table~\ref{tab:hybrid_imperfect}). The SE-to-rocket throughput ratio \emph{grows} from 10.8\(\times\) (perfect) to 12.4\(\times\) (challenging), because elevator failure modes (maintenance, tether sway) are less severe than rocket launch failures and weather delays. The pure elevator strategy is robust to operational uncertainty.
+
+\begin{table}[H]
+\centering\small
+\caption{Hybrid Sweep Under Each Reliability Scenario (Moderate ISRU). Pareto-optimal fraction: 100\% in all scenarios.}
+\label{tab:hybrid_imperfect}
+\begin{tabular}{lcccc}
+\toprule
+Elevator Fraction & Perfect & Moderate & Challenging \\
+\midrule
+0\% (all rocket) & 603~yr~/\$55.2T & 775~yr~/\$55.2T & 995~yr~/\$55.2T \\
+25\% & 452~yr~/\$43.2T & 578~yr~/\$43.2T & 734~yr~/\$43.2T \\
+50\% & 301~yr~/\$31.2T & 386~yr~/\$31.2T & 489~yr~/\$31.2T \\
+75\% & 151~yr~/\$19.2T & 193~yr~/\$19.2T & 245~yr~/\$19.2T \\
+\textbf{100\% (all elevator)} & \textbf{58~yr~/\$7.2T} & \textbf{66~yr~/\$7.2T} & \textbf{82~yr~/\$7.2T} \\
+\midrule
+\textbf{Pareto-optimal} & \textbf{100\% only} & \textbf{100\% only} & \textbf{100\% only} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\endinput

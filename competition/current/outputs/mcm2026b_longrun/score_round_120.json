@@ -1,0 +1,45 @@
+{
+  "round": 120,
+  "segment": 13,
+  "problem": "2026_MCM_Problem_B",
+  "round_type": "closing_mode_segment",
+  "score_gate": {
+    "gate_passed": true,
+    "previous_checkpoint": "R110",
+    "segment_focus": "Closing-mode independent verification: script fixes (R98/R87/R103), paper audit, adversarial judge",
+    "verification_fixes": [
+      "R111: Scoreboard paper_updates.paper_content_pages=25 added",
+      "R111: R98 script — scoreboard path fix (paper_updates nested under consistency)",
+      "R112: R87 script — stale threshold fix (round==95 → round>=95)",
+      "R113: Paper content audit — 6 minor observations, no blocking issues"
+    ],
+    "adversarial_judge": {
+      "round": 115,
+      "verdict": "CONTINUE",
+      "verdict_file": "judge_round_115.md",
+      "blocking_issues": []
+    }
+  },
+  "verification_at_gate": {
+    "r29_independent_re_derivation": "12/12 PASS",
+    "r52_paper_json_consistency": "55/55 PASS",
+    "r87_consolidated": "27/27 PASS",
+    "r98_problem_compliance": "64/64 PASS",
+    "r103_final_sweep": "29/29 PASS",
+    "cumulative_estimated": 618,
+    "cumulative_passed": 618,
+    "all_passed": true
+  },
+  "paper": {
+    "content_pages": 25,
+    "ai_report_pages": 1,
+    "total_pages": 26,
+    "sections": 9,
+    "figures": 6,
+    "references": 13,
+    "compilation_errors": 0,
+    "compilation_warnings": 0
+  },
+  "next_checkpoint": "R125 (if continuing; otherwise submit)",
+  "recommended_action": "Submit. All modeling, verification, and paper writing complete. Independent verification at R115 adversarial judge: CONTINUE. No blocking issues."
+}

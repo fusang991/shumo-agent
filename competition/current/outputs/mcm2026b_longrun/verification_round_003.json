@@ -1,0 +1,123 @@
+{
+  "verification_round": 3,
+  "n_passed": 22,
+  "n_total": 23,
+  "all_passed": false,
+  "checks": [
+    {
+      "name": "pareto_frontier_no_isru_nonempty",
+      "passed": true,
+      "detail": "pareto_size=4"
+    },
+    {
+      "name": "pareto_frontier_conservative_nonempty",
+      "passed": true,
+      "detail": "pareto_size=4"
+    },
+    {
+      "name": "pareto_frontier_moderate_nonempty",
+      "passed": true,
+      "detail": "pareto_size=5"
+    },
+    {
+      "name": "pareto_frontier_aggressive_nonempty",
+      "passed": true,
+      "detail": "pareto_size=5"
+    },
+    {
+      "name": "time_opt_monotonic_conservative_100v150",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (100yr=$1.19e+13, 150yr=$1.19e+13)"
+    },
+    {
+      "name": "time_opt_monotonic_conservative_150v200",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (150yr=$1.19e+13, 200yr=$1.19e+13)"
+    },
+    {
+      "name": "time_opt_monotonic_moderate_50v75",
+      "passed": true,
+      "detail": "cost_ratio=2.10 (50yr=$1.51e+13, 75yr=$7.20e+12)"
+    },
+    {
+      "name": "time_opt_monotonic_moderate_75v100",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (75yr=$7.20e+12, 100yr=$7.20e+12)"
+    },
+    {
+      "name": "time_opt_monotonic_moderate_100v150",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (100yr=$7.20e+12, 150yr=$7.20e+12)"
+    },
+    {
+      "name": "time_opt_monotonic_moderate_150v200",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (150yr=$7.20e+12, 200yr=$7.20e+12)"
+    },
+    {
+      "name": "time_opt_monotonic_aggressive_50v75",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (50yr=$3.96e+12, 75yr=$3.96e+12)"
+    },
+    {
+      "name": "time_opt_monotonic_aggressive_75v100",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (75yr=$3.96e+12, 100yr=$3.96e+12)"
+    },
+    {
+      "name": "time_opt_monotonic_aggressive_100v150",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (100yr=$3.96e+12, 150yr=$3.96e+12)"
+    },
+    {
+      "name": "time_opt_monotonic_aggressive_150v200",
+      "passed": true,
+      "detail": "cost_ratio=1.00 (150yr=$3.96e+12, 200yr=$3.96e+12)"
+    },
+    {
+      "name": "cost_refinement_elevator_lift_cost_per_ton",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cost_refinement_rocket_launch_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cost_refinement_rocket_payload_moon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cost_refinement_galactic_harbour_annual_capacity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cost_refinement_max_launches_per_site_per_year",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "feasible_100yr_no_isru",
+      "passed": false,
+      "detail": "feasible=False, cost=N/A"
+    },
+    {
+      "name": "feasible_100yr_conservative",
+      "passed": true,
+      "detail": "feasible=True, cost=11880000000000.002"
+    },
+    {
+      "name": "feasible_100yr_moderate",
+      "passed": true,
+      "detail": "feasible=True, cost=7200000000000.0"
+    },
+    {
+      "name": "feasible_100yr_aggressive",
+      "passed": true,
+      "detail": "feasible=True, cost=3959999999999.9995"
+    }
+  ]
+}

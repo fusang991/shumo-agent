@@ -1,0 +1,85 @@
+% ============================================================
+% Section 3: Baseline Transport Models
+% ============================================================
+\section{Baseline Transport Models}
+\label{sec:baseline}
+
+\subsection{Space Elevator Model}
+
+The Space Elevator System consists of three Galactic Harbours, each with capacity \(C_h = 179,000\) t/yr. Total annual capacity is:
+
+\begin{equation}
+C_e = 3 \times C_h = 537,000 \text{ t/yr}
+\label{eq:elevator_capacity}
+\end{equation}
+
+Under perfect conditions, the construction timeline is:
+
+\begin{equation}
+T_e = \left\lceil \frac{M_{\text{earth}}}{C_e} \right\rceil + t_{\text{ramp}}
+\label{eq:elevator_time}
+\end{equation}
+
+where \(M_{\text{earth}} = M \times (1 - f_{\text{isru}})\) is the Earth-sourced mass and \(t_{\text{ramp}} = 2\) years is the ramp-up period.
+
+The total cost combines elevator lift cost and apex-to-Moon rocket transport:
+
+\begin{equation}
+\text{Cost}_e = M_{\text{earth}} \times c_e \times (1 + \gamma)
+\label{eq:elevator_cost}
+\end{equation}
+
+where \(\gamma = 0.20\) accounts for the apex anchor to Moon rocket (lower delta-v, no atmosphere).
+
+\subsection{Rocket Model}
+
+Traditional rockets deliver payload directly from Earth launch sites to the Moon. Each launch delivers \(p_r = 125\) t (midpoint of the 100--150 t range). Total launches needed:
+
+\begin{equation}
+N_r = \left\lceil \frac{M_{\text{earth}}}{p_r} \right\rceil
+\label{eq:rocket_launches}
+\end{equation}
+
+With \(n_s\) sites each performing \(L_{\text{max}}\) launches per year:
+
+\begin{equation}
+T_r = \left\lceil \frac{N_r}{n_s \times L_{\text{max}}} \right\rceil + t_{\text{prep}}
+\label{eq:rocket_time}
+\end{equation}
+
+Total cost: \(\text{Cost}_r = N_r \times c_r\).
+
+\subsection{Hybrid Model}
+
+The hybrid model allocates fraction \(\phi\) of the Earth-sourced mass to the Space Elevator and \((1 - \phi)\) to rockets:
+
+\begin{align}
+T_h &= \max(T_e(\phi M_{\text{earth}}),\; T_r((1-\phi) M_{\text{earth}})) \\
+\text{Cost}_h &= \text{Cost}_e(\phi M_{\text{earth}}) + \text{Cost}_r((1-\phi) M_{\text{earth}})
+\label{eq:hybrid}
+\end{align}
+
+\subsection{Baseline Results (Without ISRU)}
+
+\begin{table}[H]
+\centering
+\caption{Baseline Comparison Without ISRU. Even at full Space Elevator capacity, without lunar resource utilization, all strategies require century-plus timelines — motivating ISRU as a necessary condition for a viable project.}
+\begin{tabular}{lccc}
+\toprule
+Metric & Elevator Only & Rocket Only & Hybrid (50\%) \\
+\midrule
+Total cost & \$24.0T & \$200.0T & \$112.0T \\
+Timeline & 189 yr & 801 yr & 401 yr \\
+Completion year & 2239 & 2851 & 2451 \\
+Cost per ton & \$240,000 & \$2,000,000 & \$1,120,000 \\
+Launches & 0 & 800,000 & 400,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Even at full capacity, the Space Elevator requires 189 years without ISRU, motivating the critical importance of in-situ resource utilization.
+
+\subsection{Throughput Comparison Insight}
+
+A simple throughput comparison already determines the ordinal ranking. Under Moderate ISRU (30~Mt Earth mass), the Space Elevator's 537,000~t/yr throughput delivers in 56~years; the rocket's site-specific 49,886~t/yr requires 603~years. The elevator's 10.8$\times$ throughput advantage is decisive. All subsequent refinements---NPV discounting, harbour staging, launch site physics, and imperfect operations---confirm this ranking without changing it. Their value lies in providing accurate magnitude estimates for cost, timeline, and environmental impact.
+\endinput

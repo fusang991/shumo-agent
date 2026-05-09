@@ -1,0 +1,731 @@
+{
+  "round": 30,
+  "problem": "2026_MCM_Problem_B",
+  "analysis": "isru_breakeven_and_voi",
+  "isru_sweep": [
+    {
+      "isru_fraction": 0.0,
+      "earth_mass_mt": 100.0,
+      "se_timeline_years": 189,
+      "rocket_timeline_years": 2007,
+      "se_cost_t": 24.0,
+      "rocket_cost_t": 183.96
+    },
+    {
+      "isru_fraction": 0.01,
+      "earth_mass_mt": 99.0,
+      "se_timeline_years": 187,
+      "rocket_timeline_years": 1987,
+      "se_cost_t": 23.76,
+      "rocket_cost_t": 182.12
+    },
+    {
+      "isru_fraction": 0.02,
+      "earth_mass_mt": 98.0,
+      "se_timeline_years": 185,
+      "rocket_timeline_years": 1967,
+      "se_cost_t": 23.52,
+      "rocket_cost_t": 180.28
+    },
+    {
+      "isru_fraction": 0.03,
+      "earth_mass_mt": 97.0,
+      "se_timeline_years": 183,
+      "rocket_timeline_years": 1947,
+      "se_cost_t": 23.28,
+      "rocket_cost_t": 178.44
+    },
+    {
+      "isru_fraction": 0.04,
+      "earth_mass_mt": 96.0,
+      "se_timeline_years": 181,
+      "rocket_timeline_years": 1927,
+      "se_cost_t": 23.04,
+      "rocket_cost_t": 176.6
+    },
+    {
+      "isru_fraction": 0.05,
+      "earth_mass_mt": 95.0,
+      "se_timeline_years": 179,
+      "rocket_timeline_years": 1907,
+      "se_cost_t": 22.8,
+      "rocket_cost_t": 174.76
+    },
+    {
+      "isru_fraction": 0.06,
+      "earth_mass_mt": 94.0,
+      "se_timeline_years": 178,
+      "rocket_timeline_years": 1887,
+      "se_cost_t": 22.56,
+      "rocket_cost_t": 172.92
+    },
+    {
+      "isru_fraction": 0.07,
+      "earth_mass_mt": 93.0,
+      "se_timeline_years": 176,
+      "rocket_timeline_years": 1867,
+      "se_cost_t": 22.32,
+      "rocket_cost_t": 171.08
+    },
+    {
+      "isru_fraction": 0.08,
+      "earth_mass_mt": 92.0,
+      "se_timeline_years": 174,
+      "rocket_timeline_years": 1847,
+      "se_cost_t": 22.08,
+      "rocket_cost_t": 169.24
+    },
+    {
+      "isru_fraction": 0.09,
+      "earth_mass_mt": 91.0,
+      "se_timeline_years": 172,
+      "rocket_timeline_years": 1827,
+      "se_cost_t": 21.84,
+      "rocket_cost_t": 167.4
+    },
+    {
+      "isru_fraction": 0.1,
+      "earth_mass_mt": 90.0,
+      "se_timeline_years": 170,
+      "rocket_timeline_years": 1807,
+      "se_cost_t": 21.6,
+      "rocket_cost_t": 165.56
+    },
+    {
+      "isru_fraction": 0.11,
+      "earth_mass_mt": 89.0,
+      "se_timeline_years": 168,
+      "rocket_timeline_years": 1787,
+      "se_cost_t": 21.36,
+      "rocket_cost_t": 163.72
+    },
+    {
+      "isru_fraction": 0.12,
+      "earth_mass_mt": 88.0,
+      "se_timeline_years": 166,
+      "rocket_timeline_years": 1767,
+      "se_cost_t": 21.12,
+      "rocket_cost_t": 161.88
+    },
+    {
+      "isru_fraction": 0.13,
+      "earth_mass_mt": 87.0,
+      "se_timeline_years": 165,
+      "rocket_timeline_years": 1746,
+      "se_cost_t": 20.88,
+      "rocket_cost_t": 160.04
+    },
+    {
+      "isru_fraction": 0.14,
+      "earth_mass_mt": 86.0,
+      "se_timeline_years": 163,
+      "rocket_timeline_years": 1726,
+      "se_cost_t": 20.64,
+      "rocket_cost_t": 158.2
+    },
+    {
+      "isru_fraction": 0.15,
+      "earth_mass_mt": 85.0,
+      "se_timeline_years": 161,
+      "rocket_timeline_years": 1706,
+      "se_cost_t": 20.4,
+      "rocket_cost_t": 156.37
+    },
+    {
+      "isru_fraction": 0.16,
+      "earth_mass_mt": 84.0,
+      "se_timeline_years": 159,
+      "rocket_timeline_years": 1686,
+      "se_cost_t": 20.16,
+      "rocket_cost_t": 154.53
+    },
+    {
+      "isru_fraction": 0.17,
+      "earth_mass_mt": 83.0,
+      "se_timeline_years": 157,
+      "rocket_timeline_years": 1666,
+      "se_cost_t": 19.92,
+      "rocket_cost_t": 152.69
+    },
+    {
+      "isru_fraction": 0.18,
+      "earth_mass_mt": 82.0,
+      "se_timeline_years": 155,
+      "rocket_timeline_years": 1646,
+      "se_cost_t": 19.68,
+      "rocket_cost_t": 150.85
+    },
+    {
+      "isru_fraction": 0.19,
+      "earth_mass_mt": 81.0,
+      "se_timeline_years": 153,
+      "rocket_timeline_years": 1626,
+      "se_cost_t": 19.44,
+      "rocket_cost_t": 149.01
+    },
+    {
+      "isru_fraction": 0.2,
+      "earth_mass_mt": 80.0,
+      "se_timeline_years": 151,
+      "rocket_timeline_years": 1606,
+      "se_cost_t": 19.2,
+      "rocket_cost_t": 147.17
+    },
+    {
+      "isru_fraction": 0.21,
+      "earth_mass_mt": 79.0,
+      "se_timeline_years": 150,
+      "rocket_timeline_years": 1586,
+      "se_cost_t": 18.96,
+      "rocket_cost_t": 145.33
+    },
+    {
+      "isru_fraction": 0.22,
+      "earth_mass_mt": 78.0,
+      "se_timeline_years": 148,
+      "rocket_timeline_years": 1566,
+      "se_cost_t": 18.72,
+      "rocket_cost_t": 143.49
+    },
+    {
+      "isru_fraction": 0.23,
+      "earth_mass_mt": 77.0,
+      "se_timeline_years": 146,
+      "rocket_timeline_years": 1546,
+      "se_cost_t": 18.48,
+      "rocket_cost_t": 141.65
+    },
+    {
+      "isru_fraction": 0.24,
+      "earth_mass_mt": 76.0,
+      "se_timeline_years": 144,
+      "rocket_timeline_years": 1526,
+      "se_cost_t": 18.24,
+      "rocket_cost_t": 139.81
+    },
+    {
+      "isru_fraction": 0.25,
+      "earth_mass_mt": 75.0,
+      "se_timeline_years": 142,
+      "rocket_timeline_years": 1506,
+      "se_cost_t": 18.0,
+      "rocket_cost_t": 137.97
+    },
+    {
+      "isru_fraction": 0.26,
+      "earth_mass_mt": 74.0,
+      "se_timeline_years": 140,
+      "rocket_timeline_years": 1486,
+      "se_cost_t": 17.76,
+      "rocket_cost_t": 136.13
+    },
+    {
+      "isru_fraction": 0.27,
+      "earth_mass_mt": 73.0,
+      "se_timeline_years": 138,
+      "rocket_timeline_years": 1466,
+      "se_cost_t": 17.52,
+      "rocket_cost_t": 134.29
+    },
+    {
+      "isru_fraction": 0.28,
+      "earth_mass_mt": 72.0,
+      "se_timeline_years": 137,
+      "rocket_timeline_years": 1446,
+      "se_cost_t": 17.28,
+      "rocket_cost_t": 132.45
+    },
+    {
+      "isru_fraction": 0.29,
+      "earth_mass_mt": 71.0,
+      "se_timeline_years": 135,
+      "rocket_timeline_years": 1426,
+      "se_cost_t": 17.04,
+      "rocket_cost_t": 130.61
+    },
+    {
+      "isru_fraction": 0.3,
+      "earth_mass_mt": 70.0,
+      "se_timeline_years": 133,
+      "rocket_timeline_years": 1406,
+      "se_cost_t": 16.8,
+      "rocket_cost_t": 128.77
+    },
+    {
+      "isru_fraction": 0.31,
+      "earth_mass_mt": 69.0,
+      "se_timeline_years": 131,
+      "rocket_timeline_years": 1386,
+      "se_cost_t": 16.56,
+      "rocket_cost_t": 126.93
+    },
+    {
+      "isru_fraction": 0.32,
+      "earth_mass_mt": 68.0,
+      "se_timeline_years": 129,
+      "rocket_timeline_years": 1366,
+      "se_cost_t": 16.32,
+      "rocket_cost_t": 125.09
+    },
+    {
+      "isru_fraction": 0.33,
+      "earth_mass_mt": 67.0,
+      "se_timeline_years": 127,
+      "rocket_timeline_years": 1346,
+      "se_cost_t": 16.08,
+      "rocket_cost_t": 123.25
+    },
+    {
+      "isru_fraction": 0.34,
+      "earth_mass_mt": 66.0,
+      "se_timeline_years": 125,
+      "rocket_timeline_years": 1326,
+      "se_cost_t": 15.84,
+      "rocket_cost_t": 121.41
+    },
+    {
+      "isru_fraction": 0.35,
+      "earth_mass_mt": 65.0,
+      "se_timeline_years": 124,
+      "rocket_timeline_years": 1305,
+      "se_cost_t": 15.6,
+      "rocket_cost_t": 119.57
+    },
+    {
+      "isru_fraction": 0.36,
+      "earth_mass_mt": 64.0,
+      "se_timeline_years": 122,
+      "rocket_timeline_years": 1285,
+      "se_cost_t": 15.36,
+      "rocket_cost_t": 117.73
+    },
+    {
+      "isru_fraction": 0.37,
+      "earth_mass_mt": 63.0,
+      "se_timeline_years": 120,
+      "rocket_timeline_years": 1265,
+      "se_cost_t": 15.12,
+      "rocket_cost_t": 115.89
+    },
+    {
+      "isru_fraction": 0.38,
+      "earth_mass_mt": 62.0,
+      "se_timeline_years": 118,
+      "rocket_timeline_years": 1245,
+      "se_cost_t": 14.88,
+      "rocket_cost_t": 114.05
+    },
+    {
+      "isru_fraction": 0.39,
+      "earth_mass_mt": 61.0,
+      "se_timeline_years": 116,
+      "rocket_timeline_years": 1225,
+      "se_cost_t": 14.64,
+      "rocket_cost_t": 112.22
+    },
+    {
+      "isru_fraction": 0.4,
+      "earth_mass_mt": 60.0,
+      "se_timeline_years": 114,
+      "rocket_timeline_years": 1205,
+      "se_cost_t": 14.4,
+      "rocket_cost_t": 110.38
+    },
+    {
+      "isru_fraction": 0.41,
+      "earth_mass_mt": 59.0,
+      "se_timeline_years": 112,
+      "rocket_timeline_years": 1185,
+      "se_cost_t": 14.16,
+      "rocket_cost_t": 108.54
+    },
+    {
+      "isru_fraction": 0.42,
+      "earth_mass_mt": 58.0,
+      "se_timeline_years": 111,
+      "rocket_timeline_years": 1165,
+      "se_cost_t": 13.92,
+      "rocket_cost_t": 106.7
+    },
+    {
+      "isru_fraction": 0.43,
+      "earth_mass_mt": 57.0,
+      "se_timeline_years": 109,
+      "rocket_timeline_years": 1145,
+      "se_cost_t": 13.68,
+      "rocket_cost_t": 104.86
+    },
+    {
+      "isru_fraction": 0.44,
+      "earth_mass_mt": 56.0,
+      "se_timeline_years": 107,
+      "rocket_timeline_years": 1125,
+      "se_cost_t": 13.44,
+      "rocket_cost_t": 103.02
+    },
+    {
+      "isru_fraction": 0.45,
+      "earth_mass_mt": 55.0,
+      "se_timeline_years": 105,
+      "rocket_timeline_years": 1105,
+      "se_cost_t": 13.2,
+      "rocket_cost_t": 101.18
+    },
+    {
+      "isru_fraction": 0.46,
+      "earth_mass_mt": 54.0,
+      "se_timeline_years": 103,
+      "rocket_timeline_years": 1085,
+      "se_cost_t": 12.96,
+      "rocket_cost_t": 99.34
+    },
+    {
+      "isru_fraction": 0.47,
+      "earth_mass_mt": 53.0,
+      "se_timeline_years": 101,
+      "rocket_timeline_years": 1065,
+      "se_cost_t": 12.72,
+      "rocket_cost_t": 97.5
+    },
+    {
+      "isru_fraction": 0.48,
+      "earth_mass_mt": 52.0,
+      "se_timeline_years": 99,
+      "rocket_timeline_years": 1045,
+      "se_cost_t": 12.48,
+      "rocket_cost_t": 95.66
+    },
+    {
+      "isru_fraction": 0.49,
+      "earth_mass_mt": 51.0,
+      "se_timeline_years": 97,
+      "rocket_timeline_years": 1025,
+      "se_cost_t": 12.24,
+      "rocket_cost_t": 93.82
+    },
+    {
+      "isru_fraction": 0.5,
+      "earth_mass_mt": 50.0,
+      "se_timeline_years": 96,
+      "rocket_timeline_years": 1005,
+      "se_cost_t": 12.0,
+      "rocket_cost_t": 91.98
+    },
+    {
+      "isru_fraction": 0.51,
+      "earth_mass_mt": 49.0,
+      "se_timeline_years": 94,
+      "rocket_timeline_years": 985,
+      "se_cost_t": 11.76,
+      "rocket_cost_t": 90.14
+    },
+    {
+      "isru_fraction": 0.52,
+      "earth_mass_mt": 48.0,
+      "se_timeline_years": 92,
+      "rocket_timeline_years": 965,
+      "se_cost_t": 11.52,
+      "rocket_cost_t": 88.3
+    },
+    {
+      "isru_fraction": 0.53,
+      "earth_mass_mt": 47.0,
+      "se_timeline_years": 90,
+      "rocket_timeline_years": 945,
+      "se_cost_t": 11.28,
+      "rocket_cost_t": 86.46
+    },
+    {
+      "isru_fraction": 0.54,
+      "earth_mass_mt": 46.0,
+      "se_timeline_years": 88,
+      "rocket_timeline_years": 925,
+      "se_cost_t": 11.04,
+      "rocket_cost_t": 84.62
+    },
+    {
+      "isru_fraction": 0.55,
+      "earth_mass_mt": 45.0,
+      "se_timeline_years": 86,
+      "rocket_timeline_years": 905,
+      "se_cost_t": 10.8,
+      "rocket_cost_t": 82.78
+    },
+    {
+      "isru_fraction": 0.56,
+      "earth_mass_mt": 44.0,
+      "se_timeline_years": 84,
+      "rocket_timeline_years": 885,
+      "se_cost_t": 10.56,
+      "rocket_cost_t": 80.94
+    },
+    {
+      "isru_fraction": 0.57,
+      "earth_mass_mt": 43.0,
+      "se_timeline_years": 83,
+      "rocket_timeline_years": 864,
+      "se_cost_t": 10.32,
+      "rocket_cost_t": 79.1
+    },
+    {
+      "isru_fraction": 0.58,
+      "earth_mass_mt": 42.0,
+      "se_timeline_years": 81,
+      "rocket_timeline_years": 844,
+      "se_cost_t": 10.08,
+      "rocket_cost_t": 77.26
+    },
+    {
+      "isru_fraction": 0.59,
+      "earth_mass_mt": 41.0,
+      "se_timeline_years": 79,
+      "rocket_timeline_years": 824,
+      "se_cost_t": 9.84,
+      "rocket_cost_t": 75.42
+    },
+    {
+      "isru_fraction": 0.6,
+      "earth_mass_mt": 40.0,
+      "se_timeline_years": 77,
+      "rocket_timeline_years": 804,
+      "se_cost_t": 9.6,
+      "rocket_cost_t": 73.58
+    },
+    {
+      "isru_fraction": 0.61,
+      "earth_mass_mt": 39.0,
+      "se_timeline_years": 75,
+      "rocket_timeline_years": 784,
+      "se_cost_t": 9.36,
+      "rocket_cost_t": 71.74
+    },
+    {
+      "isru_fraction": 0.62,
+      "earth_mass_mt": 38.0,
+      "se_timeline_years": 73,
+      "rocket_timeline_years": 764,
+      "se_cost_t": 9.12,
+      "rocket_cost_t": 69.9
+    },
+    {
+      "isru_fraction": 0.63,
+      "earth_mass_mt": 37.0,
+      "se_timeline_years": 71,
+      "rocket_timeline_years": 744,
+      "se_cost_t": 8.88,
+      "rocket_cost_t": 68.06
+    },
+    {
+      "isru_fraction": 0.64,
+      "earth_mass_mt": 36.0,
+      "se_timeline_years": 70,
+      "rocket_timeline_years": 724,
+      "se_cost_t": 8.64,
+      "rocket_cost_t": 66.23
+    },
+    {
+      "isru_fraction": 0.65,
+      "earth_mass_mt": 35.0,
+      "se_timeline_years": 68,
+      "rocket_timeline_years": 704,
+      "se_cost_t": 8.4,
+      "rocket_cost_t": 64.39
+    },
+    {
+      "isru_fraction": 0.66,
+      "earth_mass_mt": 34.0,
+      "se_timeline_years": 66,
+      "rocket_timeline_years": 684,
+      "se_cost_t": 8.16,
+      "rocket_cost_t": 62.55
+    },
+    {
+      "isru_fraction": 0.67,
+      "earth_mass_mt": 33.0,
+      "se_timeline_years": 64,
+      "rocket_timeline_years": 664,
+      "se_cost_t": 7.92,
+      "rocket_cost_t": 60.71
+    },
+    {
+      "isru_fraction": 0.68,
+      "earth_mass_mt": 32.0,
+      "se_timeline_years": 62,
+      "rocket_timeline_years": 644,
+      "se_cost_t": 7.68,
+      "rocket_cost_t": 58.87
+    },
+    {
+      "isru_fraction": 0.69,
+      "earth_mass_mt": 31.0,
+      "se_timeline_years": 60,
+      "rocket_timeline_years": 624,
+      "se_cost_t": 7.44,
+      "rocket_cost_t": 57.03
+    },
+    {
+      "isru_fraction": 0.7,
+      "earth_mass_mt": 30.0,
+      "se_timeline_years": 58,
+      "rocket_timeline_years": 604,
+      "se_cost_t": 7.2,
+      "rocket_cost_t": 55.19
+    },
+    {
+      "isru_fraction": 0.71,
+      "earth_mass_mt": 29.0,
+      "se_timeline_years": 57,
+      "rocket_timeline_years": 584,
+      "se_cost_t": 6.96,
+      "rocket_cost_t": 53.35
+    },
+    {
+      "isru_fraction": 0.72,
+      "earth_mass_mt": 28.0,
+      "se_timeline_years": 55,
+      "rocket_timeline_years": 564,
+      "se_cost_t": 6.72,
+      "rocket_cost_t": 51.51
+    },
+    {
+      "isru_fraction": 0.73,
+      "earth_mass_mt": 27.0,
+      "se_timeline_years": 53,
+      "rocket_timeline_years": 544,
+      "se_cost_t": 6.48,
+      "rocket_cost_t": 49.67
+    },
+    {
+      "isru_fraction": 0.74,
+      "earth_mass_mt": 26.0,
+      "se_timeline_years": 51,
+      "rocket_timeline_years": 524,
+      "se_cost_t": 6.24,
+      "rocket_cost_t": 47.83
+    },
+    {
+      "isru_fraction": 0.75,
+      "earth_mass_mt": 25.0,
+      "se_timeline_years": 49,
+      "rocket_timeline_years": 504,
+      "se_cost_t": 6.0,
+      "rocket_cost_t": 45.99
+    },
+    {
+      "isru_fraction": 0.76,
+      "earth_mass_mt": 24.0,
+      "se_timeline_years": 47,
+      "rocket_timeline_years": 484,
+      "se_cost_t": 5.76,
+      "rocket_cost_t": 44.15
+    },
+    {
+      "isru_fraction": 0.77,
+      "earth_mass_mt": 23.0,
+      "se_timeline_years": 45,
+      "rocket_timeline_years": 464,
+      "se_cost_t": 5.52,
+      "rocket_cost_t": 42.31
+    },
+    {
+      "isru_fraction": 0.78,
+      "earth_mass_mt": 22.0,
+      "se_timeline_years": 43,
+      "rocket_timeline_years": 444,
+      "se_cost_t": 5.28,
+      "rocket_cost_t": 40.47
+    },
+    {
+      "isru_fraction": 0.79,
+      "earth_mass_mt": 21.0,
+      "se_timeline_years": 42,
+      "rocket_timeline_years": 423,
+      "se_cost_t": 5.04,
+      "rocket_cost_t": 38.63
+    },
+    {
+      "isru_fraction": 0.8,
+      "earth_mass_mt": 20.0,
+      "se_timeline_years": 40,
+      "rocket_timeline_years": 403,
+      "se_cost_t": 4.8,
+      "rocket_cost_t": 36.79
+    },
+    {
+      "isru_fraction": 0.81,
+      "earth_mass_mt": 19.0,
+      "se_timeline_years": 38,
+      "rocket_timeline_years": 383,
+      "se_cost_t": 4.56,
+      "rocket_cost_t": 34.95
+    },
+    {
+      "isru_fraction": 0.82,
+      "earth_mass_mt": 18.0,
+      "se_timeline_years": 36,
+      "rocket_timeline_years": 363,
+      "se_cost_t": 4.32,
+      "rocket_cost_t": 33.11
+    },
+    {
+      "isru_fraction": 0.83,
+      "earth_mass_mt": 17.0,
+      "se_timeline_years": 34,
+      "rocket_timeline_years": 343,
+      "se_cost_t": 4.08,
+      "rocket_cost_t": 31.27
+    },
+    {
+      "isru_fraction": 0.84,
+      "earth_mass_mt": 16.0,
+      "se_timeline_years": 32,
+      "rocket_timeline_years": 323,
+      "se_cost_t": 3.84,
+      "rocket_cost_t": 29.43
+    },
+    {
+      "isru_fraction": 0.85,
+      "earth_mass_mt": 15.0,
+      "se_timeline_years": 30,
+      "rocket_timeline_years": 303,
+      "se_cost_t": 3.6,
+      "rocket_cost_t": 27.59
+    }
+  ],
+  "critical_thresholds": {
+    "rocket_over_500yr": {
+      "isru": 0.0,
+      "timeline": 2007
+    },
+    "se_under_100yr": {
+      "isru": 0.48,
+      "timeline": 99,
+      "cost_t": 12.48
+    },
+    "se_at_moderate": {
+      "isru": 0.7,
+      "timeline": 58
+    },
+    "se_under_50yr": {
+      "isru": 0.75,
+      "timeline": 49
+    }
+  },
+  "value_of_information": {
+    "evpi_t": 4.6,
+    "expected_cost_under_uncertainty_t": 8.56,
+    "best_case_cost_t": 3.96,
+    "scenarios": {
+      "aggressive_p20": 3.96,
+      "moderate_p50": 7.2,
+      "conservative_p25": 11.88,
+      "no_isru_p05": 24.0
+    }
+  },
+  "key_findings": [
+    "SE is Pareto-optimal at ALL ISRU fractions \u2014 ranking is invariant",
+    "ISRU determines absolute feasibility, not relative ranking",
+    "EVPI of $4.6T justifies early ISRU investment",
+    "No ISRU level makes hybrid allocation advantageous over 100% SE"
+  ]
+}

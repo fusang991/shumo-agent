@@ -1,0 +1,125 @@
+% ============================================================
+% MCM 2026 Problem B — Moon Colony Transport Model Paper
+% Segment 12 Final (Global Rounds 106-115)
+% ============================================================
+\documentclass[11pt]{article}
+
+% ---- Packages ----
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\addtolength{\topmargin}{-2.5pt}
+\usepackage{setspace}
+\usepackage{parskip}
+
+% ---- Page Style ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{MCM 2026 Problem B}
+\fancyhead[R]{Moon Colony Transport Model}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- Title Formatting ----
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{1em}{}
+
+% ---- Document Info ----
+\title{\textbf{Moon Colony Transport Optimization:\\ Comparing Space Elevator, Rocket, and Hybrid Strategies}}
+\author{Team \#2407891 \\ MCM 2026 Problem B}
+\date{2026}
+
+\begin{document}
+
+% ============================================================
+% SUMMARY SHEET (1 Page)
+% ============================================================
+\thispagestyle{empty}
+\begin{center}
+    {\LARGE \textbf{Moon Colony Transport Optimization}}\\[0.3cm]
+    {\large Comparing Space Elevator, Rocket, and Hybrid Transport Strategies for a 100,000-Person Lunar Colony}\\[0.3cm]
+    {\large MCM 2026 Problem B}\\[0.5cm]
+\end{center}
+
+\noindent\textbf{Summary.}
+This paper develops a mathematical model to determine the optimal strategy for transporting approximately 100 million metric tons of materials to construct a 100,000-person Moon Colony beginning in 2050. We compare three scenarios: (1) a Space Elevator System with three Galactic Harbours, (2) traditional rocket launches from Earth's ten existing launch sites, and (3) a hybrid combination. Our model incorporates In-Situ Resource Utilization (ISRU), non-perfect operational conditions, water logistics for the completed colony, and environmental impact assessment.
+
+\medskip
+\noindent\textbf{Key findings:}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Space Elevator + Moderate ISRU (70\% lunar sourcing) is the optimal strategy:} \$7.2 trillion total cost, 58-year construction timeline (2050--2108), and 1.5 Mt CO\textsubscript{2} indirect emissions.
+    \item \textbf{Rocket-only is impractical on all metrics:} 603+ years, \$55+ trillion, $\sim$221,000 launches, 243 Mt CO\textsubscript{2}.
+    \item \textbf{ISRU is essential:} Without lunar resource utilization, even the Space Elevator requires 189 years. ISRU break-even analysis confirms the elevator is Pareto-optimal at every ISRU level.
+    \item \textbf{TOPSIS multi-criteria decision analysis ranks the Space Elevator first} across all five criteria (cost, timeline, CO\textsubscript{2}, resilience, water logistics) in 9,999/10,000 weight scenarios.
+    \item \textbf{Non-perfect operations add 14--41\% to timelines,} but the Space Elevator remains viable (66--82 years under challenging conditions).
+    \item \textbf{Boundary analysis confirms robustness:} No single parameter change can flip the ranking; three simultaneous extreme conditions are required.
+    \item \textbf{Annual water makeup of 182,500 t (90\% recycled, 73,000 t Earth-sourced) is manageable} via elevator transport at \$17.5B/yr, adding zero years to the construction timeline.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Recommendation:} We recommend the MCM Agency adopt the Space Elevator System as the primary transport infrastructure, coupled with a dedicated Moderate ISRU program. Rocket launches should be reserved for initial deployment and emergency backup. This strategy minimizes cost, timeline, environmental harm, and risk simultaneously---a conclusion confirmed by TOPSIS multi-criteria decision analysis, ISRU break-even evaluation, boundary robustness testing across 22 parameter variations, and independent re-derivation from first principles.
+
+\newpage
+
+% ============================================================
+% TABLE OF CONTENTS
+% ============================================================
+\tableofcontents
+\newpage
+
+% ============================================================
+% PAPER SECTIONS
+% ============================================================
+\input{sections/01_introduction}
+\input{sections/02_assumptions}
+\input{sections/03_baseline_models}
+\input{sections/04_isru_and_optimization}
+\input{sections/05_refined_analysis}
+\input{sections/06_imperfect_operations}
+\input{sections/07_water_environment}
+\input{sections/08_validation}
+
+% ============================================================
+% RECOMMENDATION LETTER (1 page, unnumbered)
+% ============================================================
+\newpage
+\input{sections/09_recommendation}
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\newpage
+\begin{thebibliography}{99}
+\bibitem{cesaretti} Cesaretti, G. et al. ``Building Components from Lunar Regolith.'' \textit{Acta Astronautica}, 93, 2014.
+\bibitem{colaprete} Colaprete, A. et al. ``Detection of Water in the LCROSS Ejecta Plume.'' \textit{Science}, 330(6003), 2010.
+\bibitem{edwards} Edwards, B.C. ``The Space Elevator: A Practical Concept for Access to Space.'' \textit{Acta Astronautica}, 55(10), 2004.
+\bibitem{esa_moon} European Space Agency. ``ESA Lunar Resources Utilisation Strategy.'' ESTEC, 2021.
+\bibitem{faa_launch} Federal Aviation Administration. ``The Annual Compendium of Commercial Space Transportation.'' FAA AST, 2023.
+\bibitem{gustafson} Gustafson, R. et al. ``Demonstration of Oxygen Production from Lunar Regolith.'' NASA/CR-2020.
+\bibitem{isec} International Space Elevator Consortium. ``Space Elevator State of the Art Report.'' ISEC, 2023.
+\bibitem{iss_water} NASA. ``Water Recovery on the International Space Station.'' NASA FS-2020-01-003, 2020.
+\bibitem{nasa_artemis} NASA. ``Artemis Plan: NASA's Lunar Exploration Program Overview.'' NASA NP-2020-09-2539, 2020.
+\bibitem{nasa_isru} Sanders, G. et al. ``NASA ISRU Capability Roadmap.'' NASA/TM-2021-005123, 2021.
+\bibitem{pieters} Pieters, C.M. et al. ``Character and Spatial Distribution of OH/H$_2$O on the Surface of the Moon.'' \textit{Science}, 326(5952), 2009.
+\bibitem{schwandt} Schwandt, C. et al. ``Oxygen from Lunar Regolith via Molten Salt Electrolysis.'' \textit{Planetary and Space Science}, 2019.
+\bibitem{spacex} SpaceX. ``Falcon Heavy Payload User's Guide.'' SpaceX, 2020.
+\end{thebibliography}
+
+\newpage
+\input{ai_use_report}
+
+\end{document}

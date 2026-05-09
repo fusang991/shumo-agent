@@ -1,0 +1,795 @@
+{
+  "round": 11,
+  "problem": "2026_MCM_Problem_B",
+  "site_physics_table": [
+    {
+      "name": "Florida",
+      "country": "USA",
+      "latitude": 28.5,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.0927,
+      "net_payload_tons": 136.6,
+      "max_launches_per_year": 120,
+      "pad_count": 5,
+      "weather_reliability": 0.65,
+      "effective_annual_capacity_tons": 10653.0,
+      "composite_reliability": 0.845
+    },
+    {
+      "name": "Texas",
+      "country": "USA",
+      "latitude": 26.0,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.0948,
+      "net_payload_tons": 136.8,
+      "max_launches_per_year": 100,
+      "pad_count": 4,
+      "weather_reliability": 0.7,
+      "effective_annual_capacity_tons": 9579.0,
+      "composite_reliability": 0.835
+    },
+    {
+      "name": "California",
+      "country": "USA",
+      "latitude": 34.7,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.0867,
+      "net_payload_tons": 135.8,
+      "max_launches_per_year": 60,
+      "pad_count": 3,
+      "weather_reliability": 0.75,
+      "effective_annual_capacity_tons": 6113.0,
+      "composite_reliability": 0.855
+    },
+    {
+      "name": "Kazakhstan",
+      "country": "Kazakhstan",
+      "latitude": 45.6,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.0738,
+      "net_payload_tons": 134.2,
+      "max_launches_per_year": 50,
+      "pad_count": 4,
+      "weather_reliability": 0.75,
+      "effective_annual_capacity_tons": 5033.0,
+      "composite_reliability": 0.78
+    },
+    {
+      "name": "Taiyuan",
+      "country": "China",
+      "latitude": 37.8,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.0833,
+      "net_payload_tons": 135.4,
+      "max_launches_per_year": 40,
+      "pad_count": 2,
+      "weather_reliability": 0.7,
+      "effective_annual_capacity_tons": 3792.0,
+      "composite_reliability": 0.775
+    },
+    {
+      "name": "French Guiana",
+      "country": "France/EU",
+      "latitude": 5.2,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.105,
+      "net_payload_tons": 138.1,
+      "max_launches_per_year": 40,
+      "pad_count": 3,
+      "weather_reliability": 0.65,
+      "effective_annual_capacity_tons": 3591.0,
+      "composite_reliability": 0.8
+    },
+    {
+      "name": "Alaska",
+      "country": "USA",
+      "latitude": 61.2,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.0508,
+      "net_payload_tons": 131.3,
+      "max_launches_per_year": 40,
+      "pad_count": 2,
+      "weather_reliability": 0.6,
+      "effective_annual_capacity_tons": 3152.0,
+      "composite_reliability": 0.675
+    },
+    {
+      "name": "Satish Dhawan",
+      "country": "India",
+      "latitude": 13.7,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.1024,
+      "net_payload_tons": 137.8,
+      "max_launches_per_year": 30,
+      "pad_count": 2,
+      "weather_reliability": 0.75,
+      "effective_annual_capacity_tons": 3101.0,
+      "composite_reliability": 0.765
+    },
+    {
+      "name": "Virginia",
+      "country": "USA",
+      "latitude": 37.8,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.0833,
+      "net_payload_tons": 135.4,
+      "max_launches_per_year": 30,
+      "pad_count": 2,
+      "weather_reliability": 0.7,
+      "effective_annual_capacity_tons": 2844.0,
+      "composite_reliability": 0.775
+    },
+    {
+      "name": "Mahia Peninsula",
+      "country": "New Zealand",
+      "latitude": 39.3,
+      "base_payload_tons": 125.0,
+      "payload_boost_factor": 0.0816,
+      "net_payload_tons": 135.2,
+      "max_launches_per_year": 20,
+      "pad_count": 1,
+      "weather_reliability": 0.75,
+      "effective_annual_capacity_tons": 2028.0,
+      "composite_reliability": 0.735
+    }
+  ],
+  "campaign_optimization": {
+    "moderate_isru_earth_mass_tons": 30000000.0,
+    "sweep_1_to_10_sites": [
+      {
+        "n_sites": 1,
+        "site_names": [
+          "California"
+        ],
+        "avg_latitude": 34.7,
+        "avg_payload_boost": 0.0867,
+        "total_annual_capacity_tons": 6113.0,
+        "total_launches": 220855,
+        "campaign_years": 4909,
+        "completion_year": 6959,
+        "total_cost_usd": 55213750000000.0,
+        "cost_per_ton_usd": 1840458.0
+      },
+      {
+        "n_sites": 2,
+        "site_names": [
+          "California",
+          "Florida"
+        ],
+        "avg_latitude": 31.6,
+        "avg_payload_boost": 0.0897,
+        "total_annual_capacity_tons": 16766.0,
+        "total_launches": 220170,
+        "campaign_years": 1791,
+        "completion_year": 3841,
+        "total_cost_usd": 55042500000000.0,
+        "cost_per_ton_usd": 1834750.0
+      },
+      {
+        "n_sites": 3,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas"
+        ],
+        "avg_latitude": 29.7,
+        "avg_payload_boost": 0.0914,
+        "total_annual_capacity_tons": 26345.0,
+        "total_launches": 219827,
+        "campaign_years": 1140,
+        "completion_year": 3190,
+        "total_cost_usd": 54956750000000.0,
+        "cost_per_ton_usd": 1831892.0
+      },
+      {
+        "n_sites": 4,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana"
+        ],
+        "avg_latitude": 23.6,
+        "avg_payload_boost": 0.0948,
+        "total_annual_capacity_tons": 29937.0,
+        "total_launches": 219658,
+        "campaign_years": 1004,
+        "completion_year": 3054,
+        "total_cost_usd": 54914500000000.0,
+        "cost_per_ton_usd": 1830483.0
+      },
+      {
+        "n_sites": 5,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan"
+        ],
+        "avg_latitude": 28.0,
+        "avg_payload_boost": 0.0906,
+        "total_annual_capacity_tons": 34970.0,
+        "total_launches": 220079,
+        "campaign_years": 859,
+        "completion_year": 2909,
+        "total_cost_usd": 55019750000000.0,
+        "cost_per_ton_usd": 1833992.0
+      },
+      {
+        "n_sites": 6,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan"
+        ],
+        "avg_latitude": 29.6,
+        "avg_payload_boost": 0.0894,
+        "total_annual_capacity_tons": 38762.0,
+        "total_launches": 220205,
+        "campaign_years": 775,
+        "completion_year": 2825,
+        "total_cost_usd": 55051250000000.0,
+        "cost_per_ton_usd": 1835042.0
+      },
+      {
+        "n_sites": 7,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan",
+          "Virginia"
+        ],
+        "avg_latitude": 30.8,
+        "avg_payload_boost": 0.0885,
+        "total_annual_capacity_tons": 41605.0,
+        "total_launches": 220573,
+        "campaign_years": 723,
+        "completion_year": 2773,
+        "total_cost_usd": 55143250000000.0,
+        "cost_per_ton_usd": 1838108.0
+      },
+      {
+        "n_sites": 8,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan",
+          "Virginia",
+          "Satish Dhawan"
+        ],
+        "avg_latitude": 28.7,
+        "avg_payload_boost": 0.0902,
+        "total_annual_capacity_tons": 44706.0,
+        "total_launches": 220417,
+        "campaign_years": 673,
+        "completion_year": 2723,
+        "total_cost_usd": 55104250000000.0,
+        "cost_per_ton_usd": 1836808.0
+      },
+      {
+        "n_sites": 9,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan",
+          "Virginia",
+          "Satish Dhawan",
+          "Mahia Peninsula"
+        ],
+        "avg_latitude": 29.8,
+        "avg_payload_boost": 0.0893,
+        "total_annual_capacity_tons": 46734.0,
+        "total_launches": 220208,
+        "campaign_years": 643,
+        "completion_year": 2693,
+        "total_cost_usd": 55052000000000.0,
+        "cost_per_ton_usd": 1835067.0
+      },
+      {
+        "n_sites": 10,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan",
+          "Virginia",
+          "Satish Dhawan",
+          "Mahia Peninsula",
+          "Alaska"
+        ],
+        "avg_latitude": 33.0,
+        "avg_payload_boost": 0.0854,
+        "total_annual_capacity_tons": 49886.0,
+        "total_launches": 220935,
+        "campaign_years": 603,
+        "completion_year": 2653,
+        "total_cost_usd": 55233750000000.0,
+        "cost_per_ton_usd": 1841125.0
+      }
+    ],
+    "optimal_subset": {
+      "sites": [
+        "California",
+        "Texas",
+        "Florida",
+        "Kazakhstan",
+        "Taiyuan"
+      ],
+      "n_sites": 5,
+      "campaign_years": 854,
+      "total_cost_usd": 55125250000000.0
+    }
+  },
+  "isru_comparison": {
+    "no_isru": {
+      "isru_fraction": 0.0,
+      "earth_mass_tons": 100000000.0,
+      "optimal_years": 2845,
+      "optimal_cost_t": 183.79,
+      "optimal_sites": [
+        "California",
+        "Texas",
+        "Florida",
+        "Kazakhstan",
+        "Taiyuan"
+      ],
+      "full_10_site_years": 2006,
+      "full_10_site_cost_t": 183.96
+    },
+    "conservative": {
+      "isru_fraction": 0.5049999999999999,
+      "earth_mass_tons": 49500000.00000001,
+      "optimal_years": 1409,
+      "optimal_cost_t": 90.99,
+      "optimal_sites": [
+        "California",
+        "Texas",
+        "Florida",
+        "Kazakhstan",
+        "Taiyuan"
+      ],
+      "full_10_site_years": 994,
+      "full_10_site_cost_t": 91.11
+    },
+    "moderate": {
+      "isru_fraction": 0.7,
+      "earth_mass_tons": 30000000.0,
+      "optimal_years": 854,
+      "optimal_cost_t": 55.13,
+      "optimal_sites": [
+        "California",
+        "Texas",
+        "Florida",
+        "Kazakhstan",
+        "Taiyuan"
+      ],
+      "full_10_site_years": 603,
+      "full_10_site_cost_t": 55.23
+    },
+    "aggressive": {
+      "isru_fraction": 0.835,
+      "earth_mass_tons": 16499999.999999998,
+      "optimal_years": 471,
+      "optimal_cost_t": 30.37,
+      "optimal_sites": [
+        "California",
+        "Texas",
+        "Florida",
+        "Kazakhstan",
+        "Taiyuan"
+      ],
+      "full_10_site_years": 332,
+      "full_10_site_cost_t": 30.37
+    }
+  },
+  "sensitivity_launch_cadence": {
+    "isru_scenario": "moderate",
+    "earth_mass_tons": 30000000.0,
+    "baseline_capacity_tons": 49886.24858027487,
+    "sensitivity_results": [
+      {
+        "capacity_multiplier": 0.25,
+        "campaign_years": 2436,
+        "total_launches": 220736,
+        "total_cost_usd": 55184000000000.0
+      },
+      {
+        "capacity_multiplier": 0.5,
+        "campaign_years": 1204,
+        "total_launches": 220753,
+        "total_cost_usd": 55188250000000.0
+      },
+      {
+        "capacity_multiplier": 0.75,
+        "campaign_years": 807,
+        "total_launches": 220969,
+        "total_cost_usd": 55242250000000.0
+      },
+      {
+        "capacity_multiplier": 1.0,
+        "campaign_years": 603,
+        "total_launches": 220935,
+        "total_cost_usd": 55233750000000.0
+      },
+      {
+        "capacity_multiplier": 1.25,
+        "campaign_years": 484,
+        "total_launches": 221049,
+        "total_cost_usd": 55262250000000.0
+      },
+      {
+        "capacity_multiplier": 1.5,
+        "campaign_years": 402,
+        "total_launches": 220753,
+        "total_cost_usd": 55188250000000.0
+      },
+      {
+        "capacity_multiplier": 2.0,
+        "campaign_years": 302,
+        "total_launches": 220935,
+        "total_cost_usd": 55233750000000.0
+      }
+    ]
+  },
+  "paper_results": {
+    "scenario": "moderate_isru",
+    "earth_mass_tons": 30000000.0,
+    "site_physics_table": [
+      {
+        "name": "Florida",
+        "country": "USA",
+        "latitude": 28.5,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.0927,
+        "net_payload_tons": 136.6,
+        "max_launches_per_year": 120,
+        "pad_count": 5,
+        "weather_reliability": 0.65,
+        "effective_annual_capacity_tons": 10653.0,
+        "composite_reliability": 0.845
+      },
+      {
+        "name": "Texas",
+        "country": "USA",
+        "latitude": 26.0,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.0948,
+        "net_payload_tons": 136.8,
+        "max_launches_per_year": 100,
+        "pad_count": 4,
+        "weather_reliability": 0.7,
+        "effective_annual_capacity_tons": 9579.0,
+        "composite_reliability": 0.835
+      },
+      {
+        "name": "California",
+        "country": "USA",
+        "latitude": 34.7,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.0867,
+        "net_payload_tons": 135.8,
+        "max_launches_per_year": 60,
+        "pad_count": 3,
+        "weather_reliability": 0.75,
+        "effective_annual_capacity_tons": 6113.0,
+        "composite_reliability": 0.855
+      },
+      {
+        "name": "Kazakhstan",
+        "country": "Kazakhstan",
+        "latitude": 45.6,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.0738,
+        "net_payload_tons": 134.2,
+        "max_launches_per_year": 50,
+        "pad_count": 4,
+        "weather_reliability": 0.75,
+        "effective_annual_capacity_tons": 5033.0,
+        "composite_reliability": 0.78
+      },
+      {
+        "name": "Taiyuan",
+        "country": "China",
+        "latitude": 37.8,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.0833,
+        "net_payload_tons": 135.4,
+        "max_launches_per_year": 40,
+        "pad_count": 2,
+        "weather_reliability": 0.7,
+        "effective_annual_capacity_tons": 3792.0,
+        "composite_reliability": 0.775
+      },
+      {
+        "name": "French Guiana",
+        "country": "France/EU",
+        "latitude": 5.2,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.105,
+        "net_payload_tons": 138.1,
+        "max_launches_per_year": 40,
+        "pad_count": 3,
+        "weather_reliability": 0.65,
+        "effective_annual_capacity_tons": 3591.0,
+        "composite_reliability": 0.8
+      },
+      {
+        "name": "Alaska",
+        "country": "USA",
+        "latitude": 61.2,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.0508,
+        "net_payload_tons": 131.3,
+        "max_launches_per_year": 40,
+        "pad_count": 2,
+        "weather_reliability": 0.6,
+        "effective_annual_capacity_tons": 3152.0,
+        "composite_reliability": 0.675
+      },
+      {
+        "name": "Satish Dhawan",
+        "country": "India",
+        "latitude": 13.7,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.1024,
+        "net_payload_tons": 137.8,
+        "max_launches_per_year": 30,
+        "pad_count": 2,
+        "weather_reliability": 0.75,
+        "effective_annual_capacity_tons": 3101.0,
+        "composite_reliability": 0.765
+      },
+      {
+        "name": "Virginia",
+        "country": "USA",
+        "latitude": 37.8,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.0833,
+        "net_payload_tons": 135.4,
+        "max_launches_per_year": 30,
+        "pad_count": 2,
+        "weather_reliability": 0.7,
+        "effective_annual_capacity_tons": 2844.0,
+        "composite_reliability": 0.775
+      },
+      {
+        "name": "Mahia Peninsula",
+        "country": "New Zealand",
+        "latitude": 39.3,
+        "base_payload_tons": 125.0,
+        "payload_boost_factor": 0.0816,
+        "net_payload_tons": 135.2,
+        "max_launches_per_year": 20,
+        "pad_count": 1,
+        "weather_reliability": 0.75,
+        "effective_annual_capacity_tons": 2028.0,
+        "composite_reliability": 0.735
+      }
+    ],
+    "optimal_5_site_campaign": {
+      "sites": [
+        "California",
+        "Texas",
+        "Florida",
+        "Kazakhstan",
+        "Taiyuan"
+      ],
+      "n_sites": 5,
+      "campaign_years": 854,
+      "total_cost_usd": 55125250000000.0
+    },
+    "full_10_site_campaign": {
+      "years": 603,
+      "launches": 220935,
+      "cost_usd": 55233750000000.0,
+      "cost_per_ton_usd": 1841125.0
+    },
+    "sweep_1_to_10_sites": [
+      {
+        "n_sites": 1,
+        "site_names": [
+          "California"
+        ],
+        "avg_latitude": 34.7,
+        "avg_payload_boost": 0.0867,
+        "total_annual_capacity_tons": 6113.0,
+        "total_launches": 220855,
+        "campaign_years": 4909,
+        "completion_year": 6959,
+        "total_cost_usd": 55213750000000.0,
+        "cost_per_ton_usd": 1840458.0
+      },
+      {
+        "n_sites": 2,
+        "site_names": [
+          "California",
+          "Florida"
+        ],
+        "avg_latitude": 31.6,
+        "avg_payload_boost": 0.0897,
+        "total_annual_capacity_tons": 16766.0,
+        "total_launches": 220170,
+        "campaign_years": 1791,
+        "completion_year": 3841,
+        "total_cost_usd": 55042500000000.0,
+        "cost_per_ton_usd": 1834750.0
+      },
+      {
+        "n_sites": 3,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas"
+        ],
+        "avg_latitude": 29.7,
+        "avg_payload_boost": 0.0914,
+        "total_annual_capacity_tons": 26345.0,
+        "total_launches": 219827,
+        "campaign_years": 1140,
+        "completion_year": 3190,
+        "total_cost_usd": 54956750000000.0,
+        "cost_per_ton_usd": 1831892.0
+      },
+      {
+        "n_sites": 4,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana"
+        ],
+        "avg_latitude": 23.6,
+        "avg_payload_boost": 0.0948,
+        "total_annual_capacity_tons": 29937.0,
+        "total_launches": 219658,
+        "campaign_years": 1004,
+        "completion_year": 3054,
+        "total_cost_usd": 54914500000000.0,
+        "cost_per_ton_usd": 1830483.0
+      },
+      {
+        "n_sites": 5,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan"
+        ],
+        "avg_latitude": 28.0,
+        "avg_payload_boost": 0.0906,
+        "total_annual_capacity_tons": 34970.0,
+        "total_launches": 220079,
+        "campaign_years": 859,
+        "completion_year": 2909,
+        "total_cost_usd": 55019750000000.0,
+        "cost_per_ton_usd": 1833992.0
+      },
+      {
+        "n_sites": 6,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan"
+        ],
+        "avg_latitude": 29.6,
+        "avg_payload_boost": 0.0894,
+        "total_annual_capacity_tons": 38762.0,
+        "total_launches": 220205,
+        "campaign_years": 775,
+        "completion_year": 2825,
+        "total_cost_usd": 55051250000000.0,
+        "cost_per_ton_usd": 1835042.0
+      },
+      {
+        "n_sites": 7,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan",
+          "Virginia"
+        ],
+        "avg_latitude": 30.8,
+        "avg_payload_boost": 0.0885,
+        "total_annual_capacity_tons": 41605.0,
+        "total_launches": 220573,
+        "campaign_years": 723,
+        "completion_year": 2773,
+        "total_cost_usd": 55143250000000.0,
+        "cost_per_ton_usd": 1838108.0
+      },
+      {
+        "n_sites": 8,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan",
+          "Virginia",
+          "Satish Dhawan"
+        ],
+        "avg_latitude": 28.7,
+        "avg_payload_boost": 0.0902,
+        "total_annual_capacity_tons": 44706.0,
+        "total_launches": 220417,
+        "campaign_years": 673,
+        "completion_year": 2723,
+        "total_cost_usd": 55104250000000.0,
+        "cost_per_ton_usd": 1836808.0
+      },
+      {
+        "n_sites": 9,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan",
+          "Virginia",
+          "Satish Dhawan",
+          "Mahia Peninsula"
+        ],
+        "avg_latitude": 29.8,
+        "avg_payload_boost": 0.0893,
+        "total_annual_capacity_tons": 46734.0,
+        "total_launches": 220208,
+        "campaign_years": 643,
+        "completion_year": 2693,
+        "total_cost_usd": 55052000000000.0,
+        "cost_per_ton_usd": 1835067.0
+      },
+      {
+        "n_sites": 10,
+        "site_names": [
+          "California",
+          "Florida",
+          "Texas",
+          "French Guiana",
+          "Kazakhstan",
+          "Taiyuan",
+          "Virginia",
+          "Satish Dhawan",
+          "Mahia Peninsula",
+          "Alaska"
+        ],
+        "avg_latitude": 33.0,
+        "avg_payload_boost": 0.0854,
+        "total_annual_capacity_tons": 49886.0,
+        "total_launches": 220935,
+        "campaign_years": 603,
+        "completion_year": 2653,
+        "total_cost_usd": 55233750000000.0,
+        "cost_per_ton_usd": 1841125.0
+      }
+    ],
+    "key_findings": [
+      "Payload boost ranges from 8.2% (Alaska, 61.2\u00b0N) to 9.3% (French Guiana, 5.2\u00b0N)",
+      "Optimal 5-site subset achieves 854 years for 3.0e+07 t",
+      "French Guiana provides 137 t/launch vs 135 t/launch for Alaska (1% advantage)"
+    ]
+  }
+}

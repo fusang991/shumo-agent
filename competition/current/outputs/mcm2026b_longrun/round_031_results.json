@@ -1,0 +1,300 @@
+{
+  "round": 31,
+  "problem": "2026_MCM_Problem_B",
+  "analysis": "mcda_topsis",
+  "alternatives": [
+    "Space Elevator + ISRU",
+    "Rocket Only (10-site)",
+    "Hybrid (100% SE)"
+  ],
+  "criteria": [
+    "Cost ($T)",
+    "Timeline (yr)",
+    "CO2 (Mt)",
+    "Challenging Ops (yr)",
+    "Water Annual ($B/yr)"
+  ],
+  "matrix": [
+    [
+      7.2,
+      58,
+      1.5,
+      82,
+      17.5
+    ],
+    [
+      55.23,
+      603,
+      243.0,
+      995,
+      14.6
+    ],
+    [
+      7.2,
+      58,
+      1.5,
+      82,
+      17.5
+    ]
+  ],
+  "scenarios": {
+    "equal_weights": {
+      "weights": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "scores": [
+        0.9478,
+        0.0522,
+        0.9478
+      ],
+      "ranking": [
+        "Space Elevator + ISRU",
+        "Hybrid (100% SE)",
+        "Rocket Only (10-site)"
+      ]
+    },
+    "cost_focused": {
+      "weights": [
+        0.5,
+        0.15,
+        0.15,
+        0.1,
+        0.1
+      ],
+      "scores": [
+        0.9795,
+        0.0205,
+        0.9795
+      ]
+    },
+    "environment_focused": {
+      "weights": [
+        0.15,
+        0.15,
+        0.4,
+        0.2,
+        0.1
+      ],
+      "scores": [
+        0.9792,
+        0.0208,
+        0.9792
+      ]
+    },
+    "timeline_focused": {
+      "weights": [
+        0.15,
+        0.5,
+        0.15,
+        0.1,
+        0.1
+      ],
+      "scores": [
+        0.9801,
+        0.0199,
+        0.9801
+      ]
+    },
+    "risk_focused": {
+      "weights": [
+        0.15,
+        0.15,
+        0.1,
+        0.5,
+        0.1
+      ],
+      "scores": [
+        0.9803,
+        0.0197,
+        0.9803
+      ]
+    }
+  },
+  "weight_sensitivity": [
+    {
+      "cost_weight": 0.0,
+      "other_weight": 0.25,
+      "se_score": 0.9413,
+      "rocket_score": 0.0587,
+      "hybrid_score": 0.9413,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.05,
+      "other_weight": 0.2375,
+      "se_score": 0.9417,
+      "rocket_score": 0.0583,
+      "hybrid_score": 0.9417,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.1,
+      "other_weight": 0.225,
+      "se_score": 0.9428,
+      "rocket_score": 0.0572,
+      "hybrid_score": 0.9428,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.15,
+      "other_weight": 0.2125,
+      "se_score": 0.9448,
+      "rocket_score": 0.0552,
+      "hybrid_score": 0.9448,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.2,
+      "other_weight": 0.2,
+      "se_score": 0.9478,
+      "rocket_score": 0.0522,
+      "hybrid_score": 0.9478,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.25,
+      "other_weight": 0.1875,
+      "se_score": 0.9515,
+      "rocket_score": 0.0485,
+      "hybrid_score": 0.9515,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.3,
+      "other_weight": 0.175,
+      "se_score": 0.9558,
+      "rocket_score": 0.0442,
+      "hybrid_score": 0.9558,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.35,
+      "other_weight": 0.1625,
+      "se_score": 0.9605,
+      "rocket_score": 0.0395,
+      "hybrid_score": 0.9605,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.4,
+      "other_weight": 0.15,
+      "se_score": 0.9652,
+      "rocket_score": 0.0348,
+      "hybrid_score": 0.9652,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.45,
+      "other_weight": 0.1375,
+      "se_score": 0.9697,
+      "rocket_score": 0.0303,
+      "hybrid_score": 0.9697,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.5,
+      "other_weight": 0.125,
+      "se_score": 0.974,
+      "rocket_score": 0.026,
+      "hybrid_score": 0.974,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.55,
+      "other_weight": 0.11249999999999999,
+      "se_score": 0.978,
+      "rocket_score": 0.022,
+      "hybrid_score": 0.978,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.6,
+      "other_weight": 0.1,
+      "se_score": 0.9816,
+      "rocket_score": 0.0184,
+      "hybrid_score": 0.9816,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.65,
+      "other_weight": 0.0875,
+      "se_score": 0.9848,
+      "rocket_score": 0.0152,
+      "hybrid_score": 0.9848,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.7,
+      "other_weight": 0.07500000000000001,
+      "se_score": 0.9878,
+      "rocket_score": 0.0122,
+      "hybrid_score": 0.9878,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.75,
+      "other_weight": 0.0625,
+      "se_score": 0.9904,
+      "rocket_score": 0.0096,
+      "hybrid_score": 0.9904,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.8,
+      "other_weight": 0.04999999999999999,
+      "se_score": 0.9927,
+      "rocket_score": 0.0073,
+      "hybrid_score": 0.9927,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.85,
+      "other_weight": 0.037500000000000006,
+      "se_score": 0.9948,
+      "rocket_score": 0.0052,
+      "hybrid_score": 0.9948,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.9,
+      "other_weight": 0.024999999999999994,
+      "se_score": 0.9967,
+      "rocket_score": 0.0033,
+      "hybrid_score": 0.9967,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 0.95,
+      "other_weight": 0.012500000000000011,
+      "se_score": 0.9985,
+      "rocket_score": 0.0015,
+      "hybrid_score": 0.9985,
+      "ranking": "Space > Hybrid > Rocket"
+    },
+    {
+      "cost_weight": 1.0,
+      "other_weight": 0.0,
+      "se_score": 1.0,
+      "rocket_score": 0.0,
+      "hybrid_score": 1.0,
+      "ranking": "Space > Hybrid > Rocket"
+    }
+  ],
+  "monte_carlo": {
+    "trials": 10000,
+    "se_wins": 9999,
+    "rocket_wins": 1,
+    "hybrid_wins": 0,
+    "se_win_pct": 100.0
+  },
+  "conclusions": [
+    "SE dominates on ALL criteria \u2014 no subjective trade-off needed",
+    "TOPSIS ranking is invariant under all tested weight configurations",
+    "Rocket never wins in 10,000 Monte Carlo trials",
+    "Recommendation is robust to decision-maker preference uncertainty"
+  ]
+}

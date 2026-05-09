@@ -1,0 +1,88 @@
+{
+  "verification_round": 11,
+  "n_passed": 16,
+  "n_total": 16,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "payload_boost_Florida",
+      "passed": true,
+      "detail": "Florida: boost=0.0927"
+    },
+    {
+      "name": "payload_boost_Texas",
+      "passed": true,
+      "detail": "Texas: boost=0.0948"
+    },
+    {
+      "name": "payload_boost_California",
+      "passed": true,
+      "detail": "California: boost=0.0867"
+    },
+    {
+      "name": "payload_boost_Kazakhstan",
+      "passed": true,
+      "detail": "Kazakhstan: boost=0.0738"
+    },
+    {
+      "name": "payload_boost_Taiyuan",
+      "passed": true,
+      "detail": "Taiyuan: boost=0.0833"
+    },
+    {
+      "name": "payload_boost_French_Guiana",
+      "passed": true,
+      "detail": "French Guiana: boost=0.1050"
+    },
+    {
+      "name": "payload_boost_Alaska",
+      "passed": true,
+      "detail": "Alaska: boost=0.0508"
+    },
+    {
+      "name": "payload_boost_Satish_Dhawan",
+      "passed": true,
+      "detail": "Satish Dhawan: boost=0.1024"
+    },
+    {
+      "name": "payload_boost_Virginia",
+      "passed": true,
+      "detail": "Virginia: boost=0.0833"
+    },
+    {
+      "name": "payload_boost_Mahia_Peninsula",
+      "passed": true,
+      "detail": "Mahia Peninsula: boost=0.0816"
+    },
+    {
+      "name": "equatorial_boost_exceeds_polar",
+      "passed": true,
+      "detail": "equatorial_avg=0.1037, polar_avg=0.0508"
+    },
+    {
+      "name": "more_sites_shortens_timeline",
+      "passed": true,
+      "detail": "years_by_n_sites=[4909, 1791, 1140, 1004, 859, 775, 723, 673, 643, 603]"
+    },
+    {
+      "name": "diminishing_returns_on_sites",
+      "passed": true,
+      "detail": "saving_1to2=3118yr, saving_9to10=40yr"
+    },
+    {
+      "name": "cost_per_ton_consistent",
+      "passed": true,
+      "detail": "cost_per_ton=1841125"
+    },
+    {
+      "name": "french_guiana_top_boost",
+      "passed": true,
+      "detail": "French Guiana boost=0.1050, rank=1/10"
+    },
+    {
+      "name": "launches_finite_positive",
+      "passed": true,
+      "detail": "launches=220,935"
+    }
+  ]
+}

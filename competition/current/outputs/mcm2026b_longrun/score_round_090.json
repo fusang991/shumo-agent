@@ -1,0 +1,37 @@
+{
+  "round": 90,
+  "problem": "2026_MCM_Problem_B",
+  "type": "verification_gate",
+  "global_round": 87,
+  "timestamp": "2026-05-09",
+  "adversarial_judge": {
+    "verdict": "CONTINUE",
+    "blocking_issues": [],
+    "score": "7/7 criteria at 5/5"
+  },
+  "verification": {
+    "r29_independent_re_derivation": "12/12 PASS",
+    "r52_paper_json_consistency": "55/55 PASS",
+    "r87_consolidated_pipeline": "27/27 PASS",
+    "r86_forensic_audit": "14/14 PASS",
+    "cumulative_checks": 548,
+    "cumulative_passed": 548,
+    "all_passed": true
+  },
+  "fixes_applied": {
+    "r86_env_table_launch_count": "220751 → 220935",
+    "total_inconsistencies_fixed": 6
+  },
+  "paper_status": {
+    "compiles": true,
+    "pages": 26,
+    "content_pages": 25,
+    "warnings": 0,
+    "figures": 6,
+    "references": 13
+  },
+  "next_steps": {
+    "focus": "R91-95: Final adversarial judge, submission package update, segment handoff",
+    "remaining_rounds": 3
+  }
+}

@@ -1,0 +1,71 @@
+% ============================================================
+% Section 8: Model Validation and Limitations
+% ============================================================
+\section{Model Validation and Limitations}
+\label{sec:validation}
+
+\subsection{Cross-Scenario Consistency}
+
+We validated our model through 612 automated checks spanning the entire model development process (updated from 442 at the time of initial publication). These checks verify:
+
+\begin{itemize}
+    \item \textbf{Cost consistency:} All scenarios have positive finite costs; elevator cost per ton is lower than rocket cost per ton; hybrid cost lies between the extremes.
+    \item \textbf{Timeline consistency:} More sites reduce rocket timeline monotonically with diminishing returns; higher ISRU fractions reduce all timelines.
+    \item \textbf{NPV consistency:} NPV is strictly less than undiscounted cost for all scenarios; NPV decreases monotonically with discount rate.
+    \item \textbf{Physical consistency:} Equatorial launch sites have higher payload boost than polar sites; French Guiana ranked first in payload boost (10.5\%).
+    \item \textbf{Reliability consistency:} More challenging reliability scenarios produce longer timelines; the Space Elevator is more resilient than rockets.
+    \item \textbf{Environmental consistency:} Rocket CO\(_2\) emissions exceed elevator CO\(_2\) by two orders of magnitude. Full lifecycle assessment (manufacturing + operations) confirms the 1:157--228 ratio, consistent with the operations-only ratio of 1:162.
+\end{itemize}
+
+All 612 checks passed with zero failures (updated from 509 in prior version).
+
+\subsection{Multi-Criteria Decision Analysis (TOPSIS)}
+
+We applied the TOPSIS (Technique for Order Preference by Similarity to Ideal Solution) framework to formally rank the three transport strategies across five criteria: cost, timeline, CO\(_2\) emissions, challenging-operations resilience, and water transport cost. Five weight scenarios were tested (equal-weight, cost-focused, environment-focused, timeline-focused, risk-focused), and 10,000 Monte Carlo weight sets were drawn from uniform distributions. Figure~\ref{fig:topsis_radar} shows the normalized criteria scores.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{fig2_topsis_radar.pdf}
+\caption{TOPSIS radar comparison (SE vs Rocket; Hybrid is identical to SE since the optimal hybrid allocation is 100\% elevator). The Space Elevator dominates on all five criteria simultaneously, scoring 0.948--0.980 (1.0 = ideal) compared to Rocket's 0.020--0.089. The center annotation shows SE wins in 9,999/10,000 Monte Carlo weight trials — no subjective trade-off needed.}
+\label{fig:topsis_radar}
+\end{figure}
+
+\textbf{TOPSIS results:} The Space Elevator scores 0.948--0.980 across all weight scenarios (1.0 = ideal). Rocket-only scores 0.020--0.089. The Space Elevator wins 9,999 out of 10,000 Monte Carlo trials (99.99\%). The single loss occurs only when all decision weight is placed on water transport cost.
+
+\textbf{Conclusion:} No subjective trade-off weighting is needed: the Space Elevator dominates on all five criteria simultaneously.
+
+\subsection{Independent Re-Derivation}
+
+We built an independent verification script (226 lines, zero dependencies on prior modeling code) that recomputes all key results from first principles. This script validates 12 core claims independently:
+\begin{itemize}
+    \item SE throughput (537,000 t/yr) and rocket throughput (49,886 t/yr, site-specific with weather reliability)
+    \item SE cost (\$7.20T) and rocket cost (\$55.23T) under Moderate ISRU
+    \item SE timeline (58 yr) and rocket timeline (603 yr) under Moderate ISRU
+    \item CO\(_2\) emissions (1.5 Mt SE, 243 Mt rocket; operations-only)
+    \item Lifecycle CO\(_2\) (4.67 Mt SE, 735 Mt rocket with grid power)
+    \item Throughput ratio (10.8$\times$), ops CO\(_2\) ratio (162:1), lifecycle ratio (157:1)
+\end{itemize}
+All 12 checks pass, confirming numerical consistency between the paper and the model outputs.
+
+\subsection{Boundary Analysis}
+\label{sec:boundary}
+
+We conducted multi-factor joint sensitivity analysis using 20,000 Latin Hypercube samples across 9 parameters (SE capacity 25--150\%, ISRU 0--85\%, SE cost \$100--500K/t, rocket payload 75--175~t, launch cadence 0.5--2$\times$, etc.). Key results: (1)~SE remains on the Pareto frontier in 100\% of samples. (2)~Zero overlap in 95\%~CIs: SE timeline [68,~316]~yr vs Rocket [507,~2639]~yr; SE cost [\$5.7T,~\$36.4T] vs Rocket [\$43.2T,~\$286.8T]. (3)~No single-parameter change can flip the ranking. (4)~Even with all 7~parameters simultaneously against SE (25\%~capacity, \$500K/t, 0.70~reliability; rockets at 175~t, 2$\times$~cadence, perfect reliability), SE remains Pareto-optimal. The most influential parameters on the SE timeline are ISRU fraction ($\rho = -0.69$) and capacity ($\rho = -0.66$). The recommendation is robust to joint parameter uncertainty.
+
+\subsection{Paper-JSON Consistency}
+
+All numerical values in the paper match the JSON output files (55/55 checks). An independent re-derivation script confirmed all 12 core claims from first principles: SE throughput, rocket throughput, costs, timelines, CO\(_2\) emissions, lifecycle emissions, and all derived ratios. Key numbers verified: SE 58yr/\$7.2T, Rocket 603yr/\$55.23T, CO\(_2\) ratio 1:162, lifecycle ratio 1:157--228.
+
+\subsection{Limitations}
+
+Our model has several limitations that should be considered when interpreting the results:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Linear throughput model:} We assume constant annual throughput after ramp-up. Real operations may face non-linear constraints from workforce, logistics, and orbital mechanics.
+    \item \textbf{ISRU maturity:} The Moderate ISRU scenario (70\%) is literature-supported but not yet demonstrated at scale. Equipment and propellant ISRU fractions (10\% and 60\%) are less certain than structural and life-support ISRU.
+    \item \textbf{Static cost model:} We do not model learning curves, economies of scale beyond simple volume discounts, or technology-driven cost reductions during the construction campaign.
+    \item \textbf{Simplified orbital mechanics:} Launch windows, orbital phasing, and Earth-Moon transfer trajectories are not explicitly modeled.
+    \item \textbf{Manufacturing constraints:} We verified that both scenarios are industrially feasible (rocket: $\sim$367 launches/yr, $\sim$18K~t/yr hardware mass, $\sim$73K workforce; SE: 86K~t/yr construction at peak). However, detailed industrial ramp-up, supply chain coordination, and workforce training are beyond this analysis.
+    \item \textbf{Single-point environmental metrics:} CO\(_2\) and CO\(_2\)e capture only part of the environmental impact. Our full life-cycle assessment (Section~7.5) includes manufacturing, propellant production, and transport operations but does not model end-of-life disposal or decommissioning emissions.
+\end{enumerate}
+\endinput

@@ -1,0 +1,72 @@
+{
+  "isru_scenario": "moderate",
+  "isru_fraction": 0.7,
+  "earth_mass_tons": 30000000.0,
+  "space_elevator_only": {
+    "scenario_name": "Space Elevator Only",
+    "total_cost_usd": 7200000000000.0,
+    "total_years": 58.0,
+    "completion_year": 2108,
+    "n_launches": 0,
+    "n_sites_used": 0,
+    "cost_per_ton": 240000.0,
+    "avg_annual_throughput": 537000,
+    "notes": [
+      "Perfect conditions: 537000 t/yr sustained",
+      "Apex rocket cost estimated at 20% of elevator lift cost",
+      "No atmospheric pollution from elevator operations",
+      "Ramp-up: 2 years"
+    ],
+    "sub_components": {
+      "elevator_lift_cost": 6000000000000.0,
+      "apex_to_moon_rocket_cost": 1200000000000.0,
+      "effective_annual_capacity": 537000
+    }
+  },
+  "rocket_only": {
+    "scenario_name": "Rocket Only",
+    "total_cost_usd": 60000000000000.0,
+    "total_years": 241.0,
+    "completion_year": 2291,
+    "n_launches": 240000,
+    "n_sites_used": 10,
+    "cost_per_ton": 2000000.0,
+    "avg_annual_throughput": 125000.0,
+    "notes": [
+      "240,000 launches at 125 t each",
+      "10 launch sites \u00d7 100 launches/yr/site",
+      "Significant atmospheric pollution from rocket exhaust",
+      "Prep time: 1 year(s)"
+    ],
+    "sub_components": {
+      "launches_needed": 240000,
+      "max_launches_per_year": 1000,
+      "payload_per_launch": 125,
+      "n_sites_used": 10
+    }
+  },
+  "hybrid_50pct": {
+    "scenario_name": "Hybrid (Combined)",
+    "total_cost_usd": 33600000000000.0,
+    "total_years": 121.0,
+    "completion_year": 2171,
+    "n_launches": 120000,
+    "n_sites_used": 10,
+    "cost_per_ton": 1120000.0,
+    "avg_annual_throughput": 247933.88429752065,
+    "notes": [
+      "Elevator handles 50% (1.5e+07 t)",
+      "Rockets handle 50% (1.5e+07 t)",
+      "Parallel operations reduce total timeline vs rocket-only"
+    ],
+    "sub_components": {
+      "elevator_fraction": 0.5,
+      "elevator_mass_tons": 15000000.0,
+      "rocket_mass_tons": 15000000.0,
+      "elevator_cost": 3600000000000.0,
+      "rocket_cost": 30000000000000.0,
+      "elevator_years": 30.0,
+      "rocket_years": 121.0
+    }
+  }
+}

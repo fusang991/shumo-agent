@@ -1,0 +1,82 @@
+{
+  "round": 29,
+  "verification": "independent_re_derivation",
+  "total_checks": 12,
+  "passed": 12,
+  "failed": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "SE throughput",
+      "passed": true,
+      "expected": 537000,
+      "computed": 537000
+    },
+    {
+      "name": "Rocket throughput",
+      "passed": true,
+      "expected": 49886,
+      "computed": 49886.0
+    },
+    {
+      "name": "Throughput ratio",
+      "passed": true,
+      "expected": 10.8,
+      "computed": 10.8
+    },
+    {
+      "name": "Moderate ISRU earth mass",
+      "passed": true,
+      "expected": 30.0,
+      "computed": 30.0
+    },
+    {
+      "name": "Moderate SE timeline",
+      "passed": true,
+      "expected": 58,
+      "computed": 58
+    },
+    {
+      "name": "Moderate rocket timeline",
+      "passed": true,
+      "expected": 603,
+      "computed": 604
+    },
+    {
+      "name": "Moderate SE cost",
+      "passed": true,
+      "expected": 7.2,
+      "computed": 7.2
+    },
+    {
+      "name": "Moderate rocket cost",
+      "passed": true,
+      "expected": 55.23,
+      "computed": 55.18
+    },
+    {
+      "name": "Water total annual consumption",
+      "passed": true,
+      "expected": 1825000,
+      "computed": 1825000.0
+    },
+    {
+      "name": "Water makeup",
+      "passed": true,
+      "expected": 182500,
+      "computed": 182500.0
+    },
+    {
+      "name": "Earth-sourced water",
+      "passed": true,
+      "expected": 73000,
+      "computed": 73000.0
+    },
+    {
+      "name": "CO2 ratio",
+      "passed": true,
+      "expected": 162,
+      "computed": 162.0
+    }
+  ]
+}

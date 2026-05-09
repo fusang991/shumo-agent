@@ -1,0 +1,27 @@
+{
+  "round": 87,
+  "problem": "2026_MCM_Problem_B",
+  "timestamp": "2026-05-09T23:39:56",
+  "scripts": {
+    "Round 29: Independent Re-Derivation": {
+      "name": "Round 29: Independent Re-Derivation",
+      "script": "D:\\\u684c\u9762\\project\\claude-code-source-code\\competition\\current\\scripts\\mcm2026b_longrun\\round029_independent_re_derivation.py",
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "           expected=73000        computed=73000.0     \n  \u2705 CO2 ratio                           expected=162          computed=162.0       \n\n===========================================================================\nRESULT: 12/12 checks passed\n\u2705 ALL CHECKS PASSED \u2014 Paper claims independently verified from first principles.\n===========================================================================\n\n\u2705 Results written to round_029_results.json\n\u2705 Verification written to verification_round_029.json\n",
+      "stderr": ""
+    },
+    "Round 52: Paper-JSON Consistency": {
+      "name": "Round 52: Paper-JSON Consistency",
+      "script": "D:\\\u684c\u9762\\project\\claude-code-source-code\\competition\\current\\scripts\\mcm2026b_longrun\\round052_paper_json_consistency.py",
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "= 72yr\n\n--- Category 11: TOPSIS MCDA ---\n  [PASS] R31 SE wins 9,999/10,000\n\n--- Category 12: Scoreboard Consistency ---\n  [PASS] Scoreboard SE has result\n  [PASS] Scoreboard Rocket has result\n  [PASS] Scoreboard Hybrid has result\n  [PASS] Scoreboard all tasks modeled\n  [PASS] Scoreboard gate passed\n  [PASS] Scoreboard verifications all passed\n\n=================================================================\nPAPER-JSON CONSISTENCY: 55/55 passed\nALL PASSED \u2014 Paper and JSON outputs are consistent\n",
+      "stderr": ""
+    }
+  },
+  "total_checks": 27,
+  "total_passed": 27,
+  "total_failed": 0,
+  "all_passed": true
+}

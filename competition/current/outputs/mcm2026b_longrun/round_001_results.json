@@ -1,0 +1,98 @@
+{
+  "problem": "2026_MCM_Problem_B",
+  "round": 1,
+  "scenarios": {
+    "space_elevator_only": {
+      "scenario_name": "Space Elevator Only",
+      "total_cost_usd": 24000000000000.0,
+      "total_years": 189.0,
+      "completion_year": 2239,
+      "n_launches": 0,
+      "n_sites_used": 0,
+      "cost_per_ton": 240000.0,
+      "avg_annual_throughput": 537000,
+      "notes": [
+        "Perfect conditions: 537000 t/yr sustained",
+        "Apex rocket cost estimated at 20% of elevator lift cost",
+        "No atmospheric pollution from elevator operations",
+        "Ramp-up: 2 years"
+      ],
+      "sub_components": {
+        "elevator_lift_cost": 20000000000000.0,
+        "apex_to_moon_rocket_cost": 4000000000000.0,
+        "effective_annual_capacity": 537000
+      }
+    },
+    "rocket_only": {
+      "scenario_name": "Rocket Only",
+      "total_cost_usd": 200000000000000.0,
+      "total_years": 801.0,
+      "completion_year": 2851,
+      "n_launches": 800000,
+      "n_sites_used": 10,
+      "cost_per_ton": 2000000.0,
+      "avg_annual_throughput": 125000.0,
+      "notes": [
+        "800,000 launches at 125 t each",
+        "10 launch sites \u00d7 100 launches/yr/site",
+        "Significant atmospheric pollution from rocket exhaust",
+        "Prep time: 1 year(s)"
+      ],
+      "sub_components": {
+        "launches_needed": 800000,
+        "max_launches_per_year": 1000,
+        "payload_per_launch": 125,
+        "n_sites_used": 10
+      }
+    },
+    "hybrid_50pct": {
+      "scenario_name": "Hybrid (Combined)",
+      "total_cost_usd": 112000000000000.0,
+      "total_years": 401.0,
+      "completion_year": 2451,
+      "n_launches": 400000,
+      "n_sites_used": 10,
+      "cost_per_ton": 1120000.0,
+      "avg_annual_throughput": 249376.55860349128,
+      "notes": [
+        "Elevator handles 50% (5.0e+07 t)",
+        "Rockets handle 50% (5.0e+07 t)",
+        "Parallel operations reduce total timeline vs rocket-only"
+      ],
+      "sub_components": {
+        "elevator_fraction": 0.5,
+        "elevator_mass_tons": 50000000.0,
+        "rocket_mass_tons": 50000000.0,
+        "elevator_cost": 12000000000000.0,
+        "rocket_cost": 100000000000000.0,
+        "elevator_years": 96.0,
+        "rocket_years": 401.0
+      }
+    }
+  },
+  "assumptions": {
+    "cost_per_ton_elevator": 200000,
+    "cost_per_rocket_launch": 250000000.0,
+    "rocket_payload_nominal": 125,
+    "max_launches_per_site_per_year": 100,
+    "elevator_ramp_up_years": 2.0,
+    "rocket_prep_years": 1.0,
+    "elevator_availability": 1.0,
+    "rocket_reliability": 1.0,
+    "tether_sway_factor": 0.0,
+    "annual_cost_escalation": 0.02
+  },
+  "constants": {
+    "colony_population": 100000,
+    "total_materials": 100000000.0,
+    "n_harbours": 3,
+    "harbour_capacity_per_year": 179000,
+    "total_elevator_capacity": 537000,
+    "rocket_payload_min": 100,
+    "rocket_payload_max": 150,
+    "n_rocket_sites": 10,
+    "start_year": 2050,
+    "water_per_person_per_year_estimate": 0.0,
+    "rocket_co2_per_launch_estimate": 0.0
+  }
+}

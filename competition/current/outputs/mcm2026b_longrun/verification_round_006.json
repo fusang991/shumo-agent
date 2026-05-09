@@ -1,0 +1,38 @@
+{
+  "verification_round": "6-9",
+  "n_passed": 6,
+  "n_total": 6,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "imperfect_years_space_elevator_perfect_vs_challenging",
+      "passed": true,
+      "detail": "perfect=58.0, challenging=82.0"
+    },
+    {
+      "name": "imperfect_years_rocket_perfect_vs_challenging",
+      "passed": true,
+      "detail": "perfect=241.0, challenging=391.0"
+    },
+    {
+      "name": "water_positive_annual_requirement",
+      "passed": true,
+      "detail": "182500 t/yr"
+    },
+    {
+      "name": "water_reasonable_per_person",
+      "passed": true,
+      "detail": "5.0 L/person/day net"
+    },
+    {
+      "name": "env_rocket_worse_than_elevator",
+      "passed": true,
+      "detail": "rocket=264.0Mt, elevator=1.5Mt"
+    },
+    {
+      "name": "env_minimization_strategy_exists",
+      "passed": true,
+      "detail": "6 actions"
+    }
+  ]
+}

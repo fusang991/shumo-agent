@@ -1,0 +1,40 @@
+{
+  "round": 26,
+  "problem": "2026_MCM_Problem_B",
+  "analysis": "environmental_lifecycle",
+  "timestamp": "2026-05-09T14:34:53.427304",
+  "se_manufacturing": {
+    "tether_mass_tons": 900.0,
+    "tether_co2_tons": 22500.0,
+    "harbour_infrastructure_co2": 3135000.0,
+    "elevator_car_co2": 13875.0,
+    "total_manufacturing_co2_mt": 3.171
+  },
+  "rocket_manufacturing": {
+    "total_launches": 220935,
+    "manufacturing_co2_per_launch": 509.0,
+    "total_manufacturing_co2_mt": 112.4,
+    "propellant_production_co2_mt": 380.01
+  },
+  "lifecycle_comparison": {
+    "se_grid_power": {
+      "manufacturing_mt": 3.171,
+      "operations_mt": 1.5,
+      "total_mt": 4.671
+    },
+    "se_renewable_power": {
+      "manufacturing_mt": 3.171,
+      "operations_mt": 0.06,
+      "total_mt": 3.231
+    },
+    "rocket_lifecycle": {
+      "manufacturing_mt": 112.4,
+      "propellant_mt": 380.01,
+      "operations_mt": 243.0,
+      "total_mt": 735.41
+    },
+    "ratio_se_to_rocket_grid": 157.4,
+    "ratio_se_to_rocket_renewable": 227.6,
+    "conclusion": "For the Space Elevator, manufacturing (primarily harbour construction) dominates lifecycle emissions (68% with grid power). For rockets, propellant production dominates (52%) followed by operations (33%) and manufacturing (15%). The lifecycle ratio (1:157 grid, 1:228 renewable) remains of the same order as the operations-only ratio (1:162). Full lifecycle analysis does not change the environmental ranking: SE is ~157-228\u00d7 cleaner than rockets."
+  }
+}

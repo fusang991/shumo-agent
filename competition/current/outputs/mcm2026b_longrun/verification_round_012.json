@@ -1,0 +1,43 @@
+{
+  "verification_round": 12,
+  "n_passed": 7,
+  "n_total": 7,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "escalation_increases_cost",
+      "passed": true,
+      "detail": "nominal=$7.20e+12, escalated=$1.40e+13"
+    },
+    {
+      "name": "s_curve_longer_than_instant",
+      "passed": true,
+      "detail": "s_curve=60yr, instant=58.0yr"
+    },
+    {
+      "name": "volume_discount_reduces_cost",
+      "passed": true,
+      "detail": "discounted=$1841125/t, baseline=$2000000/t"
+    },
+    {
+      "name": "s_curve_capacity_increases",
+      "passed": true,
+      "detail": "yr0=25468, yr5=472988"
+    },
+    {
+      "name": "fast_ramp_faster_than_slow",
+      "passed": true,
+      "detail": "fast=59yr, slow=62yr"
+    },
+    {
+      "name": "isru_fraction_in_range",
+      "passed": true,
+      "detail": "isru_fraction=0.7"
+    },
+    {
+      "name": "escalation_ratio_gt_1",
+      "passed": true,
+      "detail": "ratio=1.941"
+    }
+  ]
+}

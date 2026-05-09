@@ -1,0 +1,68 @@
+{
+  "verification_round": 1,
+  "n_passed": 12,
+  "n_total": 12,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "space_elevator_only_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "rocket_only_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "hybrid_50pct_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "space_elevator_only_cost_positive",
+      "passed": true,
+      "detail": "cost=2.40e+13"
+    },
+    {
+      "name": "rocket_only_cost_positive",
+      "passed": true,
+      "detail": "cost=2.00e+14"
+    },
+    {
+      "name": "hybrid_50pct_cost_positive",
+      "passed": true,
+      "detail": "cost=1.12e+14"
+    },
+    {
+      "name": "space_elevator_only_timeline_finite",
+      "passed": true,
+      "detail": "years=189.0"
+    },
+    {
+      "name": "rocket_only_timeline_finite",
+      "passed": true,
+      "detail": "years=801.0"
+    },
+    {
+      "name": "hybrid_50pct_timeline_finite",
+      "passed": true,
+      "detail": "years=401.0"
+    },
+    {
+      "name": "cost_elevator_cheaper_than_rocket",
+      "passed": true,
+      "detail": "elevator=240000.00, rocket=2000000.00"
+    },
+    {
+      "name": "cost_hybrid_between_elevator_and_rocket",
+      "passed": true,
+      "detail": "elevator=240000.00, hybrid=1120000.00, rocket=2000000.00"
+    },
+    {
+      "name": "timeline_elevator_faster_than_rocket",
+      "passed": true,
+      "detail": "elevator=189.0, rocket=801.0"
+    }
+  ]
+}

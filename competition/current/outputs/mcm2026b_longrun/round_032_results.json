@@ -1,0 +1,115 @@
+{
+  "round": 32,
+  "problem": "2026_MCM_Problem_B",
+  "analysis": "environmental_minimization_quantified",
+  "strategies": [
+    {
+      "name": "Baseline (grid power, RP-1 rockets)",
+      "energy_source": "Grid mix",
+      "rocket_fuel": "RP-1",
+      "se_lifecycle_co2_mt": 4.67,
+      "rocket_lifecycle_co2_mt": 735.41,
+      "total_co2_mt": 740.08,
+      "annual_offset_cost_b": 0,
+      "cost_premium_t": 0
+    },
+    {
+      "name": "S1: Renewable SE power",
+      "energy_source": "100% renewable",
+      "rocket_fuel": "RP-1",
+      "se_lifecycle_co2_mt": 3.23,
+      "rocket_lifecycle_co2_mt": 735.41,
+      "total_co2_mt": 738.64,
+      "co2_reduction_mt": 1.44,
+      "annual_offset_cost_b": 0,
+      "cost_premium_t": 0.5,
+      "notes": "Assumes dedicated solar/wind built for SE; $0.5T infrastructure cost"
+    },
+    {
+      "name": "S2: Zero rockets (pure SE + ISRU)",
+      "energy_source": "Grid mix",
+      "rocket_fuel": "N/A",
+      "se_lifecycle_co2_mt": 4.67,
+      "rocket_lifecycle_co2_mt": 0,
+      "total_co2_mt": 4.67,
+      "co2_reduction_mt": 735.41,
+      "annual_offset_cost_b": 0,
+      "cost_premium_t": 0,
+      "notes": "Requires SE to handle initial deployment; may extend pre-SE timeline"
+    },
+    {
+      "name": "S3: Methane propellant (80% CO2)",
+      "energy_source": "Grid mix",
+      "rocket_fuel": "CH4/LOX",
+      "se_lifecycle_co2_mt": 4.67,
+      "rocket_lifecycle_co2_mt": 588.33,
+      "total_co2_mt": 593.0,
+      "co2_reduction_mt": 147.08,
+      "annual_offset_cost_b": 0,
+      "cost_premium_t": 11.05,
+      "notes": "20% CO2 reduction per launch; +$50M/launch cost premium"
+    },
+    {
+      "name": "S4: LH2/LOX propellant (zero direct CO2)",
+      "energy_source": "Grid mix",
+      "rocket_fuel": "LH2/LOX",
+      "se_lifecycle_co2_mt": 4.67,
+      "rocket_lifecycle_co2_mt": 330.93,
+      "total_co2_mt": 335.6,
+      "co2_reduction_mt": 404.48,
+      "annual_offset_cost_b": 0,
+      "cost_premium_t": 33.14,
+      "notes": "Zero direct CO2; production emissions only; +$150M/launch"
+    },
+    {
+      "name": "S5: Carbon offset (full campaign)",
+      "energy_source": "Grid mix (offset)",
+      "rocket_fuel": "RP-1 (offset)",
+      "se_lifecycle_co2_mt": 4.67,
+      "rocket_lifecycle_co2_mt": 735.41,
+      "total_co2_mt": 0,
+      "co2_reduction_mt": 740.0799999999999,
+      "annual_offset_cost_b": 0.64,
+      "cost_premium_t": 0.04,
+      "total_offset_cost_t": 0.04,
+      "notes": "$50/t CO2, $0.04T total for 58yr campaign"
+    },
+    {
+      "name": "S6: Combined (renewable + no rockets + offset residual)",
+      "energy_source": "100% renewable",
+      "rocket_fuel": "N/A",
+      "se_lifecycle_co2_mt": 3.23,
+      "rocket_lifecycle_co2_mt": 0,
+      "total_co2_mt": 0,
+      "co2_reduction_mt": 740.08,
+      "annual_offset_cost_b": 0.0,
+      "cost_premium_t": 0.5,
+      "notes": "Renewable SE ($0.5T) + zero rockets + offset residual 3.23 Mt"
+    },
+    {
+      "name": "S7: Rocket-only (no minimization)",
+      "energy_source": "N/A",
+      "rocket_fuel": "RP-1",
+      "se_lifecycle_co2_mt": 0,
+      "rocket_lifecycle_co2_mt": 735.41,
+      "total_co2_mt": 735.41,
+      "co2_reduction_mt": 0,
+      "annual_offset_cost_b": 0.06,
+      "cost_premium_t": 0.04,
+      "notes": "Rocket-only reference: 603yr campaign, 735.41 Mt lifecycle CO2"
+    }
+  ],
+  "model_adjustments": {
+    "objective": "min J = C(s) + \u03b1\u00b7T(s) + \u03b2\u00b7E(s)",
+    "alpha_t_per_yr": 0.12,
+    "beta_per_t_co2": 50,
+    "renewable_constraint": "f_renewable \u2265 1.0 for SE power",
+    "propellant_choice": "CH4 or LH2 if rockets required",
+    "carbon_budget": "E_total + offset \u2265 0, p_offset = $50/t CO2"
+  },
+  "recommendation": "S1 + S2: renewable SE + zero rockets. CO2: 3.23 Mt, Cost: $7.70T, Timeline: 58yr",
+  "co2_reduction_vs_rocket": {
+    "percent": 99.6,
+    "ratio": "228:1"
+  }
+}

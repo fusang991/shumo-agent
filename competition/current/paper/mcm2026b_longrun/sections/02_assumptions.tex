@@ -1,0 +1,53 @@
+% ============================================================
+% Section 2: Assumptions and Variable Definitions
+% ============================================================
+\section{Assumptions and Variable Definitions}
+\label{sec:assumptions}
+
+\subsection{Major Assumptions}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{ISRU availability:} We assume a Moderate ISRU scenario (70\% of materials sourced from the Moon by 2050). This is supported by the NASA ISRU Capability Roadmap (50--80\% reduction by 2040)~\cite{nasa_isru} and ESA Lunar Resources Utilisation studies~\cite{esa_moon}. The remaining 30\% must be transported from Earth.
+    \item \textbf{Perfect competition:} When both elevator and rocket capacity are available, we assume unlimited parallel operation with no interference.
+    \item \textbf{Linear cost scaling:} Transport cost scales linearly with mass at \$200,000/t for the Space Elevator and \$2,000,000/t for rockets in the baseline model. Volume discounts and cost escalation are examined in the refined model.
+    \item \textbf{Constant technology:} No disruptive technology improvement during the construction campaign beyond 2050 capabilities.
+    \item \textbf{Sufficient energy:} The Space Elevator System has adequate renewable energy supply for full-capacity operation.
+    \item \textbf{Lunar water ice:} Polar water ice at sufficient concentration (1--10\% by mass) for ISRU water supply, supported by LCROSS, Chandrayaan-1, and LRO observations.
+\end{enumerate}
+
+\subsection{Variable Definitions}
+
+\begin{table}[H]
+\centering
+\caption{Variable Definitions}
+\begin{tabular}{lll}
+\toprule
+Symbol & Definition & Unit \\
+\midrule
+\(M\) & Total materials required & \(10^8\) t \\
+\(C_e\) & Total space elevator capacity & \(5.37 \times 10^5\) t/yr \\
+\(C_h\) & Capacity per Galactic Harbour & \(1.79 \times 10^5\) t/yr \\
+\(p_r\) & Rocket payload per launch & [100, 150] t \\
+\(n_s\) & Number of launch sites & 10 \\
+\(f_{\text{isru}}\) & ISRU fraction & [0, 0.85] \\
+\(c_e\) & Cost per ton (elevator) & \$200,000/t \\
+\(c_r\) & Cost per launch (rocket) & \$250 million \\
+\(T\) & Construction timeline & years \\
+\(t_0\) & Start year & 2050 \\
+\(r\) & Discount rate & 0.03 \\
+\(\alpha\) & Cost escalation rate & 0.02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unit System}
+
+All quantities use SI units with the following conventions:
+\begin{itemize}
+    \item Mass: metric tons (t), where 1 t = 1000 kg
+    \item Cost: US dollars (USD), expressed in trillions (\$T) for aggregate figures
+    \item Time: years (yr), with construction campaigns measured from 2050
+    \item Rate: tons per year (t/yr) or launches per year
+    \item Environmental: metric tons of CO\(_2\) equivalent (Mt CO\(_2\)e)
+\end{itemize}
+\endinput

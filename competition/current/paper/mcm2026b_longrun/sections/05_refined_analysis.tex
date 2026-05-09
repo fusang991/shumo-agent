@@ -1,0 +1,119 @@
+% ============================================================
+% Section 5: Refined Economic and Operational Analysis
+% ============================================================
+\section{Refined Economic and Operational Analysis}
+\label{sec:refined}
+
+\subsection{Net Present Value Analysis}
+
+Given the multi-decade construction timelines, we compute NPV at discount rate \(r = 0.03\):
+
+\begin{equation}
+\text{NPV} = \sum_{t=0}^{T} \frac{C_t}{(1 + r)^t}
+\label{eq:npv}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{NPV Comparison at 3\% Discount Rate (Site-Specific Rocket Model). The Space Elevator's shorter timeline means less value erosion from discounting.}
+\begin{tabular}{lccc}
+\toprule
+Metric & Space Elevator & Rocket Only \\
+\midrule
+Undiscounted cost & \$7.20T & \$55.18T \\
+NPV @ 3\% & \$3.52T & \$3.10T \\
+Ratio (NPV/undiscounted) & 0.489 & 0.056 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Caution:} The rocket NPV appears close to the Space Elevator's only because its 602-year spending profile places 97\% of undiscounted costs beyond year~100 (discount factor $<$0.05). This is a horizon effect: the rocket still requires \$55.18T undiscounted (7.7\(\times\) the SE). Under any finite planning horizon (50--100~years), the Space Elevator is overwhelmingly cheaper.
+
+\subsection{Physics-Based Launch Site Selection}
+
+Earth's rotation provides a latitude-dependent payload boost:
+
+\begin{equation}
+\delta_p(L) = \frac{v_{\text{rot}}(L)}{v_{\text{exhaust}}} = \frac{465 \cos(L)}{4410}
+\label{eq:payload_boost}
+\end{equation}
+
+where \(v_{\text{rot}}\) is the rotation velocity at latitude \(L\) and \(v_{\text{exhaust}} = 4410\) m/s is the typical upper-stage exhaust velocity.
+
+Figure~\ref{fig:launch_sites} shows the effective capacity distribution across all 10 launch sites under the physics-based model. Equatorial and sub-tropical sites (Florida, Texas, French Guiana) dominate due to higher rotational boost and better weather windows, while high-latitude sites (Alaska, Mahia) contribute minimally. Capacity is concentrated: the top 3 sites account for 53\% of worldwide throughput.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig8_launch_sites.pdf}
+\caption{Launch site capacity under the physics-based model. Effective throughput is dominated by low-latitude sites: Florida (10,653 t/yr), Texas (9,579 t/yr), and California (6,113 t/yr) together provide over half of global capacity. High-latitude sites contribute marginally. The site-specific total (49,886 t/yr) is 2.5$\times$ lower than a uniform assumption, making the rocket-only campaign even less competitive.}
+\label{fig:launch_sites}
+\end{figure}
+
+The site-specific model reveals that realistic launch cadence constraints (limited pads, weather, infrastructure) reduce total effective capacity to approximately 49,886 t/yr across all 10 sites, significantly lower than the uniform assumption of 125,000 t/yr used in the initial baseline model.
+
+\subsection{Revised Rocket-Only Timeline}
+
+\begin{table}[H]
+\centering
+\caption{Rocket-Only Campaign (Site-Specific, Moderate ISRU)}
+\begin{tabular}{lc}
+\toprule
+Metric & Value \\
+\midrule
+Earth mass to launch & 30.0 Mt \\
+Total effective capacity (10 sites) & 49,886 t/yr \\
+Campaign duration & 603 years \\
+Total launches & 220,935 \\
+Total cost & \$55.23T \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This is a 2.5\(\times\) increase from the uniform-capacity model, further strengthening the case for the Space Elevator.
+
+\subsection{Sensitivity Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Key Parameter Sensitivity (Moderate ISRU)}
+\begin{tabular}{lcccc}
+\toprule
+Parameter & Low & Base & High & Timeline Range \\
+\midrule
+Elevator capacity/harbour & 89,500 & 179,000 & 268,500 & 127--375 yr (SE) \\
+Rocket payload & 75 & 125 & 175 & 573--1,335 yr (Rocket) \\
+Launch cadence multiplier & 0.5\(\times\) & 1.0\(\times\) & 2.0\(\times\) & 302--1,204 yr (Rocket) \\
+Cost per ton (elevator) & \$100K & \$200K & \$500K & Cost: \$3.6--\$18.0T \\
+Discount rate & 1\% & 3\% & 7\% & NPV: \$2.4--\$5.8T \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Space Elevator timeline is most sensitive to per-harbour capacity (3\(\times\) range). The rocket timeline is most sensitive to launch cadence (4\(\times\) range). Cost parameters affect total expenditure but not the timeline.
+
+\subsection{Harbour Construction Staging}
+
+The baseline assumes all three harbours operational from day one. We model two staging scenarios:
+
+\begin{itemize}
+    \item \textbf{Linear sequential:} Harbour~\(i\) operational at year \((i-1) \times \Delta\), \(\Delta \in \{5,10,15\}\) years.
+    \item \textbf{Accelerated:} Second/third harbours built in 70\%/50\% of first harbour's time.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Harbour Staging Impact on Construction Timeline (Moderate ISRU)}
+\begin{tabular}{lccc}
+\toprule
+Staging Delay & Linear Sequential & Accelerated & Increase vs Baseline \\
+\midrule
+None (all 3 from start) & 58 yr & 58 yr & --- \\
+5 years & 62 yr & 61 yr & +5--7\% \\
+10 years & 67 yr & 66 yr & +14--16\% \\
+15 years & 72 yr & 70 yr & +21--24\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Even with a conservative 15-year construction delay between harbours, the Space Elevator timeline (72 years) remains far superior to the rocket-only alternative (603 years). Harbour staging is a second-order effect that does not change the optimal strategy.
+\endinput

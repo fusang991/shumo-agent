@@ -1,0 +1,290 @@
+{
+  "no_isru": {
+    "isru_scenario": "no_isru",
+    "isru_fraction": 0.0,
+    "earth_mass_tons": 100000000.0,
+    "space_elevator_only": {
+      "scenario_name": "Space Elevator Only",
+      "total_cost_usd": 24000000000000.0,
+      "total_years": 189.0,
+      "completion_year": 2239,
+      "n_launches": 0,
+      "n_sites_used": 0,
+      "cost_per_ton": 240000.0,
+      "avg_annual_throughput": 537000,
+      "notes": [
+        "Perfect conditions: 537000 t/yr sustained",
+        "Apex rocket cost estimated at 20% of elevator lift cost",
+        "No atmospheric pollution from elevator operations",
+        "Ramp-up: 2 years"
+      ],
+      "sub_components": {
+        "elevator_lift_cost": 20000000000000.0,
+        "apex_to_moon_rocket_cost": 4000000000000.0,
+        "effective_annual_capacity": 537000
+      }
+    },
+    "rocket_only": {
+      "scenario_name": "Rocket Only",
+      "total_cost_usd": 200000000000000.0,
+      "total_years": 801.0,
+      "completion_year": 2851,
+      "n_launches": 800000,
+      "n_sites_used": 10,
+      "cost_per_ton": 2000000.0,
+      "avg_annual_throughput": 125000.0,
+      "notes": [
+        "800,000 launches at 125 t each",
+        "10 launch sites \u00d7 100 launches/yr/site",
+        "Significant atmospheric pollution from rocket exhaust",
+        "Prep time: 1 year(s)"
+      ],
+      "sub_components": {
+        "launches_needed": 800000,
+        "max_launches_per_year": 1000,
+        "payload_per_launch": 125,
+        "n_sites_used": 10
+      }
+    },
+    "hybrid_50pct": {
+      "scenario_name": "Hybrid (Combined)",
+      "total_cost_usd": 112000000000000.0,
+      "total_years": 401.0,
+      "completion_year": 2451,
+      "n_launches": 400000,
+      "n_sites_used": 10,
+      "cost_per_ton": 1120000.0,
+      "avg_annual_throughput": 249376.55860349128,
+      "notes": [
+        "Elevator handles 50% (5.0e+07 t)",
+        "Rockets handle 50% (5.0e+07 t)",
+        "Parallel operations reduce total timeline vs rocket-only"
+      ],
+      "sub_components": {
+        "elevator_fraction": 0.5,
+        "elevator_mass_tons": 50000000.0,
+        "rocket_mass_tons": 50000000.0,
+        "elevator_cost": 12000000000000.0,
+        "rocket_cost": 100000000000000.0,
+        "elevator_years": 96.0,
+        "rocket_years": 401.0
+      }
+    }
+  },
+  "conservative": {
+    "isru_scenario": "conservative",
+    "isru_fraction": 0.5049999999999999,
+    "earth_mass_tons": 49500000.00000001,
+    "space_elevator_only": {
+      "scenario_name": "Space Elevator Only",
+      "total_cost_usd": 11880000000000.002,
+      "total_years": 95.0,
+      "completion_year": 2145,
+      "n_launches": 0,
+      "n_sites_used": 0,
+      "cost_per_ton": 240000.0,
+      "avg_annual_throughput": 537000,
+      "notes": [
+        "Perfect conditions: 537000 t/yr sustained",
+        "Apex rocket cost estimated at 20% of elevator lift cost",
+        "No atmospheric pollution from elevator operations",
+        "Ramp-up: 2 years"
+      ],
+      "sub_components": {
+        "elevator_lift_cost": 9900000000000.002,
+        "apex_to_moon_rocket_cost": 1980000000000.0005,
+        "effective_annual_capacity": 537000
+      }
+    },
+    "rocket_only": {
+      "scenario_name": "Rocket Only",
+      "total_cost_usd": 99000250000000.0,
+      "total_years": 398.0,
+      "completion_year": 2448,
+      "n_launches": 396001,
+      "n_sites_used": 10,
+      "cost_per_ton": 2000005.0505050502,
+      "avg_annual_throughput": 124685.45340050377,
+      "notes": [
+        "396,001 launches at 125 t each",
+        "10 launch sites \u00d7 100 launches/yr/site",
+        "Significant atmospheric pollution from rocket exhaust",
+        "Prep time: 1 year(s)"
+      ],
+      "sub_components": {
+        "launches_needed": 396001,
+        "max_launches_per_year": 1000,
+        "payload_per_launch": 125,
+        "n_sites_used": 10
+      }
+    },
+    "hybrid_50pct": {
+      "scenario_name": "Hybrid (Combined)",
+      "total_cost_usd": 55440250000000.0,
+      "total_years": 200.0,
+      "completion_year": 2250,
+      "n_launches": 198001,
+      "n_sites_used": 10,
+      "cost_per_ton": 1120005.0505050502,
+      "avg_annual_throughput": 247500.00000000003,
+      "notes": [
+        "Elevator handles 50% (2.5e+07 t)",
+        "Rockets handle 50% (2.5e+07 t)",
+        "Parallel operations reduce total timeline vs rocket-only"
+      ],
+      "sub_components": {
+        "elevator_fraction": 0.5,
+        "elevator_mass_tons": 24750000.000000004,
+        "rocket_mass_tons": 24750000.000000004,
+        "elevator_cost": 5940000000000.001,
+        "rocket_cost": 49500250000000.0,
+        "elevator_years": 49.0,
+        "rocket_years": 200.0
+      }
+    }
+  },
+  "moderate": {
+    "isru_scenario": "moderate",
+    "isru_fraction": 0.7,
+    "earth_mass_tons": 30000000.0,
+    "space_elevator_only": {
+      "scenario_name": "Space Elevator Only",
+      "total_cost_usd": 7200000000000.0,
+      "total_years": 58.0,
+      "completion_year": 2108,
+      "n_launches": 0,
+      "n_sites_used": 0,
+      "cost_per_ton": 240000.0,
+      "avg_annual_throughput": 537000,
+      "notes": [
+        "Perfect conditions: 537000 t/yr sustained",
+        "Apex rocket cost estimated at 20% of elevator lift cost",
+        "No atmospheric pollution from elevator operations",
+        "Ramp-up: 2 years"
+      ],
+      "sub_components": {
+        "elevator_lift_cost": 6000000000000.0,
+        "apex_to_moon_rocket_cost": 1200000000000.0,
+        "effective_annual_capacity": 537000
+      }
+    },
+    "rocket_only": {
+      "scenario_name": "Rocket Only",
+      "total_cost_usd": 60000000000000.0,
+      "total_years": 241.0,
+      "completion_year": 2291,
+      "n_launches": 240000,
+      "n_sites_used": 10,
+      "cost_per_ton": 2000000.0,
+      "avg_annual_throughput": 125000.0,
+      "notes": [
+        "240,000 launches at 125 t each",
+        "10 launch sites \u00d7 100 launches/yr/site",
+        "Significant atmospheric pollution from rocket exhaust",
+        "Prep time: 1 year(s)"
+      ],
+      "sub_components": {
+        "launches_needed": 240000,
+        "max_launches_per_year": 1000,
+        "payload_per_launch": 125,
+        "n_sites_used": 10
+      }
+    },
+    "hybrid_50pct": {
+      "scenario_name": "Hybrid (Combined)",
+      "total_cost_usd": 33600000000000.0,
+      "total_years": 121.0,
+      "completion_year": 2171,
+      "n_launches": 120000,
+      "n_sites_used": 10,
+      "cost_per_ton": 1120000.0,
+      "avg_annual_throughput": 247933.88429752065,
+      "notes": [
+        "Elevator handles 50% (1.5e+07 t)",
+        "Rockets handle 50% (1.5e+07 t)",
+        "Parallel operations reduce total timeline vs rocket-only"
+      ],
+      "sub_components": {
+        "elevator_fraction": 0.5,
+        "elevator_mass_tons": 15000000.0,
+        "rocket_mass_tons": 15000000.0,
+        "elevator_cost": 3600000000000.0,
+        "rocket_cost": 30000000000000.0,
+        "elevator_years": 30.0,
+        "rocket_years": 121.0
+      }
+    }
+  },
+  "aggressive": {
+    "isru_scenario": "aggressive",
+    "isru_fraction": 0.835,
+    "earth_mass_tons": 16499999.999999998,
+    "space_elevator_only": {
+      "scenario_name": "Space Elevator Only",
+      "total_cost_usd": 3959999999999.9995,
+      "total_years": 33.0,
+      "completion_year": 2083,
+      "n_launches": 0,
+      "n_sites_used": 0,
+      "cost_per_ton": 240000.0,
+      "avg_annual_throughput": 537000,
+      "notes": [
+        "Perfect conditions: 537000 t/yr sustained",
+        "Apex rocket cost estimated at 20% of elevator lift cost",
+        "No atmospheric pollution from elevator operations",
+        "Ramp-up: 2 years"
+      ],
+      "sub_components": {
+        "elevator_lift_cost": 3299999999999.9995,
+        "apex_to_moon_rocket_cost": 660000000000.0,
+        "effective_annual_capacity": 537000
+      }
+    },
+    "rocket_only": {
+      "scenario_name": "Rocket Only",
+      "total_cost_usd": 33000000000000.0,
+      "total_years": 133.0,
+      "completion_year": 2183,
+      "n_launches": 132000,
+      "n_sites_used": 10,
+      "cost_per_ton": 2000000.0000000002,
+      "avg_annual_throughput": 125000.0,
+      "notes": [
+        "132,000 launches at 125 t each",
+        "10 launch sites \u00d7 100 launches/yr/site",
+        "Significant atmospheric pollution from rocket exhaust",
+        "Prep time: 1 year(s)"
+      ],
+      "sub_components": {
+        "launches_needed": 132000,
+        "max_launches_per_year": 1000,
+        "payload_per_launch": 125,
+        "n_sites_used": 10
+      }
+    },
+    "hybrid_50pct": {
+      "scenario_name": "Hybrid (Combined)",
+      "total_cost_usd": 18480000000000.0,
+      "total_years": 67.0,
+      "completion_year": 2117,
+      "n_launches": 66000,
+      "n_sites_used": 10,
+      "cost_per_ton": 1120000.0000000002,
+      "avg_annual_throughput": 246268.65671641787,
+      "notes": [
+        "Elevator handles 50% (8.2e+06 t)",
+        "Rockets handle 50% (8.2e+06 t)",
+        "Parallel operations reduce total timeline vs rocket-only"
+      ],
+      "sub_components": {
+        "elevator_fraction": 0.5,
+        "elevator_mass_tons": 8249999.999999999,
+        "rocket_mass_tons": 8249999.999999999,
+        "elevator_cost": 1979999999999.9998,
+        "rocket_cost": 16500000000000.0,
+        "elevator_years": 18.0,
+        "rocket_years": 67.0
+      }
+    }
+  }
+}

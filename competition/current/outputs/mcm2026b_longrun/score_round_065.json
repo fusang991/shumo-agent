@@ -1,0 +1,46 @@
+{
+  "round": 65,
+  "segment": 7,
+  "problem": "2026_MCM_Problem_B",
+  "round_type": "scoring_gate",
+  "verification": {
+    "paper_json_consistency": {"pass": true, "count": "55/55"},
+    "independent_re_derivation": {"pass": true, "count": "12/12"},
+    "paper_compiles": true,
+    "paper_pages": 26,
+    "paper_content_pages": 25,
+    "paper_overfull": 0,
+    "paper_warnings": 0,
+    "cumulative_checks": 509,
+    "cumulative_passed": 509
+  },
+  "tasks": {
+    "construction_materials_modeled": true,
+    "imperfect_operations_modeled": true,
+    "water_one_year_modeled": true,
+    "environmental_impact_modeled": true,
+    "recommendation_letter_ready": true
+  },
+  "scenarios": {
+    "space_elevator_only": "frozen",
+    "rocket_only": "frozen_rejected",
+    "hybrid": "champion"
+  },
+  "main_route": {
+    "overall_champion": "Space Elevator + Moderate ISRU",
+    "gate_passed": true
+  },
+  "enhancements": {
+    "figures_added": 6,
+    "references_expanded": "5_to_13",
+    "recommendation_letter_updated": true,
+    "water_sensitivity_added": true
+  },
+  "judge_verdict": "continue",
+  "judge_round": 60,
+  "advisory_count": 2,
+  "advisories_addressed": 1,
+  "remaining_advisories": ["Figure print quality for MCM standards (low priority)"],
+  "blocking_issues": [],
+  "gate_passed": true
+}

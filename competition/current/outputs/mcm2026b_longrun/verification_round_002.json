@@ -1,0 +1,38 @@
+{
+  "verification_round": 2,
+  "n_passed": 6,
+  "n_total": 6,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "isru_earth_mass_less_than_100M",
+      "passed": true,
+      "detail": "earth_mass=3.00e+07 t (ISRU fraction=70.0%)"
+    },
+    {
+      "name": "isru_fraction_positive",
+      "passed": true,
+      "detail": "isru_fraction=70.00%"
+    },
+    {
+      "name": "isru_conservative_to_moderate_to_aggressive",
+      "passed": true,
+      "detail": "conservative=0.495, moderate=0.300, aggressive=0.165"
+    },
+    {
+      "name": "sensitivity_elevator_capacity_monotonic",
+      "passed": true,
+      "detail": "years=[375.0, 251.0, 189.0, 151.0, 127.0]"
+    },
+    {
+      "name": "isru_costs_positive",
+      "passed": true,
+      "detail": "SE=7.20e+12, R=6.00e+13, H=3.36e+13"
+    },
+    {
+      "name": "isru_aggressive_significant_reduction",
+      "passed": true,
+      "detail": "mass_saved=8.35e+07 t"
+    }
+  ]
+}

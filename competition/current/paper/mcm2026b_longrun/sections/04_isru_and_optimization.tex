@@ -1,0 +1,135 @@
+% ============================================================
+% Section 4: ISRU and Optimization
+% ============================================================
+\section{In-Situ Resource Utilization and Optimization}
+\label{sec:isru}
+
+\subsection{ISRU Model}
+
+ISRU reduces Earth-sourced mass by sourcing materials from lunar regolith and polar ice. We define four mass categories with different ISRU feasibility:
+
+\begin{equation}
+M_{\text{earth}} = M \sum_{k} w_k (1 - f_k)
+\label{eq:isru}
+\end{equation}
+
+where \(w_k\) are category weights and \(f_k\) are category-specific ISRU fractions:
+
+\begin{table}[H]
+\centering
+\caption{ISRU Scenario Parameters. Four mass categories have different ISRU feasibility levels. The Moderate scenario (70.0\% overall) is literature-supported; Conservative and Aggressive serve as sensitivity bounds.}
+\begin{tabular}{lcccc}
+\toprule
+Category & Weight & Conservative & Moderate & Aggressive \\
+\midrule
+Structural & 0.75 & 0.60 & 0.80 & 0.92 \\
+Life support & 0.10 & 0.30 & 0.60 & 0.85 \\
+Equipment & 0.10 & 0.05 & 0.10 & 0.20 \\
+Propellant & 0.05 & 0.40 & 0.60 & 0.80 \\
+\midrule
+Overall ISRU fraction & & 50.5\% & 70.0\% & 83.5\% \\
+Earth mass needed & & 49.5 Mt & 30.0 Mt & 16.5 Mt \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Evidence gradation:} Structural ISRU (80\%) is most mature (TRL~5--6, ESA D-Shape/\cite{cesaretti}); life-support ISRU (60\%) is supported by NASA oxygen extraction demonstrations~\cite{gustafson,schwandt}; equipment ISRU (10\%) and propellant ISRU (60\%) are less certain. Sensitivity analysis (Conservative, 50.5\%) confirms the Space Elevator timeline of 95~years remains viable even with reduced fractions.
+
+\subsection{ISRU Impact on Timeline}
+
+\begin{table}[H]
+\centering
+\caption{Timeline Impact of ISRU Across Transport Methods. ISRU is transformative: even Conservative ISRU (50.5\%) cuts the elevator timeline by half. Moderate ISRU enables the first century-feasible timeline.}
+\begin{tabular}{lcc}
+\toprule
+ISRU Scenario & Elevator Timeline & Rocket Timeline\textsuperscript{*} \\
+\midrule
+No ISRU (0\%) & 189 yr & 2,006 yr \\
+Conservative (50.5\%) & 95 yr & 994 yr \\
+\textbf{Moderate (70.0\%)} & \textbf{58 yr} & \textbf{603 yr} \\
+Aggressive (83.5\%) & 33 yr & 332 yr \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textsuperscript{*}Rocket timelines use the site-specific launch model (Section~\ref{sec:refined}). The uniform-capacity baseline model (all sites at 100 launches/year, 125~t each) underestimated rocket timelines by approximately 2.5$\times$ compared to this physics-based approach.
+
+ISRU is transformative: Moderate ISRU reduces elevator timeline from 189 to 58 years, the first scenario to fall within a single-century planning horizon (Figure~\ref{fig:timeline_bars}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig3_timeline_bars.pdf}
+\caption{Construction timeline by ISRU scenario. The Space Elevator enters a 100-year horizon at $\ge$48\% ISRU; moderate ISRU (70\%) achieves 58 years. Rocket timelines remain impractical at all ISRU levels — even aggressive ISRU (83.5\%) leaves rockets at 332~years, five times longer than the elevator with no ISRU.}
+\label{fig:timeline_bars}
+\end{figure}
+
+\subsubsection{ISRU Break-Even Analysis}
+
+To quantify how ISRU uncertainty affects feasibility, we swept ISRU fractions from 0\% to 85\% in 1\% intervals:
+
+\begin{table}[H]
+\centering
+\caption{ISRU Break-Even Thresholds. ISRU determines timeline feasibility, not strategy ranking: the Space Elevator dominates at every ISRU level.}
+\begin{tabular}{lcc}
+\toprule
+Threshold & ISRU Level & Timeline \\
+\midrule
+SE feasible ($\le$100~yr) & $\ge$ 48\% & 99 yr \\
+SE baseline (70\%) & = 70\% & 58 yr \\
+SE sub-50~yr & $\ge$ 75\% & 49 yr \\
+Rocket always $>$500~yr & ALL & 504+ yr \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Critical finding:} ISRU determines absolute FEASIBILITY but not the RANKING. The Space Elevator is Pareto-optimal at every ISRU level; rocket-only timelines always exceed 500 years regardless of ISRU assumptions. At 48\% ISRU---a level achievable even with conservative lunar sourcing---the elevator timeline drops to 99 years (Figure~\ref{fig:isru_breakeven}).
+
+We further verified that the ranking is invariant to \textbf{ISRU allocation asymmetry}---different ISRU fractions for SE and rockets independently. Across 10,000 Monte Carlo pairs (0--85\% per mode), the Space Elevator dominates in 100\% of samples. Even at extremes (0\%~SE-ISRU, 85\%~rocket-ISRU), the 10.8$\times$ throughput advantage preserves dominance. The identical-ISRU assumption is not a limiting factor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig5_isru_breakeven.pdf}
+\caption{ISRU break-even analysis. The Space Elevator enters a 100-year horizon at $\ge$48\% ISRU (achievable even with conservative lunar sourcing). Rocket timelines always exceed 500~years regardless of ISRU level. ISRU determines \emph{feasibility} but not the \emph{ranking}: the Space Elevator dominates at every ISRU fraction.}
+\label{fig:isru_breakeven}
+\end{figure}
+
+\subsection{Hybrid Fraction Optimization}
+
+We swept the elevator fraction \(\phi\) from 0\% to 100\% at 5\% intervals to identify the Pareto frontier. Under Moderate ISRU with site-specific rocket capacity, Figure~\ref{fig:pareto} shows that 100\% elevator is the unique Pareto-optimal point.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig1_pareto.pdf}
+\caption{Hybrid Pareto frontier under site-specific rocket capacity (Moderate ISRU). The elevator throughput (537K~t/yr) exceeds combined rocket throughput (50K~t/yr) by 10.8$\times$, making 100\%~elevator the unique Pareto-optimal point — any rocket allocation increases both cost and timeline simultaneously.}
+\label{fig:pareto}
+\end{figure}
+
+\textbf{Key finding:} Under the site-specific model, the Pareto frontier consists of a single point: 100\% elevator. Any allocation to rockets increases both cost and timeline (Fig.~\ref{fig:pareto}).
+
+\subsection{Time-Constrained Optimization}
+
+For a given timeline constraint \(T_{\max}\), we find the elevator fraction minimizing cost:
+
+\begin{table}[H]
+\centering
+\caption{Optimal Elevator Fraction Under Timeline Constraints (Moderate ISRU). No feasible allocation satisfies a 50-year constraint. For all feasible constraints ($\ge$75~yr), 100\% elevator is optimal — adding rockets only worsens the timeline.}
+\begin{tabular}{lccc}
+\toprule
+Max Timeline & Optimal Elevator Fraction & Cost (\$T) & Feasible? \\
+\midrule
+50 yr & --- & --- & No\textsuperscript{*} \\
+75 yr & 100\% & 7.20 & Yes \\
+100 yr & 100\% & 7.20 & Yes \\
+200 yr & 100\% & 7.20 & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textsuperscript{*}The Space Elevator alone requires 58 years (minimum). Adding rockets increases the timeline because their per-ton throughput is an order of magnitude lower. No feasible allocation satisfies a 50-year constraint.
+
+Under Moderate ISRU, the Space Elevator alone satisfies all feasible timeline constraints at minimal cost.
+
+\subsubsection{Value of Information}
+
+The Expected Value of Perfect Information (EVPI) quantifies the maximum benefit of resolving ISRU uncertainty before committing to a strategy. Under our prior distribution (moderate ISRU $\pm20\%$, elevator capacity $\pm25\%$, rocket cost $\pm30\%$), the EVPI is \$4.60~trillion. This means spending up to \$4.60~T on early ISRU demonstration missions (robotic prospectors, pilot processing, polar ice mining tests) is economically justified to reduce uncertainty before full-scale investment.
+\endinput

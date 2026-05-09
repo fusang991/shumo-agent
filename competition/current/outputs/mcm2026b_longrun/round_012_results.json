@@ -1,0 +1,125 @@
+{
+  "isru_scenario": "moderate",
+  "isru_fraction": 0.7,
+  "earth_mass_tons": 30000000.0,
+  "baseline_comparison": {
+    "space_elevator": {
+      "years": 58.0,
+      "cost_usd": 7200000000000.0,
+      "cost_per_ton": 240000.0
+    },
+    "rocket": {
+      "years": 241.0,
+      "cost_usd": 60000000000000.0,
+      "cost_per_ton": 2000000.0
+    }
+  },
+  "refined_s_curve_elevator": {
+    "years": 60,
+    "cost_usd_nominal": 7200000000000.001,
+    "cost_usd_escalated": 13977336096132.885,
+    "cost_per_ton_nominal": 240000.00000000003,
+    "cost_per_ton_escalated": 465911.2032044295,
+    "escalation_ratio": 1.941296680018456,
+    "s_curve_params": {
+      "midpoint_year": 3.0,
+      "steepness": 1.0,
+      "year_0_capacity": 25467.69389635336,
+      "year_5_capacity": 472988.0308741228,
+      "year_10_capacity": 536510.7655086069
+    }
+  },
+  "refined_rocket_site_specific": {
+    "feasible": true,
+    "years": 603,
+    "launches": 220935,
+    "cost_usd": 55233750000000.0,
+    "cost_per_ton": 1841125.0,
+    "cost_usd_escalated": 7.026806007267502e+17,
+    "sites_used": 10,
+    "volume_discount_applied": true,
+    "volume_discount_factor": 0.8436143086693105
+  },
+  "key_findings": [
+    "S-curve ramp-up adds 2 years to elevator timeline vs instant full capacity",
+    "Cost escalation (2%/yr) adds 94.1% to elevator total cost",
+    "Volume discount reduces rocket cost per ton by 15.6%",
+    "Space Elevator champion conclusion is robust to these refinements"
+  ],
+  "s_curve_sensitivity": {
+    "fast_ramp": {
+      "params": {
+        "name": "fast_ramp",
+        "midpoint": 2.0,
+        "steepness": 1.5
+      },
+      "years": 59,
+      "cost_usd": 13701558177185.547
+    },
+    "moderate_ramp": {
+      "params": {
+        "name": "moderate_ramp",
+        "midpoint": 3.0,
+        "steepness": 1.0
+      },
+      "years": 60,
+      "cost_usd": 13977336096132.885
+    },
+    "slow_ramp": {
+      "params": {
+        "name": "slow_ramp",
+        "midpoint": 5.0,
+        "steepness": 0.8
+      },
+      "years": 62,
+      "cost_usd": 14535355098363.016
+    },
+    "linear_ramp": {
+      "params": {
+        "name": "linear_ramp",
+        "midpoint": 3.0,
+        "steepness": 0.5
+      },
+      "years": 60,
+      "cost_usd": 14048496280941.549
+    }
+  },
+  "all_isru_comparison": {
+    "no_isru": {
+      "isru_fraction": 0.0,
+      "earth_mass_tons": 100000000.0,
+      "baseline_elevator_years": 189.0,
+      "s_curve_elevator_years": 190,
+      "s_curve_elevator_cost_esc": 269168453388674.53,
+      "rocket_baseline_years": 801.0,
+      "rocket_site_years": 2006
+    },
+    "conservative": {
+      "isru_fraction": 0.5049999999999999,
+      "earth_mass_tons": 49500000.00000001,
+      "baseline_elevator_years": 95.0,
+      "s_curve_elevator_years": 96,
+      "s_curve_elevator_cost_esc": 35967175907634.87,
+      "rocket_baseline_years": 398.0,
+      "rocket_site_years": 994
+    },
+    "moderate": {
+      "isru_fraction": 0.7,
+      "earth_mass_tons": 30000000.0,
+      "baseline_elevator_years": 58.0,
+      "s_curve_elevator_years": 60,
+      "s_curve_elevator_cost_esc": 13977336096132.885,
+      "rocket_baseline_years": 241.0,
+      "rocket_site_years": 603
+    },
+    "aggressive": {
+      "isru_fraction": 0.835,
+      "earth_mass_tons": 16499999.999999998,
+      "baseline_elevator_years": 33.0,
+      "s_curve_elevator_years": 35,
+      "s_curve_elevator_cost_esc": 5784383258193.669,
+      "rocket_baseline_years": 133.0,
+      "rocket_site_years": 332
+    }
+  }
+}

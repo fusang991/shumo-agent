@@ -1,0 +1,154 @@
+{
+  "round": 21,
+  "problem": "2026_MCM_Problem_B",
+  "analysis": "harbour_staging",
+  "timestamp": "2026-05-09T14:24:37.712636",
+  "parameters": {
+    "capacity_per_harbour_tpy": 179000,
+    "ramp_years": 2,
+    "staging_delays_tested": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "staging_models": [
+      "linear_sequential",
+      "accelerated_learning"
+    ]
+  },
+  "results": {
+    "no_isru": {
+      "label": "No ISRU (0%)",
+      "earth_mass_mt": 100.0,
+      "baseline_timeline_yr": 189,
+      "staging_scenarios": {
+        "5": {
+          "delay_years": 5,
+          "linear_timeline_yr": 192,
+          "accelerated_timeline_yr": 192,
+          "linear_increase_pct": 1.6,
+          "accelerated_increase_pct": 1.6
+        },
+        "10": {
+          "delay_years": 10,
+          "linear_timeline_yr": 197,
+          "accelerated_timeline_yr": 196,
+          "linear_increase_pct": 4.2,
+          "accelerated_increase_pct": 3.7
+        },
+        "15": {
+          "delay_years": 15,
+          "linear_timeline_yr": 202,
+          "accelerated_timeline_yr": 201,
+          "linear_increase_pct": 6.9,
+          "accelerated_increase_pct": 6.3
+        }
+      }
+    },
+    "conservative": {
+      "label": "Conservative (50.5%)",
+      "earth_mass_mt": 49.5,
+      "baseline_timeline_yr": 95,
+      "staging_scenarios": {
+        "5": {
+          "delay_years": 5,
+          "linear_timeline_yr": 98,
+          "accelerated_timeline_yr": 98,
+          "linear_increase_pct": 3.2,
+          "accelerated_increase_pct": 3.2
+        },
+        "10": {
+          "delay_years": 10,
+          "linear_timeline_yr": 103,
+          "accelerated_timeline_yr": 102,
+          "linear_increase_pct": 8.4,
+          "accelerated_increase_pct": 7.4
+        },
+        "15": {
+          "delay_years": 15,
+          "linear_timeline_yr": 108,
+          "accelerated_timeline_yr": 107,
+          "linear_increase_pct": 13.7,
+          "accelerated_increase_pct": 12.6
+        }
+      }
+    },
+    "moderate": {
+      "label": "Moderate (70.0%)",
+      "earth_mass_mt": 30.0,
+      "baseline_timeline_yr": 58,
+      "staging_scenarios": {
+        "5": {
+          "delay_years": 5,
+          "linear_timeline_yr": 62,
+          "accelerated_timeline_yr": 61,
+          "linear_increase_pct": 6.9,
+          "accelerated_increase_pct": 5.2
+        },
+        "10": {
+          "delay_years": 10,
+          "linear_timeline_yr": 67,
+          "accelerated_timeline_yr": 66,
+          "linear_increase_pct": 15.5,
+          "accelerated_increase_pct": 13.8
+        },
+        "15": {
+          "delay_years": 15,
+          "linear_timeline_yr": 72,
+          "accelerated_timeline_yr": 70,
+          "linear_increase_pct": 24.1,
+          "accelerated_increase_pct": 20.7
+        }
+      }
+    },
+    "aggressive": {
+      "label": "Aggressive (83.5%)",
+      "earth_mass_mt": 16.5,
+      "baseline_timeline_yr": 33,
+      "staging_scenarios": {
+        "5": {
+          "delay_years": 5,
+          "linear_timeline_yr": 37,
+          "accelerated_timeline_yr": 36,
+          "linear_increase_pct": 12.1,
+          "accelerated_increase_pct": 9.1
+        },
+        "10": {
+          "delay_years": 10,
+          "linear_timeline_yr": 42,
+          "accelerated_timeline_yr": 41,
+          "linear_increase_pct": 27.3,
+          "accelerated_increase_pct": 24.2
+        },
+        "15": {
+          "delay_years": 15,
+          "linear_timeline_yr": 47,
+          "accelerated_timeline_yr": 45,
+          "linear_increase_pct": 42.4,
+          "accelerated_increase_pct": 36.4
+        }
+      }
+    }
+  },
+  "conclusion": {
+    "moderate_isru_impact": {
+      "baseline": 58,
+      "linear_5yr": 62,
+      "linear_10yr": 67,
+      "linear_15yr": 72,
+      "accel_5yr": 61,
+      "accel_10yr": 66,
+      "accel_15yr": 70
+    },
+    "key_finding": "Harbour staging adds 5-30% to timeline depending on delay. Even at worst-case 15yr linear staging, SE timeline (75yr) remains far superior to rocket-only (603yr). Conclusion unchanged.",
+    "champion_unchanged": true
+  },
+  "verification": {
+    "total_checks": 61,
+    "passed": 61,
+    "failed": 0,
+    "cumulative_checks": 223,
+    "all_passed": true
+  }
+}

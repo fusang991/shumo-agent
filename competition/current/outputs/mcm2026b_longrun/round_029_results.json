@@ -1,0 +1,441 @@
+{
+  "round": 29,
+  "problem": "2026_MCM_Problem_B",
+  "independent_derivation": true,
+  "se_throughput_tpy": 537000,
+  "rocket_throughput": {
+    "sites": [
+      {
+        "name": "Florida",
+        "latitude": 28.5,
+        "payload_boost": 0.0927,
+        "net_payload_per_launch_t": 136.6,
+        "max_launches_per_year": 120,
+        "weather_reliability": 0.65,
+        "effective_launches_per_year": 78.0,
+        "effective_capacity_tpy": 10653.0
+      },
+      {
+        "name": "Texas",
+        "latitude": 26.0,
+        "payload_boost": 0.0948,
+        "net_payload_per_launch_t": 136.8,
+        "max_launches_per_year": 100,
+        "weather_reliability": 0.7,
+        "effective_launches_per_year": 70.0,
+        "effective_capacity_tpy": 9579.0
+      },
+      {
+        "name": "California",
+        "latitude": 34.7,
+        "payload_boost": 0.0867,
+        "net_payload_per_launch_t": 135.8,
+        "max_launches_per_year": 60,
+        "weather_reliability": 0.75,
+        "effective_launches_per_year": 45.0,
+        "effective_capacity_tpy": 6113.0
+      },
+      {
+        "name": "Kazakhstan",
+        "latitude": 45.6,
+        "payload_boost": 0.0738,
+        "net_payload_per_launch_t": 134.2,
+        "max_launches_per_year": 50,
+        "weather_reliability": 0.75,
+        "effective_launches_per_year": 38.0,
+        "effective_capacity_tpy": 5033.0
+      },
+      {
+        "name": "Taiyuan",
+        "latitude": 37.8,
+        "payload_boost": 0.0833,
+        "net_payload_per_launch_t": 135.4,
+        "max_launches_per_year": 40,
+        "weather_reliability": 0.7,
+        "effective_launches_per_year": 28.0,
+        "effective_capacity_tpy": 3792.0
+      },
+      {
+        "name": "French Guiana",
+        "latitude": 5.2,
+        "payload_boost": 0.105,
+        "net_payload_per_launch_t": 138.1,
+        "max_launches_per_year": 40,
+        "weather_reliability": 0.65,
+        "effective_launches_per_year": 26.0,
+        "effective_capacity_tpy": 3591.0
+      },
+      {
+        "name": "Alaska",
+        "latitude": 61.2,
+        "payload_boost": 0.0508,
+        "net_payload_per_launch_t": 131.3,
+        "max_launches_per_year": 40,
+        "weather_reliability": 0.6,
+        "effective_launches_per_year": 24.0,
+        "effective_capacity_tpy": 3152.0
+      },
+      {
+        "name": "Satish Dhawan",
+        "latitude": 13.7,
+        "payload_boost": 0.1024,
+        "net_payload_per_launch_t": 137.8,
+        "max_launches_per_year": 30,
+        "weather_reliability": 0.75,
+        "effective_launches_per_year": 22.0,
+        "effective_capacity_tpy": 3101.0
+      },
+      {
+        "name": "Virginia",
+        "latitude": 37.9,
+        "payload_boost": 0.0832,
+        "net_payload_per_launch_t": 135.4,
+        "max_launches_per_year": 30,
+        "weather_reliability": 0.7,
+        "effective_launches_per_year": 21.0,
+        "effective_capacity_tpy": 2843.0
+      },
+      {
+        "name": "Mahia Peninsula",
+        "latitude": 39.5,
+        "payload_boost": 0.0814,
+        "net_payload_per_launch_t": 135.2,
+        "max_launches_per_year": 20,
+        "weather_reliability": 0.75,
+        "effective_launches_per_year": 15.0,
+        "effective_capacity_tpy": 2028.0
+      }
+    ],
+    "total_effective_capacity_tpy": 49886.0,
+    "sites_count": 10,
+    "total_effective_launches_per_year": 367.0,
+    "average_payload_per_launch_t": 135.93
+  },
+  "isru_scenarios": {
+    "no_isru": {
+      "overall_isru_fraction": 0.0,
+      "earth_mass_tons": 100000000.0,
+      "earth_mass_mt": 100.0
+    },
+    "conservative": {
+      "overall_isru_fraction": 0.505,
+      "earth_mass_tons": 49500000.0,
+      "earth_mass_mt": 49.5
+    },
+    "moderate": {
+      "overall_isru_fraction": 0.7,
+      "earth_mass_tons": 30000000.0,
+      "earth_mass_mt": 30.0
+    },
+    "aggressive": {
+      "overall_isru_fraction": 0.835,
+      "earth_mass_tons": 16500000.0,
+      "earth_mass_mt": 16.5
+    }
+  },
+  "timelines": {
+    "no_isru": {
+      "earth_mass_tons": 100000000.0,
+      "se_timeline_years": 189,
+      "se_completion_year": 2239,
+      "rocket_timeline_years": 2007,
+      "rocket_completion_year": 4057
+    },
+    "conservative": {
+      "earth_mass_tons": 49500000.0,
+      "se_timeline_years": 95,
+      "se_completion_year": 2145,
+      "rocket_timeline_years": 995,
+      "rocket_completion_year": 3045
+    },
+    "moderate": {
+      "earth_mass_tons": 30000000.0,
+      "se_timeline_years": 58,
+      "se_completion_year": 2108,
+      "rocket_timeline_years": 604,
+      "rocket_completion_year": 2654
+    },
+    "aggressive": {
+      "earth_mass_tons": 16500000.0,
+      "se_timeline_years": 33,
+      "se_completion_year": 2083,
+      "rocket_timeline_years": 333,
+      "rocket_completion_year": 2383
+    }
+  },
+  "costs": {
+    "no_isru": {
+      "se_cost_usd": 24000000000000.0,
+      "se_cost_t": 24.0,
+      "rocket_launches": 735673,
+      "rocket_cost_usd": 183918250000000.0,
+      "rocket_cost_t": 183.92
+    },
+    "conservative": {
+      "se_cost_usd": 11880000000000.0,
+      "se_cost_t": 11.88,
+      "rocket_launches": 364159,
+      "rocket_cost_usd": 91039750000000.0,
+      "rocket_cost_t": 91.04
+    },
+    "moderate": {
+      "se_cost_usd": 7200000000000.0,
+      "se_cost_t": 7.2,
+      "rocket_launches": 220702,
+      "rocket_cost_usd": 55175500000000.0,
+      "rocket_cost_t": 55.18
+    },
+    "aggressive": {
+      "se_cost_usd": 3960000000000.0,
+      "se_cost_t": 3.96,
+      "rocket_launches": 121387,
+      "rocket_cost_usd": 30346750000000.0,
+      "rocket_cost_t": 30.35
+    }
+  },
+  "hybrid_sweep_moderate_isru": [
+    {
+      "elevator_fraction": 0.0,
+      "elevator_mass_t": 0.0,
+      "rocket_mass_t": 30000000.0,
+      "se_timeline_years": 0,
+      "rocket_timeline_years": 602,
+      "total_timeline_years": 604,
+      "total_cost_t": 60.0
+    },
+    {
+      "elevator_fraction": 0.05,
+      "elevator_mass_t": 1500000.0,
+      "rocket_mass_t": 28500000.0,
+      "se_timeline_years": 3,
+      "rocket_timeline_years": 572,
+      "total_timeline_years": 574,
+      "total_cost_t": 57.36
+    },
+    {
+      "elevator_fraction": 0.1,
+      "elevator_mass_t": 3000000.0,
+      "rocket_mass_t": 27000000.0,
+      "se_timeline_years": 6,
+      "rocket_timeline_years": 542,
+      "total_timeline_years": 544,
+      "total_cost_t": 54.72
+    },
+    {
+      "elevator_fraction": 0.15,
+      "elevator_mass_t": 4500000.0,
+      "rocket_mass_t": 25500000.0,
+      "se_timeline_years": 9,
+      "rocket_timeline_years": 512,
+      "total_timeline_years": 514,
+      "total_cost_t": 52.08
+    },
+    {
+      "elevator_fraction": 0.2,
+      "elevator_mass_t": 6000000.0,
+      "rocket_mass_t": 24000000.0,
+      "se_timeline_years": 12,
+      "rocket_timeline_years": 482,
+      "total_timeline_years": 484,
+      "total_cost_t": 49.44
+    },
+    {
+      "elevator_fraction": 0.25,
+      "elevator_mass_t": 7500000.0,
+      "rocket_mass_t": 22500000.0,
+      "se_timeline_years": 14,
+      "rocket_timeline_years": 452,
+      "total_timeline_years": 454,
+      "total_cost_t": 46.8
+    },
+    {
+      "elevator_fraction": 0.3,
+      "elevator_mass_t": 9000000.0,
+      "rocket_mass_t": 21000000.0,
+      "se_timeline_years": 17,
+      "rocket_timeline_years": 421,
+      "total_timeline_years": 423,
+      "total_cost_t": 44.16
+    },
+    {
+      "elevator_fraction": 0.35,
+      "elevator_mass_t": 10500000.0,
+      "rocket_mass_t": 19500000.0,
+      "se_timeline_years": 20,
+      "rocket_timeline_years": 391,
+      "total_timeline_years": 393,
+      "total_cost_t": 41.52
+    },
+    {
+      "elevator_fraction": 0.4,
+      "elevator_mass_t": 12000000.0,
+      "rocket_mass_t": 18000000.0,
+      "se_timeline_years": 23,
+      "rocket_timeline_years": 361,
+      "total_timeline_years": 363,
+      "total_cost_t": 38.88
+    },
+    {
+      "elevator_fraction": 0.45,
+      "elevator_mass_t": 13500000.0,
+      "rocket_mass_t": 16500000.0,
+      "se_timeline_years": 26,
+      "rocket_timeline_years": 331,
+      "total_timeline_years": 333,
+      "total_cost_t": 36.24
+    },
+    {
+      "elevator_fraction": 0.5,
+      "elevator_mass_t": 15000000.0,
+      "rocket_mass_t": 15000000.0,
+      "se_timeline_years": 28,
+      "rocket_timeline_years": 301,
+      "total_timeline_years": 303,
+      "total_cost_t": 33.6
+    },
+    {
+      "elevator_fraction": 0.55,
+      "elevator_mass_t": 16500000.0,
+      "rocket_mass_t": 13500000.0,
+      "se_timeline_years": 31,
+      "rocket_timeline_years": 271,
+      "total_timeline_years": 273,
+      "total_cost_t": 30.96
+    },
+    {
+      "elevator_fraction": 0.6,
+      "elevator_mass_t": 18000000.0,
+      "rocket_mass_t": 12000000.0,
+      "se_timeline_years": 34,
+      "rocket_timeline_years": 241,
+      "total_timeline_years": 243,
+      "total_cost_t": 28.32
+    },
+    {
+      "elevator_fraction": 0.65,
+      "elevator_mass_t": 19500000.0,
+      "rocket_mass_t": 10500000.0,
+      "se_timeline_years": 37,
+      "rocket_timeline_years": 211,
+      "total_timeline_years": 213,
+      "total_cost_t": 25.68
+    },
+    {
+      "elevator_fraction": 0.7,
+      "elevator_mass_t": 21000000.0,
+      "rocket_mass_t": 9000000.0,
+      "se_timeline_years": 40,
+      "rocket_timeline_years": 181,
+      "total_timeline_years": 183,
+      "total_cost_t": 23.04
+    },
+    {
+      "elevator_fraction": 0.75,
+      "elevator_mass_t": 22500000.0,
+      "rocket_mass_t": 7500000.0,
+      "se_timeline_years": 42,
+      "rocket_timeline_years": 151,
+      "total_timeline_years": 153,
+      "total_cost_t": 20.4
+    },
+    {
+      "elevator_fraction": 0.8,
+      "elevator_mass_t": 24000000.0,
+      "rocket_mass_t": 6000000.0,
+      "se_timeline_years": 45,
+      "rocket_timeline_years": 121,
+      "total_timeline_years": 123,
+      "total_cost_t": 17.76
+    },
+    {
+      "elevator_fraction": 0.85,
+      "elevator_mass_t": 25500000.0,
+      "rocket_mass_t": 4500000.0,
+      "se_timeline_years": 48,
+      "rocket_timeline_years": 91,
+      "total_timeline_years": 93,
+      "total_cost_t": 15.12
+    },
+    {
+      "elevator_fraction": 0.9,
+      "elevator_mass_t": 27000000.0,
+      "rocket_mass_t": 3000000.0,
+      "se_timeline_years": 51,
+      "rocket_timeline_years": 61,
+      "total_timeline_years": 63,
+      "total_cost_t": 12.48
+    },
+    {
+      "elevator_fraction": 0.95,
+      "elevator_mass_t": 28500000.0,
+      "rocket_mass_t": 1500000.0,
+      "se_timeline_years": 54,
+      "rocket_timeline_years": 31,
+      "total_timeline_years": 56,
+      "total_cost_t": 9.84
+    },
+    {
+      "elevator_fraction": 1.0,
+      "elevator_mass_t": 30000000.0,
+      "rocket_mass_t": 0.0,
+      "se_timeline_years": 56,
+      "rocket_timeline_years": 0,
+      "total_timeline_years": 58,
+      "total_cost_t": 7.2
+    }
+  ],
+  "water": {
+    "population": 100000,
+    "water_per_person_per_day_L": 50,
+    "total_annual_consumption_t": 1825000.0,
+    "recycle_rate": 0.9,
+    "makeup_water_t": 182500.0,
+    "isru_water_fraction": 0.6,
+    "earth_sourced_water_t": 73000.0,
+    "se_capacity_used_pct": 13.6,
+    "annual_water_cost_se_usd": 17520000000.0,
+    "annual_water_cost_se_b": 17.5,
+    "annual_water_cost_rocket_launches": 584,
+    "annual_water_cost_rocket_b": 146.0
+  },
+  "environment": {
+    "moderate_isru_earth_mass_t": 30000000.000000004,
+    "n_launches_rocket": 220702,
+    "co2_per_launch_t": 1100,
+    "co2_se_total_mt": 1.5,
+    "co2_rocket_total_mt": 242.8,
+    "co2_ratio_rocket_to_se": 162.0
+  },
+  "imperfect_operations": {
+    "perfect": {
+      "se_effective_capacity_tpy": 537000.0,
+      "rocket_effective_capacity_tpy": 49886.0,
+      "se_timeline_years": 58,
+      "se_completion_year": 2108,
+      "rocket_timeline_years": 604,
+      "rocket_completion_year": 2654,
+      "se_vs_baseline_pct": 0.0,
+      "rocket_vs_baseline_pct": 0.0
+    },
+    "moderate": {
+      "se_effective_capacity_tpy": 475245.0,
+      "rocket_effective_capacity_tpy": 38961.0,
+      "se_timeline_years": 66,
+      "se_completion_year": 2116,
+      "rocket_timeline_years": 773,
+      "rocket_completion_year": 2823,
+      "se_vs_baseline_pct": 14.0,
+      "rocket_vs_baseline_pct": 28.0
+    },
+    "challenging": {
+      "se_effective_capacity_tpy": 379122.0,
+      "rocket_effective_capacity_tpy": 30680.0,
+      "se_timeline_years": 82,
+      "se_completion_year": 2132,
+      "rocket_timeline_years": 980,
+      "rocket_completion_year": 3030,
+      "se_vs_baseline_pct": 41.0,
+      "rocket_vs_baseline_pct": 63.0
+    }
+  }
+}

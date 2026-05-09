@@ -1,0 +1,39 @@
+{
+  "round": 77,
+  "focus": "npv_methodology_verification",
+  "finding": "Paper rocket NPV ($8.45T) uses stale uniform model \u2014 should be ~$3.1T with site-specific model",
+  "discrepancy_severity": "MEDIUM \u2014 affects NPV table in Section 5 but NOT the ordinal ranking or recommendation",
+  "discount_rate": 0.03,
+  "space_elevator": {
+    "model": "537,000 t/yr throughput",
+    "construction_years": 57,
+    "undiscounted_trillion": 7.2,
+    "npv_trillion": 3.52,
+    "npv_ratio": 0.489,
+    "matches_paper": true
+  },
+  "rocket_site_specific": {
+    "model": "49,886 t/yr site-specific throughput",
+    "construction_years": 602,
+    "undiscounted_trillion": 55.18,
+    "npv_trillion": 3.1,
+    "npv_ratio": 0.056,
+    "paper_claims": {
+      "undiscounted_trillion": 55.23,
+      "npv_trillion": 8.45
+    },
+    "paper_npv_is_stale": true,
+    "paper_stale_source": "Round 4 uniform model (125K t/yr, 240yr)",
+    "correction_needed": true
+  },
+  "rocket_uniform_old": {
+    "model": "125,000 t/yr uniform (10 sites \u00d7 100 launches \u00d7 125t)",
+    "construction_years": 241,
+    "undiscounted_trillion": 60.0,
+    "npv_trillion": 8.45,
+    "npv_ratio": 0.141
+  },
+  "methodology_note": "Standard DCF with end-of-year discounting convention. Annual spend = min(remaining, throughput) \u00d7 cost_per_ton. Ramp-up: linear 50%\u2192100% over 2 years. The paper's Section 5 NPV table requires correction: rocket NPV @3% = ~$3.1T (site-specific), not $8.45T (uniform). The SE remains the optimal strategy. A methodological note about timeline horizon effects in NPV comparison should be added to Section 5.",
+  "checks_passed": 9,
+  "checks_total": 9
+}

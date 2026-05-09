@@ -1,0 +1,202 @@
+{
+  "perfect": {
+    "eta_e": 1.0,
+    "eta_r": 1.0,
+    "effective_se_throughput": 537000.0,
+    "effective_rocket_throughput": 49886.0,
+    "se_rocket_throughput_ratio": 10.8,
+    "hybrid_sweep": [
+      {
+        "fraction": 0.0,
+        "se_mass_tons": 0.0,
+        "rocket_mass_tons": 30000000.0,
+        "se_timeline_yr": 0,
+        "rocket_timeline_yr": 602,
+        "hybrid_timeline_yr": 602,
+        "cost_usd_trillion": 55.23,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.25,
+        "se_mass_tons": 7500000.0,
+        "rocket_mass_tons": 22500000.0,
+        "se_timeline_yr": 16,
+        "rocket_timeline_yr": 452,
+        "hybrid_timeline_yr": 452,
+        "cost_usd_trillion": 43.23,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.5,
+        "se_mass_tons": 15000000.0,
+        "rocket_mass_tons": 15000000.0,
+        "se_timeline_yr": 30,
+        "rocket_timeline_yr": 301,
+        "hybrid_timeline_yr": 301,
+        "cost_usd_trillion": 31.22,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.75,
+        "se_mass_tons": 22500000.0,
+        "rocket_mass_tons": 7500000.0,
+        "se_timeline_yr": 44,
+        "rocket_timeline_yr": 151,
+        "hybrid_timeline_yr": 151,
+        "cost_usd_trillion": 19.21,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 1.0,
+        "se_mass_tons": 30000000.0,
+        "rocket_mass_tons": 0.0,
+        "se_timeline_yr": 58,
+        "rocket_timeline_yr": 0,
+        "hybrid_timeline_yr": 58,
+        "cost_usd_trillion": 7.2,
+        "pareto_optimal": true
+      }
+    ],
+    "pareto_frontier_fractions": [
+      1.0
+    ],
+    "pareto_frontier_size": 1
+  },
+  "moderate": {
+    "eta_e": 0.885,
+    "eta_r": 0.781,
+    "effective_se_throughput": 475245.0,
+    "effective_rocket_throughput": 38961.0,
+    "se_rocket_throughput_ratio": 12.2,
+    "hybrid_sweep": [
+      {
+        "fraction": 0.0,
+        "se_mass_tons": 0.0,
+        "rocket_mass_tons": 30000000.0,
+        "se_timeline_yr": 0,
+        "rocket_timeline_yr": 771,
+        "hybrid_timeline_yr": 771,
+        "cost_usd_trillion": 55.23,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.25,
+        "se_mass_tons": 7500000.0,
+        "rocket_mass_tons": 22500000.0,
+        "se_timeline_yr": 18,
+        "rocket_timeline_yr": 578,
+        "hybrid_timeline_yr": 578,
+        "cost_usd_trillion": 43.23,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.5,
+        "se_mass_tons": 15000000.0,
+        "rocket_mass_tons": 15000000.0,
+        "se_timeline_yr": 34,
+        "rocket_timeline_yr": 386,
+        "hybrid_timeline_yr": 386,
+        "cost_usd_trillion": 31.22,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.75,
+        "se_mass_tons": 22500000.0,
+        "rocket_mass_tons": 7500000.0,
+        "se_timeline_yr": 50,
+        "rocket_timeline_yr": 193,
+        "hybrid_timeline_yr": 193,
+        "cost_usd_trillion": 19.21,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 1.0,
+        "se_mass_tons": 30000000.0,
+        "rocket_mass_tons": 0.0,
+        "se_timeline_yr": 66,
+        "rocket_timeline_yr": 0,
+        "hybrid_timeline_yr": 66,
+        "cost_usd_trillion": 7.2,
+        "pareto_optimal": true
+      }
+    ],
+    "pareto_frontier_fractions": [
+      1.0
+    ],
+    "pareto_frontier_size": 1
+  },
+  "challenging": {
+    "eta_e": 0.706,
+    "eta_r": 0.615,
+    "effective_se_throughput": 379122.0,
+    "effective_rocket_throughput": 30680.0,
+    "se_rocket_throughput_ratio": 12.4,
+    "hybrid_sweep": [
+      {
+        "fraction": 0.0,
+        "se_mass_tons": 0.0,
+        "rocket_mass_tons": 30000000.0,
+        "se_timeline_yr": 0,
+        "rocket_timeline_yr": 978,
+        "hybrid_timeline_yr": 978,
+        "cost_usd_trillion": 55.23,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.25,
+        "se_mass_tons": 7500000.0,
+        "rocket_mass_tons": 22500000.0,
+        "se_timeline_yr": 22,
+        "rocket_timeline_yr": 734,
+        "hybrid_timeline_yr": 734,
+        "cost_usd_trillion": 43.23,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.5,
+        "se_mass_tons": 15000000.0,
+        "rocket_mass_tons": 15000000.0,
+        "se_timeline_yr": 42,
+        "rocket_timeline_yr": 489,
+        "hybrid_timeline_yr": 489,
+        "cost_usd_trillion": 31.22,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 0.75,
+        "se_mass_tons": 22500000.0,
+        "rocket_mass_tons": 7500000.0,
+        "se_timeline_yr": 62,
+        "rocket_timeline_yr": 245,
+        "hybrid_timeline_yr": 245,
+        "cost_usd_trillion": 19.21,
+        "pareto_optimal": false
+      },
+      {
+        "fraction": 1.0,
+        "se_mass_tons": 30000000.0,
+        "rocket_mass_tons": 0.0,
+        "se_timeline_yr": 82,
+        "rocket_timeline_yr": 0,
+        "hybrid_timeline_yr": 82,
+        "cost_usd_trillion": 7.2,
+        "pareto_optimal": true
+      }
+    ],
+    "pareto_frontier_fractions": [
+      1.0
+    ],
+    "pareto_frontier_size": 1
+  },
+  "summary": {
+    "n_scenarios": 3,
+    "verification_errors": [],
+    "verification_passed": true,
+    "key_findings": [
+      "Perfect: SE:Rocket throughput ratio = 10.8x, Pareto frontier: ['100%']",
+      "Moderate: SE:Rocket throughput ratio = 12.2x, Pareto frontier: ['100%']",
+      "Challenging: SE:Rocket throughput ratio = 12.4x, Pareto frontier: ['100%']"
+    ],
+    "conclusion": "Under all reliability scenarios, the Pareto frontier consists of a single point: 100% elevator. The Space Elevator's throughput advantage over rockets grows from 10.8x (perfect) to 12.2-12.4x (moderate/challenging), because the elevator's failure modes are less severe than rocket launch failures and weather delays. Imperfect operations further strengthen the case for pure elevator."
+  }
+}

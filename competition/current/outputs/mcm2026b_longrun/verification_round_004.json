@@ -1,0 +1,38 @@
+{
+  "verification_round": 4,
+  "n_passed": 6,
+  "n_total": 6,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "npv_less_than_undiscounted_space_elevator_only",
+      "passed": true,
+      "detail": "NPV=3.52e+12, undiscounted=7.20e+12"
+    },
+    {
+      "name": "npv_less_than_undiscounted_rocket_only",
+      "passed": true,
+      "detail": "NPV=8.45e+12, undiscounted=6.00e+13"
+    },
+    {
+      "name": "npv_monotonic_with_rate_moderate",
+      "passed": true,
+      "detail": "NPVs=[5523383376929.865, 3524137496131.444, 2468990698008.363, 1862086111983.4458]"
+    },
+    {
+      "name": "npv_monotonic_with_rate_aggressive",
+      "passed": true,
+      "detail": "NPVs=[3411957705146.346, 2602208506272.5615, 2052067170633.0444, 1667297288605.2131]"
+    },
+    {
+      "name": "at_least_3_good_launch_sites",
+      "passed": true,
+      "detail": "5 sites with score >= 0.7"
+    },
+    {
+      "name": "french_guiana_in_top3",
+      "passed": true,
+      "detail": "French Guiana rank: 1"
+    }
+  ]
+}

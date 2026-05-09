@@ -1,0 +1,124 @@
+{
+  "verification_round": 5,
+  "verification_type": "cross_round_comprehensive",
+  "n_passed": 23,
+  "n_total": 23,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "c1_isru_mass_scaling_consistent",
+      "passed": true,
+      "detail": "expected=7.20e+12, actual=7.20e+12, ratio=1.000"
+    },
+    {
+      "name": "c2_elevator_capacity_monotonic",
+      "passed": true,
+      "detail": "years=[375.0, 251.0, 189.0, 151.0, 127.0]"
+    },
+    {
+      "name": "c3_pipeline_moderate_frac_100%_finite",
+      "passed": true,
+      "detail": "fraction=100%, years=58, cost=$7.20e+12"
+    },
+    {
+      "name": "c3_pipeline_aggressive_frac_100%_finite",
+      "passed": true,
+      "detail": "fraction=100%, years=33, cost=$3.96e+12"
+    },
+    {
+      "name": "c4_npv_consistent_space_elevator_only",
+      "passed": true,
+      "detail": "NPV=3.52e+12 < undiscounted=7.20e+12"
+    },
+    {
+      "name": "c4_npv_consistent_rocket_only",
+      "passed": true,
+      "detail": "NPV=8.45e+12 < undiscounted=6.00e+13"
+    },
+    {
+      "name": "c5_site_score_French_Guiana",
+      "passed": true,
+      "detail": "French Guiana: 0.859"
+    },
+    {
+      "name": "c5_site_score_Florida",
+      "passed": true,
+      "detail": "Florida: 0.732"
+    },
+    {
+      "name": "c5_site_score_Texas",
+      "passed": true,
+      "detail": "Texas: 0.730"
+    },
+    {
+      "name": "c5_site_score_Satish_Dhawan",
+      "passed": true,
+      "detail": "Satish Dhawan: 0.722"
+    },
+    {
+      "name": "c5_site_score_California",
+      "passed": true,
+      "detail": "California: 0.702"
+    },
+    {
+      "name": "c5_site_score_Virginia",
+      "passed": true,
+      "detail": "Virginia: 0.611"
+    },
+    {
+      "name": "c5_site_score_Taiyuan",
+      "passed": true,
+      "detail": "Taiyuan: 0.591"
+    },
+    {
+      "name": "c5_site_score_Mahia_Peninsula",
+      "passed": true,
+      "detail": "Mahia Peninsula: 0.584"
+    },
+    {
+      "name": "c5_site_score_Kazakhstan",
+      "passed": true,
+      "detail": "Kazakhstan: 0.542"
+    },
+    {
+      "name": "c5_site_score_Alaska",
+      "passed": true,
+      "detail": "Alaska: 0.410"
+    },
+    {
+      "name": "c6_npv_rate_monotonic_moderate",
+      "passed": true,
+      "detail": "NPVs@[1, 3, 5, 7]: [5523383376929.865, 3524137496131.444, 2468990698008.363, 1862086111983.4458]"
+    },
+    {
+      "name": "c6_npv_rate_monotonic_aggressive",
+      "passed": true,
+      "detail": "NPVs@[1, 3, 5, 7]: [3411957705146.346, 2602208506272.5615, 2052067170633.0444, 1667297288605.2131]"
+    },
+    {
+      "name": "c8_cost_param_elevator_lift_cost_per_ton",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "c8_cost_param_rocket_launch_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "c8_cost_param_rocket_payload_moon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "c8_cost_param_galactic_harbour_annual_capacity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "c8_cost_param_max_launches_per_site_per_year",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

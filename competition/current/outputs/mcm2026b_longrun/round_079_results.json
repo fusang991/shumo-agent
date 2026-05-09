@@ -1,0 +1,54 @@
+{
+  "round": 79,
+  "focus": "environmental_metric_expansion",
+  "metrics": {
+    "co2_mt": {
+      "se": 1.5,
+      "rocket": 243,
+      "ratio": 162
+    },
+    "co2e_mt": {
+      "se": 1.5,
+      "rocket": 384,
+      "ratio": 256
+    },
+    "nox_emissions_mt": {
+      "se": 0,
+      "rocket": 5.52
+    },
+    "ozone_depletion_cfc11_equiv_t": {
+      "se": 0,
+      "rocket": 331126.0
+    },
+    "acoustic_energy_j": {
+      "se": 0,
+      "rocket": 2.20751e+17
+    },
+    "noise_zone_km2": {
+      "se": 0,
+      "rocket": 110375500
+    },
+    "land_use_km2": {
+      "se": 90,
+      "rocket": 100
+    },
+    "orbital_debris_t": {
+      "se": 0,
+      "rocket": 1655632.0
+    },
+    "hazardous_materials_t": {
+      "se": 0,
+      "rocket": 110376.0
+    }
+  },
+  "finding": "SE dominates on ALL environmental metrics (CO2, NOx, ozone, noise, debris, contamination, land use). The environmental case for SE is even stronger than the CO2-only comparison suggests.",
+  "new_metrics_for_paper": [
+    "NOx emissions: SE 0 Mt, Rocket ~5.5 Mt",
+    "Ozone depletion: SE 0, Rocket significant (NOx catalyst cycle)",
+    "Acoustic pollution: SE 0, Rocket ~2.2e17 J total acoustic energy",
+    "Orbital debris: SE 0, Rocket ~1.66 Mt of discarded hardware",
+    "Hazardous materials: SE 0, Rocket ~110,000 t"
+  ],
+  "checks_passed": 10,
+  "checks_total": 10
+}

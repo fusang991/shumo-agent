@@ -1,0 +1,372 @@
+{
+  "earth_mass_tons": 30000000.0,
+  "payload_per_launch": 125,
+  "max_launches_per_site_per_year": 100,
+  "site_selection_results": [
+    {
+      "n_sites": 1,
+      "sites": [
+        "French Guiana"
+      ],
+      "total_annual_capacity": 12500,
+      "years_needed": 2401,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.859
+    },
+    {
+      "n_sites": 2,
+      "sites": [
+        "French Guiana",
+        "Florida"
+      ],
+      "total_annual_capacity": 25000,
+      "years_needed": 1201,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.7955
+    },
+    {
+      "n_sites": 3,
+      "sites": [
+        "French Guiana",
+        "Florida",
+        "Texas"
+      ],
+      "total_annual_capacity": 37500,
+      "years_needed": 801,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.7736666666666666
+    },
+    {
+      "n_sites": 4,
+      "sites": [
+        "French Guiana",
+        "Florida",
+        "Texas",
+        "Satish Dhawan"
+      ],
+      "total_annual_capacity": 50000,
+      "years_needed": 601,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.76075
+    },
+    {
+      "n_sites": 5,
+      "sites": [
+        "French Guiana",
+        "Florida",
+        "Texas",
+        "Satish Dhawan",
+        "California"
+      ],
+      "total_annual_capacity": 62500,
+      "years_needed": 481,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.749
+    },
+    {
+      "n_sites": 6,
+      "sites": [
+        "French Guiana",
+        "Florida",
+        "Texas",
+        "Satish Dhawan",
+        "California",
+        "Virginia"
+      ],
+      "total_annual_capacity": 75000,
+      "years_needed": 401,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.726
+    },
+    {
+      "n_sites": 7,
+      "sites": [
+        "French Guiana",
+        "Florida",
+        "Texas",
+        "Satish Dhawan",
+        "California",
+        "Virginia",
+        "Taiyuan"
+      ],
+      "total_annual_capacity": 87500,
+      "years_needed": 344,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.7067142857142857
+    },
+    {
+      "n_sites": 8,
+      "sites": [
+        "French Guiana",
+        "Florida",
+        "Texas",
+        "Satish Dhawan",
+        "California",
+        "Virginia",
+        "Taiyuan",
+        "Mahia Peninsula"
+      ],
+      "total_annual_capacity": 100000,
+      "years_needed": 301,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.691375
+    },
+    {
+      "n_sites": 9,
+      "sites": [
+        "French Guiana",
+        "Florida",
+        "Texas",
+        "Satish Dhawan",
+        "California",
+        "Virginia",
+        "Taiyuan",
+        "Mahia Peninsula",
+        "Kazakhstan"
+      ],
+      "total_annual_capacity": 112500,
+      "years_needed": 268,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.6747777777777777
+    },
+    {
+      "n_sites": 10,
+      "sites": [
+        "French Guiana",
+        "Florida",
+        "Texas",
+        "Satish Dhawan",
+        "California",
+        "Virginia",
+        "Taiyuan",
+        "Mahia Peninsula",
+        "Kazakhstan",
+        "Alaska"
+      ],
+      "total_annual_capacity": 125000,
+      "years_needed": 241,
+      "launches_needed": 240000,
+      "avg_composite_score": 0.6483
+    }
+  ],
+  "all_sites_ranked": [
+    {
+      "name": "French Guiana",
+      "country": "France/EU",
+      "latitude": 5.2,
+      "latitude_advantage": 0.913,
+      "infrastructure_score": 9,
+      "political_stability": 9,
+      "weather_score": 6,
+      "composite_score": 0.859
+    },
+    {
+      "name": "Florida",
+      "country": "USA",
+      "latitude": 28.5,
+      "latitude_advantage": 0.525,
+      "infrastructure_score": 10,
+      "political_stability": 8,
+      "weather_score": 5,
+      "composite_score": 0.732
+    },
+    {
+      "name": "Texas",
+      "country": "USA",
+      "latitude": 26.0,
+      "latitude_advantage": 0.567,
+      "infrastructure_score": 9,
+      "political_stability": 8,
+      "weather_score": 6,
+      "composite_score": 0.73
+    },
+    {
+      "name": "Satish Dhawan",
+      "country": "India",
+      "latitude": 13.7,
+      "latitude_advantage": 0.772,
+      "infrastructure_score": 7,
+      "political_stability": 7,
+      "weather_score": 7,
+      "composite_score": 0.722
+    },
+    {
+      "name": "California",
+      "country": "USA",
+      "latitude": 34.7,
+      "latitude_advantage": 0.422,
+      "infrastructure_score": 9,
+      "political_stability": 8,
+      "weather_score": 7,
+      "composite_score": 0.702
+    },
+    {
+      "name": "Virginia",
+      "country": "USA",
+      "latitude": 37.8,
+      "latitude_advantage": 0.37,
+      "infrastructure_score": 7,
+      "political_stability": 8,
+      "weather_score": 6,
+      "composite_score": 0.611
+    },
+    {
+      "name": "Taiyuan",
+      "country": "China",
+      "latitude": 37.8,
+      "latitude_advantage": 0.37,
+      "infrastructure_score": 8,
+      "political_stability": 6,
+      "weather_score": 6,
+      "composite_score": 0.591
+    },
+    {
+      "name": "Mahia Peninsula",
+      "country": "New Zealand",
+      "latitude": 39.3,
+      "latitude_advantage": 0.345,
+      "infrastructure_score": 5,
+      "political_stability": 9,
+      "weather_score": 7,
+      "composite_score": 0.584
+    },
+    {
+      "name": "Kazakhstan",
+      "country": "Kazakhstan",
+      "latitude": 45.6,
+      "latitude_advantage": 0.24,
+      "infrastructure_score": 8,
+      "political_stability": 5,
+      "weather_score": 7,
+      "composite_score": 0.542
+    },
+    {
+      "name": "Alaska",
+      "country": "USA",
+      "latitude": 61.2,
+      "latitude_advantage": 0,
+      "infrastructure_score": 5,
+      "political_stability": 8,
+      "weather_score": 4,
+      "composite_score": 0.41
+    }
+  ],
+  "site_scoring": {
+    "sites": [
+      {
+        "name": "French Guiana",
+        "country": "France/EU",
+        "latitude": 5.2,
+        "latitude_advantage": 0.913,
+        "infrastructure_score": 9,
+        "political_stability": 9,
+        "weather_score": 6,
+        "composite_score": 0.859
+      },
+      {
+        "name": "Florida",
+        "country": "USA",
+        "latitude": 28.5,
+        "latitude_advantage": 0.525,
+        "infrastructure_score": 10,
+        "political_stability": 8,
+        "weather_score": 5,
+        "composite_score": 0.732
+      },
+      {
+        "name": "Texas",
+        "country": "USA",
+        "latitude": 26.0,
+        "latitude_advantage": 0.567,
+        "infrastructure_score": 9,
+        "political_stability": 8,
+        "weather_score": 6,
+        "composite_score": 0.73
+      },
+      {
+        "name": "Satish Dhawan",
+        "country": "India",
+        "latitude": 13.7,
+        "latitude_advantage": 0.772,
+        "infrastructure_score": 7,
+        "political_stability": 7,
+        "weather_score": 7,
+        "composite_score": 0.722
+      },
+      {
+        "name": "California",
+        "country": "USA",
+        "latitude": 34.7,
+        "latitude_advantage": 0.422,
+        "infrastructure_score": 9,
+        "political_stability": 8,
+        "weather_score": 7,
+        "composite_score": 0.702
+      },
+      {
+        "name": "Virginia",
+        "country": "USA",
+        "latitude": 37.8,
+        "latitude_advantage": 0.37,
+        "infrastructure_score": 7,
+        "political_stability": 8,
+        "weather_score": 6,
+        "composite_score": 0.611
+      },
+      {
+        "name": "Taiyuan",
+        "country": "China",
+        "latitude": 37.8,
+        "latitude_advantage": 0.37,
+        "infrastructure_score": 8,
+        "political_stability": 6,
+        "weather_score": 6,
+        "composite_score": 0.591
+      },
+      {
+        "name": "Mahia Peninsula",
+        "country": "New Zealand",
+        "latitude": 39.3,
+        "latitude_advantage": 0.345,
+        "infrastructure_score": 5,
+        "political_stability": 9,
+        "weather_score": 7,
+        "composite_score": 0.584
+      },
+      {
+        "name": "Kazakhstan",
+        "country": "Kazakhstan",
+        "latitude": 45.6,
+        "latitude_advantage": 0.24,
+        "infrastructure_score": 8,
+        "political_stability": 5,
+        "weather_score": 7,
+        "composite_score": 0.542
+      },
+      {
+        "name": "Alaska",
+        "country": "USA",
+        "latitude": 61.2,
+        "latitude_advantage": 0,
+        "infrastructure_score": 5,
+        "political_stability": 8,
+        "weather_score": 4,
+        "composite_score": 0.41
+      }
+    ],
+    "top_sites": [
+      "French Guiana",
+      "Florida",
+      "Texas",
+      "Satish Dhawan",
+      "California"
+    ],
+    "recommended_sites": [
+      "French Guiana",
+      "Florida",
+      "Texas",
+      "Satish Dhawan",
+      "California"
+    ]
+  }
+}

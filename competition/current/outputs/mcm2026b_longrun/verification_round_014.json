@@ -1,0 +1,38 @@
+{
+  "verification_round": 14,
+  "n_passed": 5,
+  "n_total": 6,
+  "all_passed": false,
+  "checks": [
+    {
+      "name": "nonlinear_cost_positive",
+      "passed": true,
+      "detail": "cost=$2.44e+12"
+    },
+    {
+      "name": "learning_reduces_cost",
+      "passed": true,
+      "detail": "first=$1000000, last=$94085"
+    },
+    {
+      "name": "cost_reduction_plausible",
+      "passed": false,
+      "detail": "ratio=0.094"
+    },
+    {
+      "name": "nonlinear_years_positive",
+      "passed": true,
+      "detail": "years=72"
+    },
+    {
+      "name": "linear_comparison_present",
+      "passed": true,
+      "detail": "linear_cost=$7.20e+12"
+    },
+    {
+      "name": "faster_learning_cheaper",
+      "passed": true,
+      "detail": "LR75=$0.17T, LR95=$28.06T"
+    }
+  ]
+}

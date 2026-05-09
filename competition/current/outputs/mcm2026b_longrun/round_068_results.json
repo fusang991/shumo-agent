@@ -1,0 +1,159 @@
+{
+  "round": 68,
+  "problem": "2026_MCM_Problem_B",
+  "sample_size": 50000,
+  "n_dimensions": 9,
+  "parameters": {
+    "se_capacity_factor": {
+      "min": 0.25,
+      "max": 1.5,
+      "dist": "triangular",
+      "base": 1.0
+    },
+    "rocket_payload_t": {
+      "min": 75,
+      "max": 175,
+      "dist": "uniform",
+      "base": 125
+    },
+    "launch_cadence_factor": {
+      "min": 0.5,
+      "max": 2.0,
+      "dist": "triangular",
+      "base": 1.0
+    },
+    "isru_fraction": {
+      "min": 0.0,
+      "max": 0.85,
+      "dist": "triangular",
+      "base": 0.7
+    },
+    "se_cost_per_ton_k": {
+      "min": 100,
+      "max": 500,
+      "dist": "loguniform",
+      "base": 200
+    },
+    "rocket_cost_per_launch_m": {
+      "min": 125,
+      "max": 500,
+      "dist": "loguniform",
+      "base": 250
+    },
+    "se_reliability": {
+      "min": 0.7,
+      "max": 1.0,
+      "dist": "triangular",
+      "base": 0.885
+    },
+    "rocket_reliability": {
+      "min": 0.6,
+      "max": 1.0,
+      "dist": "triangular",
+      "base": 0.781
+    },
+    "water_recycle_rate": {
+      "min": 0.7,
+      "max": 0.97,
+      "dist": "triangular",
+      "base": 0.9
+    }
+  },
+  "strategy_probabilities": {
+    "space_elevator": 100.0,
+    "rocket": 0.0,
+    "hybrid": 0.0,
+    "infeasible": 0.0
+  },
+  "counts": {
+    "space_elevator": 50000,
+    "rocket": 0,
+    "hybrid": 0,
+    "infeasible": 0
+  },
+  "boundaries_oat": {
+    "se_capacity_factor": {
+      "base_value": 1.0,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[0.25, 1.5]"
+    },
+    "rocket_payload_t": {
+      "base_value": 125,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[75, 175]"
+    },
+    "launch_cadence_factor": {
+      "base_value": 1.0,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[0.5, 2.0]"
+    },
+    "isru_fraction": {
+      "base_value": 0.7,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[0.0, 0.85]"
+    },
+    "se_cost_per_ton_k": {
+      "base_value": 200,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[100, 500]"
+    },
+    "rocket_cost_per_launch_m": {
+      "base_value": 250,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[125, 500]"
+    },
+    "se_reliability": {
+      "base_value": 0.885,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[0.7, 1.0]"
+    },
+    "rocket_reliability": {
+      "base_value": 0.781,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[0.6, 1.0]"
+    },
+    "water_recycle_rate": {
+      "base_value": 0.9,
+      "flip_low": null,
+      "flip_high": null,
+      "range_str": "[0.7, 0.97]"
+    }
+  },
+  "extreme_anti_se_result": {
+    "params": {
+      "se_capacity_factor": 0.25,
+      "rocket_payload_t": 175,
+      "launch_cadence_factor": 2.0,
+      "isru_fraction": 0.7,
+      "se_cost_per_ton_k": 500,
+      "rocket_cost_per_launch_m": 125,
+      "se_reliability": 0.7,
+      "rocket_reliability": 1.0,
+      "water_recycle_rate": 0.9
+    },
+    "se_years": 322,
+    "rocket_years": 215,
+    "se_cost_t": 18.0,
+    "rocket_cost_t": 21.43,
+    "optimal_strategy": "space_elevator"
+  },
+  "se_capacity_flip_threshold": 0.01,
+  "stage5_note": "No flip found: SE remains on Pareto frontier even at 1% capacity under extreme anti-SE parameter combination",
+  "conclusion": "Space Elevator is on the Pareto frontier in 100.0% of joint parameter samples. Even with all 7 parameters pushed simultaneously against SE (capacity 25%, cost $500K/t, reliability 0.70; and rocket payload 175t, cadence 2x, cost $125M/launch, perfect reliability), SE remains on the Pareto frontier at SE capacity as low as 1% of stated value. Rocket can win on timeline under extreme anti-SE scenarios but never simultaneously achieves lower cost. The Pareto-optimal ranking is robust to joint parameter uncertainty.",
+  "verification": {
+    "total_samples": 50000,
+    "se_wins": 50000,
+    "rocket_wins": 0,
+    "hybrid_wins": 0,
+    "infeasible": 0,
+    "se_win_pct": 100.0
+  }
+}

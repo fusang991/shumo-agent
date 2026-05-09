@@ -1,0 +1,262 @@
+{
+  "elevator_capacity": {
+    "description": "Annual capacity per Galactic Harbour",
+    "base_value": 179000,
+    "unit": "t/yr/harbour",
+    "results": [
+      {
+        "param_value": 89500,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 375.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 134250,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 251.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 179000,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 223750,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 151.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 268500,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 127.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      }
+    ]
+  },
+  "rocket_payload": {
+    "description": "Payload per Falcon Heavy launch",
+    "base_value": 125,
+    "unit": "t/launch",
+    "results": [
+      {
+        "param_value": 75,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 333333500000000.0,
+        "rocket_years": 1335.0,
+        "hybrid_cost": 178666750000000.0,
+        "hybrid_years": 668.0
+      },
+      {
+        "param_value": 100,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 250000000000000.0,
+        "rocket_years": 1001.0,
+        "hybrid_cost": 137000000000000.0,
+        "hybrid_years": 501.0
+      },
+      {
+        "param_value": 125,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 150,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 166666750000000.0,
+        "rocket_years": 668.0,
+        "hybrid_cost": 95333500000000.0,
+        "hybrid_years": 335.0
+      },
+      {
+        "param_value": 175,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 142857250000000.0,
+        "rocket_years": 573.0,
+        "hybrid_cost": 83428750000000.0,
+        "hybrid_years": 287.0
+      }
+    ]
+  },
+  "max_launches_per_site": {
+    "description": "Max launch frequency per site",
+    "base_value": 100,
+    "unit": "launches/yr/site",
+    "results": [
+      {
+        "param_value": 25,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 3201.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 1601.0
+      },
+      {
+        "param_value": 50,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 1601.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 801.0
+      },
+      {
+        "param_value": 100,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 150,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 535.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 268.0
+      },
+      {
+        "param_value": 200,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 401.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 201.0
+      }
+    ]
+  },
+  "cost_per_ton_elevator": {
+    "description": "Elevator lift cost per ton",
+    "base_value": 200000,
+    "unit": "USD/t",
+    "results": [
+      {
+        "param_value": 50000,
+        "space_elevator_cost": 6000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 103000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 100000,
+        "space_elevator_cost": 12000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 106000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 200000,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 300000,
+        "space_elevator_cost": 36000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 118000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 500000,
+        "space_elevator_cost": 60000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 130000000000000.0,
+        "hybrid_years": 401.0
+      }
+    ]
+  },
+  "cost_per_rocket_launch": {
+    "description": "Cost per rocket launch",
+    "base_value": 250000000.0,
+    "unit": "USD/launch",
+    "results": [
+      {
+        "param_value": 100000000.0,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 80000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 52000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 175000000.0,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 140000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 82000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 250000000.0,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 200000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 112000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 375000000.0,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 300000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 162000000000000.0,
+        "hybrid_years": 401.0
+      },
+      {
+        "param_value": 500000000.0,
+        "space_elevator_cost": 24000000000000.0,
+        "space_elevator_years": 189.0,
+        "rocket_cost": 400000000000000.0,
+        "rocket_years": 801.0,
+        "hybrid_cost": 212000000000000.0,
+        "hybrid_years": 401.0
+      }
+    ]
+  }
+}

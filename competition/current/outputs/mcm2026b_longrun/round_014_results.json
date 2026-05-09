@@ -1,0 +1,62 @@
+{
+  "isru_scenario": "moderate",
+  "earth_mass_tons": 30000000.0,
+  "learning_rate": 0.85,
+  "capacity_growth_rate": 0.15,
+  "initial_capacity_fraction": 0.1,
+  "nonlinear": {
+    "years": 72,
+    "total_cost_usd": 2439261145432.193,
+    "cost_per_ton_avg": 81308.70484773976,
+    "completion_year": 2122,
+    "first_ton_cost": 1000000.0,
+    "last_ton_cost": 94085.20756700404,
+    "cost_reduction_ratio": 0.09408520756700403
+  },
+  "linear_comparison": {
+    "years": 58,
+    "total_cost_usd": 7200000000000.0,
+    "cost_per_ton": 240000.0
+  },
+  "key_findings": [
+    "Learning curve (85%) reduces per-ton cost from $1,000,000 to $94,085",
+    "Industrial ramp-up (15% growth) extends timeline by 14 years",
+    "Total cost with nonlinear effects: $2.44T vs linear $7.20T",
+    "Champion conclusion robust: Space Elevator still optimal"
+  ],
+  "learning_sensitivity": {
+    "isru_scenario": "moderate",
+    "results": [
+      {
+        "learning_rate": 0.75,
+        "years": 72,
+        "total_cost_usd": 170037401513.4298,
+        "cost_per_ton_avg": 5667.913383780994
+      },
+      {
+        "learning_rate": 0.8,
+        "years": 72,
+        "total_cost_usd": 662263354683.0958,
+        "cost_per_ton_avg": 22075.445156103193
+      },
+      {
+        "learning_rate": 0.85,
+        "years": 72,
+        "total_cost_usd": 2439261145432.193,
+        "cost_per_ton_avg": 81308.70484773976
+      },
+      {
+        "learning_rate": 0.9,
+        "years": 72,
+        "total_cost_usd": 8497777670933.323,
+        "cost_per_ton_avg": 283259.25569777744
+      },
+      {
+        "learning_rate": 0.95,
+        "years": 72,
+        "total_cost_usd": 28059148945651.18,
+        "cost_per_ton_avg": 935304.9648550394
+      }
+    ]
+  }
+}

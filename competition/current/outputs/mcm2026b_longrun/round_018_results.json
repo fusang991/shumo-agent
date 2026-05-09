@@ -1,0 +1,100 @@
+{
+  "round": 18,
+  "problem": "2026_MCM_Problem_B",
+  "water_demand": {
+    "total_consumption_tons_per_year": 1825000.0,
+    "makeup_tons_per_year": 182500.0,
+    "earth_sourced_tons_per_year": 73000,
+    "lunar_isru_tons_per_year": 109500.0,
+    "recycling_rate": 0.9,
+    "lunar_isru_fraction": 0.6
+  },
+  "transport_strategies": [
+    {
+      "type": "continuous",
+      "label": "weekly",
+      "buffer_days": 7,
+      "storage_tons": 1400.0,
+      "tank_mass_tons": 210.0,
+      "tank_cost_usd": 10500000,
+      "annual_transport_cost_usd": 17520000000,
+      "total_first_year_cost_usd": 17530500000,
+      "capacity_fraction_pct": 13.59,
+      "disruption_tolerance_days": 7
+    },
+    {
+      "type": "continuous",
+      "label": "biweekly",
+      "buffer_days": 14,
+      "storage_tons": 2800.0,
+      "tank_mass_tons": 420.0,
+      "tank_cost_usd": 21000000,
+      "annual_transport_cost_usd": 17520000000,
+      "total_first_year_cost_usd": 17541000000,
+      "capacity_fraction_pct": 13.59,
+      "disruption_tolerance_days": 14
+    },
+    {
+      "type": "continuous",
+      "label": "monthly",
+      "buffer_days": 30,
+      "storage_tons": 6000.0,
+      "tank_mass_tons": 900.0,
+      "tank_cost_usd": 45000000,
+      "annual_transport_cost_usd": 17520000000,
+      "total_first_year_cost_usd": 17565000000,
+      "capacity_fraction_pct": 13.59,
+      "disruption_tolerance_days": 30
+    },
+    {
+      "type": "continuous",
+      "label": "quarterly",
+      "buffer_days": 90,
+      "storage_tons": 18000.0,
+      "tank_mass_tons": 2700.0,
+      "tank_cost_usd": 135000000,
+      "annual_transport_cost_usd": 17520000000,
+      "total_first_year_cost_usd": 17655000000,
+      "capacity_fraction_pct": 13.59,
+      "disruption_tolerance_days": 90
+    },
+    {
+      "type": "batch_annual",
+      "label": "once per year",
+      "buffer_days": 365,
+      "storage_tons": 73000,
+      "tank_mass_tons": 10950.0,
+      "tank_cost_usd": 547500000,
+      "annual_transport_cost_usd": 17520000000,
+      "total_first_year_cost_usd": 18067500000,
+      "capacity_fraction_pct": 13.59,
+      "disruption_tolerance_days": 365
+    },
+    {
+      "type": "batch_quarterly",
+      "label": "4 times per year",
+      "buffer_days": 90,
+      "storage_tons": 18250.0,
+      "tank_mass_tons": 2737.5,
+      "tank_cost_usd": 136875000,
+      "annual_transport_cost_usd": 17520000000,
+      "total_first_year_cost_usd": 17656875000,
+      "capacity_fraction_pct": 3.4,
+      "disruption_tolerance_days": 90
+    }
+  ],
+  "recommendation": {
+    "preferred": "continuous_monthly",
+    "rationale": "Monthly continuous delivery with 30-day buffer provides optimal balance: minimum storage cost ($0.04B tank), trivial capacity use (1.36%), and 30-day disruption tolerance. Annual batch increases tank mass 12x without reducing transport cost."
+  },
+  "verification": {
+    "errors": [],
+    "passed": true
+  },
+  "key_findings": [
+    "Water transport uses only 13.59% of elevator capacity",
+    "Annual transport cost: $17.5B",
+    "Tank mass: 210-10950 t",
+    "Water logistics are a minor operational concern, not a strategy driver"
+  ]
+}

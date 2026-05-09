@@ -1,0 +1,33 @@
+{
+  "round": 33,
+  "problem": "2026_MCM_Problem_B",
+  "analysis": "water_model_refinement",
+  "annual_operational_water": {
+    "total_demand_tpy": 1825000.0,
+    "recycled_tpy": 1642500.0,
+    "makeup_needed_tpy": 182500.0,
+    "lunar_isru_tpy": 109500.0,
+    "earth_sourced_tpy": 73000.0,
+    "fraction_of_se_capacity": 13.6
+  },
+  "construction_water": {
+    "estimate_t": 1125000,
+    "earth_sourced_t": 450000.0,
+    "notes": "Embedded in construction timeline, not additional"
+  },
+  "additional_timeline": {
+    "years_extra": 0,
+    "reasoning": "Water is 13.6% of SE capacity \u2014 negligible timeline impact"
+  },
+  "annual_cost": {
+    "se_transport_b": 17.5,
+    "rocket_alternative_b": 134.5,
+    "rocket_alternative_launches_per_yr": 538
+  },
+  "first_year_special": {
+    "recycle_rate": 0.7,
+    "earth_sourced_t": 219000.0,
+    "extra_vs_steady_state_t": 146000.0
+  },
+  "key_insight": "Water does NOT extend construction timeline. It is an operational cost of ~$17.5B/yr."
+}

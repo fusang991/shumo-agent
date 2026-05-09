@@ -1,0 +1,174 @@
+{
+  "imperfect": {
+    "isru_scenario": "moderate",
+    "earth_mass_tons": 30000000.0,
+    "scenarios": {
+      "perfect": {
+        "reliability_params": {
+          "elevator_availability": 1.0,
+          "tether_sway_downtime": 0.0,
+          "elevator_maintenance": 0.0,
+          "rocket_launch_reliability": 1.0,
+          "rocket_weather_delay": 0.0,
+          "rocket_pad_availability": 1.0,
+          "supply_chain_disruption": 0.0
+        },
+        "elevator_factor": 1.0,
+        "rocket_factor": 1.0,
+        "space_elevator": {
+          "total_years": 58.0,
+          "total_cost_usd": 7200000000000.0,
+          "cost_per_ton": 240000.0,
+          "completion_year": 2108
+        },
+        "rocket": {
+          "total_years": 241.0,
+          "total_cost_usd": 60000000000000.0,
+          "cost_per_ton": 2000000.0,
+          "completion_year": 2291,
+          "launches": 240000
+        }
+      },
+      "moderate": {
+        "reliability_params": {
+          "elevator_availability": 0.95,
+          "tether_sway_downtime": 0.03,
+          "elevator_maintenance": 0.02,
+          "rocket_launch_reliability": 0.95,
+          "rocket_weather_delay": 0.05,
+          "rocket_pad_availability": 0.9,
+          "supply_chain_disruption": 0.02
+        },
+        "elevator_factor": 0.8850085999999999,
+        "rocket_factor": 0.796005,
+        "space_elevator": {
+          "total_years": 66.0,
+          "total_cost_usd": 7200000000000.0,
+          "cost_per_ton": 240000.0,
+          "completion_year": 2116
+        },
+        "rocket": {
+          "total_years": 303.0,
+          "total_cost_usd": 75376500000000.0,
+          "cost_per_ton": 2512550.0,
+          "completion_year": 2353,
+          "launches": 301506
+        }
+      },
+      "challenging": {
+        "reliability_params": {
+          "elevator_availability": 0.85,
+          "tether_sway_downtime": 0.08,
+          "elevator_maintenance": 0.05,
+          "rocket_launch_reliability": 0.9,
+          "rocket_weather_delay": 0.1,
+          "rocket_pad_availability": 0.8,
+          "supply_chain_disruption": 0.05
+        },
+        "elevator_factor": 0.705755,
+        "rocket_factor": 0.6156000000000001,
+        "space_elevator": {
+          "total_years": 82.0,
+          "total_cost_usd": 7200000000000.0,
+          "cost_per_ton": 240000.0,
+          "completion_year": 2132
+        },
+        "rocket": {
+          "total_years": 391.0,
+          "total_cost_usd": 97466000000000.0,
+          "cost_per_ton": 3248866.6666666665,
+          "completion_year": 2441,
+          "launches": 389864
+        }
+      }
+    }
+  },
+  "water": {
+    "colony_population": 100000,
+    "base_params": {
+      "drinking_per_person_per_day": 0.003,
+      "hygiene_per_person_per_day": 0.047,
+      "food_water_per_person_per_day": 0.0,
+      "water_recycling_rate": 0.9,
+      "days_per_year": 365
+    },
+    "recycling_scenario": "iss_level",
+    "params": {
+      "drinking_per_person_per_day": 0.003,
+      "hygiene_per_person_per_day": 0.047,
+      "food_water_per_person_per_day": 0.0,
+      "water_recycling_rate": 0.9,
+      "days_per_year": 365
+    },
+    "annual_requirement_tons": 182499.99999999997,
+    "isru_life_support_fraction": 0.6,
+    "earth_transport_tons_per_year": 72999.99999999999,
+    "elevator_cost_per_year_usd": 17519999999.999996,
+    "rocket_launches_per_year": 584,
+    "recycling_comparison": {
+      "low_recycling": {
+        "recycling_rate": 0.7,
+        "gross_l_per_person_day": 50.0,
+        "annual_requirement_tons": 547500.0000000001
+      },
+      "iss_level": {
+        "recycling_rate": 0.9,
+        "gross_l_per_person_day": 50.0,
+        "annual_requirement_tons": 182499.99999999997
+      },
+      "advanced": {
+        "recycling_rate": 0.97,
+        "gross_l_per_person_day": 50.0,
+        "annual_requirement_tons": 54750.00000000005
+      }
+    }
+  },
+  "environmental": {
+    "isru_scenario": "moderate",
+    "space_elevator_only": {
+      "n_launches": 0,
+      "co2_million_tons": 1.5,
+      "notes": "Zero direct emissions; indirect from power generation"
+    },
+    "rocket_only": {
+      "n_launches": 240000,
+      "co2_million_tons": 264.0,
+      "co2e_million_tons": 384.0,
+      "notes": "Includes direct CO2, black carbon (\u00d71000 GWP), NOx, water vapor"
+    },
+    "hybrid_optimal": {
+      "n_launches": 0,
+      "co2_million_tons": 1.5,
+      "notes": "Same as elevator-only with ISRU"
+    },
+    "qualitative_comparison": {
+      "rocket": [
+        "Direct atmospheric pollution at all altitudes",
+        "Black carbon in stratosphere has disproportionate warming effect",
+        "Water vapor injection at high altitude affects ozone chemistry",
+        "Launch site noise and ecological disruption",
+        "Resource extraction and manufacturing of disposable hardware",
+        "Upper-atmosphere NOx reduces ozone layer"
+      ],
+      "elevator": [
+        "Zero direct atmospheric pollution (electric propulsion)",
+        "Only indirect emissions from electricity generation",
+        "No ozone-depleting substances released",
+        "Minimal noise footprint (ground operations only)",
+        "Reusable system \u2014 no disposable hardware",
+        "Environmental impact is indirect and grid-dependent"
+      ]
+    },
+    "minimization_strategy": {
+      "approach": "Maximize space elevator usage + green grid power",
+      "specific_actions": [
+        "Use 100% renewable energy for elevator operations",
+        "Minimize or eliminate rocket launches (ISRU is key enabler)",
+        "For essential rocket launches: use hydrogen/ methane (cleaner than RP-1)",
+        "Implement carbon offset program for remaining emissions",
+        "Phase out rocket launches entirely as elevator capacity expands",
+        "Use lunar-sourced propellant to avoid Earth-launch emissions"
+      ]
+    }
+  }
+}

@@ -1,0 +1,640 @@
+{
+  "pipeline_round": 3,
+  "isru_scenarios_compared": [
+    {
+      "name": "no_isru",
+      "isru_fraction": 0.0,
+      "earth_mass_fraction": 1.0
+    },
+    {
+      "name": "conservative",
+      "isru_fraction": 0.5049999999999999,
+      "earth_mass_fraction": 0.4950000000000001
+    },
+    {
+      "name": "moderate",
+      "isru_fraction": 0.7,
+      "earth_mass_fraction": 0.3
+    },
+    {
+      "name": "aggressive",
+      "isru_fraction": 0.835,
+      "earth_mass_fraction": 0.16499999999999998
+    }
+  ],
+  "hybrid_fraction_sweeps": {
+    "no_isru": {
+      "pareto_frontier_size": 4,
+      "pareto_frontier": [
+        {
+          "elevator_fraction": 0.85,
+          "elevator_mass_tons": 85000000.0,
+          "rocket_mass_tons": 15000000.000000002,
+          "total_cost_usd": 50400250000000.0,
+          "total_years": 161.0,
+          "se_years": 161.0,
+          "rocket_years": 122.0,
+          "n_launches": 120001,
+          "cost_per_ton": 504002.5
+        },
+        {
+          "elevator_fraction": 0.9,
+          "elevator_mass_tons": 90000000.0,
+          "rocket_mass_tons": 9999999.999999998,
+          "total_cost_usd": 41600000000000.0,
+          "total_years": 170.0,
+          "se_years": 170.0,
+          "rocket_years": 81.0,
+          "n_launches": 80000,
+          "cost_per_ton": 416000.0
+        },
+        {
+          "elevator_fraction": 0.95,
+          "elevator_mass_tons": 95000000.0,
+          "rocket_mass_tons": 5000000.000000005,
+          "total_cost_usd": 32800250000000.0,
+          "total_years": 179.0,
+          "se_years": 179.0,
+          "rocket_years": 42.0,
+          "n_launches": 40001,
+          "cost_per_ton": 328002.5
+        },
+        {
+          "elevator_fraction": 1.0,
+          "elevator_mass_tons": 100000000.0,
+          "rocket_mass_tons": 0.0,
+          "total_cost_usd": 24000000000000.0,
+          "total_years": 189.0,
+          "se_years": 189.0,
+          "rocket_years": 0,
+          "n_launches": 0,
+          "cost_per_ton": 240000.0
+        }
+      ],
+      "sweep_size": 21,
+      "best_cheapest": {
+        "elevator_fraction": 1.0,
+        "elevator_mass_tons": 100000000.0,
+        "rocket_mass_tons": 0.0,
+        "total_cost_usd": 24000000000000.0,
+        "total_years": 189.0,
+        "se_years": 189.0,
+        "rocket_years": 0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0
+      },
+      "best_fastest": {
+        "elevator_fraction": 0.8,
+        "elevator_mass_tons": 80000000.0,
+        "rocket_mass_tons": 19999999.999999996,
+        "total_cost_usd": 59200000000000.0,
+        "total_years": 161.0,
+        "se_years": 151.0,
+        "rocket_years": 161.0,
+        "n_launches": 160000,
+        "cost_per_ton": 592000.0
+      }
+    },
+    "conservative": {
+      "pareto_frontier_size": 4,
+      "pareto_frontier": [
+        {
+          "elevator_fraction": 0.85,
+          "elevator_mass_tons": 42075000.00000001,
+          "rocket_mass_tons": 7425000.000000002,
+          "total_cost_usd": 24948250000000.0,
+          "total_years": 81.0,
+          "se_years": 81.0,
+          "rocket_years": 61.0,
+          "n_launches": 59401,
+          "cost_per_ton": 504005.05050505046
+        },
+        {
+          "elevator_fraction": 0.9,
+          "elevator_mass_tons": 44550000.00000001,
+          "rocket_mass_tons": 4950000.0,
+          "total_cost_usd": 20592000000000.0,
+          "total_years": 85.0,
+          "se_years": 85.0,
+          "rocket_years": 41.0,
+          "n_launches": 39600,
+          "cost_per_ton": 415999.99999999994
+        },
+        {
+          "elevator_fraction": 0.95,
+          "elevator_mass_tons": 47025000.00000001,
+          "rocket_mass_tons": 2475000.000000003,
+          "total_cost_usd": 16236250000000.002,
+          "total_years": 90.0,
+          "se_years": 90.0,
+          "rocket_years": 21.0,
+          "n_launches": 19801,
+          "cost_per_ton": 328005.0505050505
+        },
+        {
+          "elevator_fraction": 1.0,
+          "elevator_mass_tons": 49500000.00000001,
+          "rocket_mass_tons": 0.0,
+          "total_cost_usd": 11880000000000.002,
+          "total_years": 95.0,
+          "se_years": 95.0,
+          "rocket_years": 0,
+          "n_launches": 0,
+          "cost_per_ton": 240000.0
+        }
+      ],
+      "sweep_size": 21,
+      "best_cheapest": {
+        "elevator_fraction": 1.0,
+        "elevator_mass_tons": 49500000.00000001,
+        "rocket_mass_tons": 0.0,
+        "total_cost_usd": 11880000000000.002,
+        "total_years": 95.0,
+        "se_years": 95.0,
+        "rocket_years": 0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0
+      },
+      "best_fastest": {
+        "elevator_fraction": 0.8,
+        "elevator_mass_tons": 39600000.00000001,
+        "rocket_mass_tons": 9900000.0,
+        "total_cost_usd": 29304000000000.0,
+        "total_years": 81.0,
+        "se_years": 76.0,
+        "rocket_years": 81.0,
+        "n_launches": 79200,
+        "cost_per_ton": 591999.9999999999
+      }
+    },
+    "moderate": {
+      "pareto_frontier_size": 5,
+      "pareto_frontier": [
+        {
+          "elevator_fraction": 0.8,
+          "elevator_mass_tons": 24000000.0,
+          "rocket_mass_tons": 5999999.999999999,
+          "total_cost_usd": 17760000000000.0,
+          "total_years": 49.0,
+          "se_years": 47.0,
+          "rocket_years": 49.0,
+          "n_launches": 48000,
+          "cost_per_ton": 592000.0
+        },
+        {
+          "elevator_fraction": 0.85,
+          "elevator_mass_tons": 25500000.0,
+          "rocket_mass_tons": 4500000.000000001,
+          "total_cost_usd": 15120250000000.0,
+          "total_years": 50.0,
+          "se_years": 50.0,
+          "rocket_years": 38.0,
+          "n_launches": 36001,
+          "cost_per_ton": 504008.3333333333
+        },
+        {
+          "elevator_fraction": 0.9,
+          "elevator_mass_tons": 27000000.0,
+          "rocket_mass_tons": 2999999.9999999995,
+          "total_cost_usd": 12480000000000.0,
+          "total_years": 53.0,
+          "se_years": 53.0,
+          "rocket_years": 25.0,
+          "n_launches": 24000,
+          "cost_per_ton": 416000.0
+        },
+        {
+          "elevator_fraction": 0.95,
+          "elevator_mass_tons": 28500000.0,
+          "rocket_mass_tons": 1500000.0000000014,
+          "total_cost_usd": 9840250000000.0,
+          "total_years": 56.0,
+          "se_years": 56.0,
+          "rocket_years": 14.0,
+          "n_launches": 12001,
+          "cost_per_ton": 328008.3333333333
+        },
+        {
+          "elevator_fraction": 1.0,
+          "elevator_mass_tons": 30000000.0,
+          "rocket_mass_tons": 0.0,
+          "total_cost_usd": 7200000000000.0,
+          "total_years": 58.0,
+          "se_years": 58.0,
+          "rocket_years": 0,
+          "n_launches": 0,
+          "cost_per_ton": 240000.0
+        }
+      ],
+      "sweep_size": 21,
+      "best_cheapest": {
+        "elevator_fraction": 1.0,
+        "elevator_mass_tons": 30000000.0,
+        "rocket_mass_tons": 0.0,
+        "total_cost_usd": 7200000000000.0,
+        "total_years": 58.0,
+        "se_years": 58.0,
+        "rocket_years": 0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0
+      },
+      "best_fastest": {
+        "elevator_fraction": 0.8,
+        "elevator_mass_tons": 24000000.0,
+        "rocket_mass_tons": 5999999.999999999,
+        "total_cost_usd": 17760000000000.0,
+        "total_years": 49.0,
+        "se_years": 47.0,
+        "rocket_years": 49.0,
+        "n_launches": 48000,
+        "cost_per_ton": 592000.0
+      }
+    },
+    "aggressive": {
+      "pareto_frontier_size": 5,
+      "pareto_frontier": [
+        {
+          "elevator_fraction": 0.8,
+          "elevator_mass_tons": 13200000.0,
+          "rocket_mass_tons": 3299999.999999999,
+          "total_cost_usd": 9768000000000.0,
+          "total_years": 28.0,
+          "se_years": 27.0,
+          "rocket_years": 28.0,
+          "n_launches": 26400,
+          "cost_per_ton": 592000.0000000001
+        },
+        {
+          "elevator_fraction": 0.85,
+          "elevator_mass_tons": 14024999.999999998,
+          "rocket_mass_tons": 2475000.0,
+          "total_cost_usd": 8316000000000.0,
+          "total_years": 29.0,
+          "se_years": 29.0,
+          "rocket_years": 21.0,
+          "n_launches": 19800,
+          "cost_per_ton": 504000.00000000006
+        },
+        {
+          "elevator_fraction": 0.9,
+          "elevator_mass_tons": 14849999.999999998,
+          "rocket_mass_tons": 1649999.9999999995,
+          "total_cost_usd": 6864000000000.0,
+          "total_years": 30.0,
+          "se_years": 30.0,
+          "rocket_years": 15.0,
+          "n_launches": 13200,
+          "cost_per_ton": 416000.00000000006
+        },
+        {
+          "elevator_fraction": 0.95,
+          "elevator_mass_tons": 15674999.999999998,
+          "rocket_mass_tons": 825000.0000000006,
+          "total_cost_usd": 5412250000000.0,
+          "total_years": 32.0,
+          "se_years": 32.0,
+          "rocket_years": 8.0,
+          "n_launches": 6601,
+          "cost_per_ton": 328015.15151515155
+        },
+        {
+          "elevator_fraction": 1.0,
+          "elevator_mass_tons": 16499999.999999998,
+          "rocket_mass_tons": 0.0,
+          "total_cost_usd": 3959999999999.9995,
+          "total_years": 33.0,
+          "se_years": 33.0,
+          "rocket_years": 0,
+          "n_launches": 0,
+          "cost_per_ton": 240000.0
+        }
+      ],
+      "sweep_size": 21,
+      "best_cheapest": {
+        "elevator_fraction": 1.0,
+        "elevator_mass_tons": 16499999.999999998,
+        "rocket_mass_tons": 0.0,
+        "total_cost_usd": 3959999999999.9995,
+        "total_years": 33.0,
+        "se_years": 33.0,
+        "rocket_years": 0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0
+      },
+      "best_fastest": {
+        "elevator_fraction": 0.8,
+        "elevator_mass_tons": 13200000.0,
+        "rocket_mass_tons": 3299999.999999999,
+        "total_cost_usd": 9768000000000.0,
+        "total_years": 28.0,
+        "se_years": 27.0,
+        "rocket_years": 28.0,
+        "n_launches": 26400,
+        "cost_per_ton": 592000.0000000001
+      }
+    }
+  },
+  "time_constrained_optimizations": {
+    "no_isru": {
+      "max_50yr": {
+        "feasible": false,
+        "max_years": 50,
+        "message": "No feasible solution with timeline \u2264 50 years",
+        "best_effort": {
+          "elevator_fraction": 0.8,
+          "elevator_mass_tons": 80000000.0,
+          "rocket_mass_tons": 19999999.999999996,
+          "total_cost_usd": 59200000000000.0,
+          "total_years": 161.0,
+          "se_years": 151.0,
+          "rocket_years": 161.0,
+          "n_launches": 160000,
+          "cost_per_ton": 592000.0
+        }
+      },
+      "max_75yr": {
+        "feasible": false,
+        "max_years": 75,
+        "message": "No feasible solution with timeline \u2264 75 years",
+        "best_effort": {
+          "elevator_fraction": 0.8,
+          "elevator_mass_tons": 80000000.0,
+          "rocket_mass_tons": 19999999.999999996,
+          "total_cost_usd": 59200000000000.0,
+          "total_years": 161.0,
+          "se_years": 151.0,
+          "rocket_years": 161.0,
+          "n_launches": 160000,
+          "cost_per_ton": 592000.0
+        }
+      },
+      "max_100yr": {
+        "feasible": false,
+        "max_years": 100,
+        "message": "No feasible solution with timeline \u2264 100 years",
+        "best_effort": {
+          "elevator_fraction": 0.8,
+          "elevator_mass_tons": 80000000.0,
+          "rocket_mass_tons": 19999999.999999996,
+          "total_cost_usd": 59200000000000.0,
+          "total_years": 161.0,
+          "se_years": 151.0,
+          "rocket_years": 161.0,
+          "n_launches": 160000,
+          "cost_per_ton": 592000.0
+        }
+      },
+      "max_150yr": {
+        "feasible": false,
+        "max_years": 150,
+        "message": "No feasible solution with timeline \u2264 150 years",
+        "best_effort": {
+          "elevator_fraction": 0.8,
+          "elevator_mass_tons": 80000000.0,
+          "rocket_mass_tons": 19999999.999999996,
+          "total_cost_usd": 59200000000000.0,
+          "total_years": 161.0,
+          "se_years": 151.0,
+          "rocket_years": 161.0,
+          "n_launches": 160000,
+          "cost_per_ton": 592000.0
+        }
+      },
+      "max_200yr": {
+        "feasible": true,
+        "max_years": 200,
+        "isru_scenario": "no_isru",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 24000000000000.0,
+        "optimal_years": 189.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 5
+      }
+    },
+    "conservative": {
+      "max_50yr": {
+        "feasible": false,
+        "max_years": 50,
+        "message": "No feasible solution with timeline \u2264 50 years",
+        "best_effort": {
+          "elevator_fraction": 0.8,
+          "elevator_mass_tons": 39600000.00000001,
+          "rocket_mass_tons": 9900000.0,
+          "total_cost_usd": 29304000000000.0,
+          "total_years": 81.0,
+          "se_years": 76.0,
+          "rocket_years": 81.0,
+          "n_launches": 79200,
+          "cost_per_ton": 591999.9999999999
+        }
+      },
+      "max_75yr": {
+        "feasible": false,
+        "max_years": 75,
+        "message": "No feasible solution with timeline \u2264 75 years",
+        "best_effort": {
+          "elevator_fraction": 0.8,
+          "elevator_mass_tons": 39600000.00000001,
+          "rocket_mass_tons": 9900000.0,
+          "total_cost_usd": 29304000000000.0,
+          "total_years": 81.0,
+          "se_years": 76.0,
+          "rocket_years": 81.0,
+          "n_launches": 79200,
+          "cost_per_ton": 591999.9999999999
+        }
+      },
+      "max_100yr": {
+        "feasible": true,
+        "max_years": 100,
+        "isru_scenario": "conservative",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 11880000000000.002,
+        "optimal_years": 95.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 5
+      },
+      "max_150yr": {
+        "feasible": true,
+        "max_years": 150,
+        "isru_scenario": "conservative",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 11880000000000.002,
+        "optimal_years": 95.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 8
+      },
+      "max_200yr": {
+        "feasible": true,
+        "max_years": 200,
+        "isru_scenario": "conservative",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 11880000000000.002,
+        "optimal_years": 95.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 11
+      }
+    },
+    "moderate": {
+      "max_50yr": {
+        "feasible": true,
+        "max_years": 50,
+        "isru_scenario": "moderate",
+        "optimal_elevator_fraction": 0.85,
+        "optimal_cost_usd": 15120250000000.0,
+        "optimal_years": 50.0,
+        "n_launches": 36001,
+        "cost_per_ton": 504008.3333333333,
+        "all_feasible_count": 2
+      },
+      "max_75yr": {
+        "feasible": true,
+        "max_years": 75,
+        "isru_scenario": "moderate",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 7200000000000.0,
+        "optimal_years": 58.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 7
+      },
+      "max_100yr": {
+        "feasible": true,
+        "max_years": 100,
+        "isru_scenario": "moderate",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 7200000000000.0,
+        "optimal_years": 58.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 9
+      },
+      "max_150yr": {
+        "feasible": true,
+        "max_years": 150,
+        "isru_scenario": "moderate",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 7200000000000.0,
+        "optimal_years": 58.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 13
+      },
+      "max_200yr": {
+        "feasible": true,
+        "max_years": 200,
+        "isru_scenario": "moderate",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 7200000000000.0,
+        "optimal_years": 58.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 17
+      }
+    },
+    "aggressive": {
+      "max_50yr": {
+        "feasible": true,
+        "max_years": 50,
+        "isru_scenario": "aggressive",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 3959999999999.9995,
+        "optimal_years": 33.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 8
+      },
+      "max_75yr": {
+        "feasible": true,
+        "max_years": 75,
+        "isru_scenario": "aggressive",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 3959999999999.9995,
+        "optimal_years": 33.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 12
+      },
+      "max_100yr": {
+        "feasible": true,
+        "max_years": 100,
+        "isru_scenario": "aggressive",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 3959999999999.9995,
+        "optimal_years": 33.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 16
+      },
+      "max_150yr": {
+        "feasible": true,
+        "max_years": 150,
+        "isru_scenario": "aggressive",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 3959999999999.9995,
+        "optimal_years": 33.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 21
+      },
+      "max_200yr": {
+        "feasible": true,
+        "max_years": 200,
+        "isru_scenario": "aggressive",
+        "optimal_elevator_fraction": 1.0,
+        "optimal_cost_usd": 3959999999999.9995,
+        "optimal_years": 33.0,
+        "n_launches": 0,
+        "cost_per_ton": 240000.0,
+        "all_feasible_count": 21
+      }
+    }
+  },
+  "cost_refinement": {
+    "elevator_lift_cost_per_ton": {
+      "unit": "USD/t",
+      "low_estimate": 100000,
+      "base_estimate": 200000,
+      "high_estimate": 500000,
+      "basis": "ISEC estimates $100-500/kg for mature space elevator; $200K/t is moderate 2050 estimate",
+      "source": "ISEC Space Elevator Concept of Operations, Edwards (2003), Swan et al. (2018)"
+    },
+    "rocket_launch_cost": {
+      "unit": "USD/launch",
+      "low_estimate": 100000000,
+      "base_estimate": 250000000,
+      "high_estimate": 500000000,
+      "basis": "Current FH ~$150M; 2050 advanced FH could be $100-500M depending on reusability maturity",
+      "source": "SpaceX Falcon Heavy User Guide, NASA Launch Services Program"
+    },
+    "rocket_payload_moon": {
+      "unit": "t",
+      "low_estimate": 100,
+      "base_estimate": 125,
+      "high_estimate": 150,
+      "basis": "Problem states 100-150t to Moon using advanced Falcon Heavy by 2050",
+      "source": "MCM 2026 Problem B statement"
+    },
+    "galactic_harbour_annual_capacity": {
+      "unit": "t/yr",
+      "low_estimate": 89500,
+      "base_estimate": 179000,
+      "high_estimate": 268500,
+      "basis": "Problem states 179,000 t/yr; \u00b150% sensitivity covers uncertainty range",
+      "source": "MCM 2026 Problem B statement; Round 2 sensitivity"
+    },
+    "max_launches_per_site_per_year": {
+      "unit": "launches/yr",
+      "low_estimate": 25,
+      "base_estimate": 100,
+      "high_estimate": 200,
+      "basis": "Current max ~50/yr (Cape Canaveral); 2050 automation could reach 100-200",
+      "source": "FAA Commercial Space Transportation Annual Report; expert estimate"
+    }
+  },
+  "output_dir": "D:\\\u684c\u9762\\project\\claude-code-source-code\\examples\\shumo_agent\\competition\\\u7f8e\u8d5b20206\\scripts\\mcm2026b_longrun\\../../outputs/mcm2026b_longrun"
+}

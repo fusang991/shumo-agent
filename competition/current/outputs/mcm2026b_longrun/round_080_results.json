@@ -1,0 +1,26 @@
+{
+  "round": 80,
+  "focus": "manufacturing_constraints",
+  "finding": "Rocket manufacturing is feasible but requires ~2\u00d7 current global launch capacity. Key constraints (pad turnaround, workforce, materials) are manageable over 604 years. SE manufacturing is concentrated in first ~10 years of campaign.",
+  "rocket_constraints": {
+    "total_launches": 220751,
+    "campaign_years": 604,
+    "avg_launches_per_year": 367,
+    "per_site_per_year": 36.7,
+    "vs_current_global_rate_x": 1.9,
+    "annual_dry_mass_t": 18335,
+    "annual_propellant_t": 502740,
+    "workforce_needed": 73339,
+    "pad_turnaround_14d_feasible": false,
+    "pad_turnaround_7d_feasible": true
+  },
+  "se_constraints": {
+    "construction_mass_Mt": 5.0,
+    "annual_construction_rate_tpy": 86207,
+    "construction_focused_in_early_years": true,
+    "recurring_manufacturing": false
+  },
+  "conclusion": "Manufacturing constraints do not invalidate either scenario. Rocket scenario requires ~2\u00d7 current global launch capacity, feasible over 604 years. SE scenario requires concentrated manufacturing in first decade, then zero recurring hardware. The manufacturing argument does NOT change the strategic ranking.",
+  "checks_passed": 6,
+  "checks_total": 6
+}
