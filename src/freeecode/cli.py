@@ -37,12 +37,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("prefill", nargs=argparse.REMAINDER, help="可选的交互式提示词预填内容。")
     args, passthrough = parser.parse_known_args(argv)
 
-    config_path = Path(args.config).expanduser().resolve()
-    config = load_config(config_path)
+    config_path = _resolve_config_path(Path(args.config).expanduser())
+    try:
+        config = load_config(config_path)
+    except (FileNotFoundError, ValueError) as error:
+        print(f"[freeecode] {error}", file=sys.stderr)
+        return 2
     if args.api_provider:
         config["provider"] = args.api_provider
     config_dir = config_path.parent
     cwd = _resolve_path(args.cwd or config.get("cwd") or ".", config_dir)
+    if not cwd.exists():
+        print(f"[freeecode] 工作目录不存在：{cwd}", file=sys.stderr)
+        return 2
     engine = Path(config.get("engine_path") or ENGINE).expanduser()
     if not engine.is_absolute():
         engine = (config_dir / engine).resolve()
@@ -140,12 +147,40 @@ def main(argv: list[str] | None = None) -> int:
 def load_config(path: Path) -> dict[str, Any]:
     model_config = _load_model_config(path)
     if not path.exists():
-        return model_config
+        raise FileNotFoundError(
+            f"Freeecode runtime 配置不存在：{path}\n"
+            "默认配置路径是：config/user/runtime.yaml\n"
+            "历史 runtime 配置已迁移到：system/runtime/"
+        )
     data = _parse_simple_yaml(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError(f"Config must be a YAML mapping: {path}")
     config = _flatten_config(data)
     return {**model_config, **config}
+
+
+def _resolve_config_path(path: Path) -> Path:
+    resolved = path.resolve()
+    if resolved.exists():
+        return resolved
+
+    legacy = _resolve_legacy_config_path(resolved)
+    if legacy is not None:
+        print(f"[freeecode] 兼容旧配置路径：{resolved} -> {legacy}", file=sys.stderr)
+        return legacy
+
+    return resolved
+
+
+def _resolve_legacy_config_path(path: Path) -> Path | None:
+    legacy_root = REPO_ROOT / "config" / "runtime"
+    try:
+        relative = path.relative_to(legacy_root.resolve())
+    except ValueError:
+        return None
+
+    candidate = REPO_ROOT / "system" / "runtime" / relative
+    return candidate.resolve() if candidate.exists() else None
 
 
 def _load_model_config(config_path: Path | None = None) -> dict[str, Any]:
