@@ -5,3 +5,16 @@ claude-code.local.json
 __pycache__/
 .venv/
 *.egg-info/
+
+# Batch/runtime logs
+**/batch_logs/
+
+# LaTeX build intermediates
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv

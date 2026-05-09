@@ -1,0 +1,16 @@
+{
+  "managed_by": "freeecode",
+  "source": "system/skills/shumo/judge-review",
+  "source_root": "system/skills/shumo",
+  "signature": {
+    "agents/openai.yaml": {
+      "mtime_ns": 1778339523000520400,
+      "size": 215
+    },
+    "SKILL.md": {
+      "mtime_ns": 1778339522999150000,
+      "size": 1803
+    }
+  },
+  "updated_at": "2026-05-09T15:17:49.930437+00:00"
+}

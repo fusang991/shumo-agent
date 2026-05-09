@@ -1,0 +1,12 @@
+{
+  "managed_by": "freeecode",
+  "source": "system/skills/shumo/shumo",
+  "source_root": "system/skills/shumo",
+  "signature": {
+    "SKILL.md": {
+      "mtime_ns": 1778341137423674200,
+      "size": 5123
+    }
+  },
+  "updated_at": "2026-05-09T15:39:48.889406+00:00"
+}

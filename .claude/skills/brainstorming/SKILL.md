@@ -13,6 +13,20 @@ Start by understanding the current project context, then ask questions one at a 
 Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies to EVERY project regardless of perceived simplicity.
 </HARD-GATE>
 
+## Freeecode Long-Run Automation Exception
+
+When this skill is invoked inside a Freeecode non-interactive long-cycle prompt that explicitly authorizes autonomous execution for a fixed number of rounds, treat that launch prompt as the user's approval for the full cycle.
+
+In that mode:
+
+- Do not ask the user clarifying questions or ask whether to continue.
+- Do not stop after presenting options or a design.
+- Run the brainstorming as an internal structured comparison at the start of the round.
+- Record the compared options, adopted option, rejected options, rejection reasons, risks, and validation gates in the round summary.
+- Immediately continue into planning, implementation, verification, and summary for that same round.
+
+This exception only applies when the prompt explicitly says to run an autonomous Freeecode cycle or long-cycle experiment. In ordinary interactive work, follow the hard gate above.
+
 ## Anti-Pattern: "This Is Too Simple To Need A Design"
 
 Every project goes through this process. A todo list, a single-function utility, a config change — all of them. "Simple" projects are where unexamined assumptions cause the most wasted work. The design can be short (a few sentences for truly simple projects), but you MUST present it and get approval.

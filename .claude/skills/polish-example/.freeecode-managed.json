@@ -1,0 +1,16 @@
+{
+  "managed_by": "freeecode",
+  "source": "system/skills/shumo/polish-example",
+  "source_root": "system/skills/shumo",
+  "signature": {
+    "agents/openai.yaml": {
+      "mtime_ns": 1778339523013413400,
+      "size": 235
+    },
+    "SKILL.md": {
+      "mtime_ns": 1778339523012411300,
+      "size": 2873
+    }
+  },
+  "updated_at": "2026-05-09T15:17:49.950853+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "managed_by": "freeecode",
+  "source": "system/skills/shumo/paper-polish",
+  "source_root": "system/skills/shumo",
+  "signature": {
+    "agents/openai.yaml": {
+      "mtime_ns": 1778339523006540600,
+      "size": 221
+    },
+    "SKILL.md": {
+      "mtime_ns": 1778341137423674200,
+      "size": 2834
+    }
+  },
+  "updated_at": "2026-05-09T15:39:48.881484+00:00"
+}

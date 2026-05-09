@@ -1,24 +1,24 @@
 {
   "managed_by": "freeecode",
-  "source": "skills/using-superpowers",
-  "source_root": "skills",
+  "source": "system/skills/shumo/using-superpowers",
+  "source_root": "system/skills/shumo",
   "signature": {
     "references/codex-tools.md": {
-      "mtime_ns": 1777465414628665500,
-      "size": 4070
+      "mtime_ns": 1778339523027402800,
+      "size": 4071
     },
     "references/copilot-tools.md": {
-      "mtime_ns": 1777465414629184300,
-      "size": 2193
+      "mtime_ns": 1778339523029403000,
+      "size": 2194
     },
     "references/gemini-tools.md": {
-      "mtime_ns": 1777465414629184300,
-      "size": 1494
+      "mtime_ns": 1778339523032403700,
+      "size": 1495
     },
     "SKILL.md": {
-      "mtime_ns": 1777465414628145600,
-      "size": 5421
+      "mtime_ns": 1778339523024409200,
+      "size": 5422
     }
   },
-  "updated_at": "2026-04-29T12:39:38.079595+00:00"
+  "updated_at": "2026-05-09T15:17:49.973170+00:00"
 }

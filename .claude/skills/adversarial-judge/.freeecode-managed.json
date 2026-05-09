@@ -1,0 +1,12 @@
+{
+  "managed_by": "freeecode",
+  "source": "system/skills/shumo/adversarial-judge",
+  "source_root": "system/skills/shumo",
+  "signature": {
+    "SKILL.md": {
+      "mtime_ns": 1778339522977337900,
+      "size": 1727
+    }
+  },
+  "updated_at": "2026-05-09T15:17:49.878959+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "managed_by": "freeecode",
+  "source": "system/skills/contest-color-figures",
+  "source_root": "system/skills",
+  "signature": {
+    "SKILL.md": {
+      "mtime_ns": 1778342188281940400,
+      "size": 4768
+    }
+  },
+  "updated_at": "2026-05-09T15:59:04.170442+00:00"
+}

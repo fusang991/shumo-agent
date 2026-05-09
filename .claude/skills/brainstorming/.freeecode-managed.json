@@ -1,40 +1,40 @@
 {
   "managed_by": "freeecode",
-  "source": "skills/brainstorming",
-  "source_root": "skills",
+  "source": "system/skills/shumo/brainstorming",
+  "source_root": "system/skills/shumo",
   "signature": {
     "scripts/frame-template.html": {
-      "mtime_ns": 1777465414613640300,
+      "mtime_ns": 1778339522982355000,
       "size": 7917
     },
     "scripts/helper.js": {
-      "mtime_ns": 1777465414615012200,
-      "size": 2707
+      "mtime_ns": 1778339522985468400,
+      "size": 2708
     },
     "scripts/server.cjs": {
       "mtime_ns": 1777465414615012200,
       "size": 11572
     },
     "scripts/start-server.sh": {
-      "mtime_ns": 1777465414615012200,
-      "size": 4606
+      "mtime_ns": 1778339522987475300,
+      "size": 4607
     },
     "scripts/stop-server.sh": {
-      "mtime_ns": 1777465414616012300,
-      "size": 1314
+      "mtime_ns": 1778339522989471600,
+      "size": 1315
     },
     "SKILL.md": {
-      "mtime_ns": 1777465414613640300,
-      "size": 10634
+      "mtime_ns": 1778339522980336900,
+      "size": 11550
     },
     "spec-document-reviewer-prompt.md": {
-      "mtime_ns": 1777465414616012300,
-      "size": 1748
+      "mtime_ns": 1778339522992466600,
+      "size": 1749
     },
     "visual-companion.md": {
-      "mtime_ns": 1777465414616012300,
-      "size": 12047
+      "mtime_ns": 1778339522994469500,
+      "size": 12048
     }
   },
-  "updated_at": "2026-04-29T12:39:38.045430+00:00"
+  "updated_at": "2026-05-09T15:17:49.899626+00:00"
 }
