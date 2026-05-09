@@ -16,6 +16,7 @@ from .skills import sync_project_skills
 SRC_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_FILE = REPO_ROOT / "config" / "runtime" / "freeecode.config.yaml"
+DEFAULT_MODEL_FILE = REPO_ROOT / "model.yaml"
 DEFAULT_INITIAL_PROMPT = (
     "请按当前项目的 CLAUDE.md、可用 skills 和项目结构启动工作流。"
     "连续执行 {cycle_rounds} 轮闭环：理解输入与问题 -> 生成或更新计划 -> 执行必要工作 "
@@ -25,15 +26,15 @@ DEFAULT_INITIAL_PROMPT = (
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Open a Freeecode-configured Claude CLI session.")
-    parser.add_argument("--config", default=str(DEFAULT_CONFIG_FILE), help="Path to freeecode.config.yaml.")
-    parser.add_argument("--cwd", help="Project directory for the Claude CLI session.")
-    parser.add_argument("--dry-run", action="store_true", help="Print the command without starting Claude CLI.")
-    parser.add_argument("--api-provider", choices=sorted(API_PROVIDERS), help="API provider preset to use.")
-    parser.add_argument("--skip-auth-check", action="store_true", help="Skip the local API key environment check.")
-    parser.add_argument("--show-system-prompt", action="store_true", help="Print the injected Freeecode system prompt.")
-    parser.add_argument("--print", dest="print_prompt", help="Run one non-interactive prompt and exit.")
-    parser.add_argument("prefill", nargs=argparse.REMAINDER, help="Optional interactive prompt prefill.")
+    parser = argparse.ArgumentParser(description="打开一个由 Freeecode 配置好的 Claude CLI 会话。")
+    parser.add_argument("--config", default=str(DEFAULT_CONFIG_FILE), help="Freeecode runtime 配置文件路径。")
+    parser.add_argument("--cwd", help="Claude CLI 会话的项目工作目录。")
+    parser.add_argument("--dry-run", action="store_true", help="只打印启动命令，不启动 Claude CLI。")
+    parser.add_argument("--api-provider", choices=sorted(API_PROVIDERS), help="临时覆盖模型服务提供商。")
+    parser.add_argument("--skip-auth-check", action="store_true", help="跳过本地接口密钥环境变量检查。")
+    parser.add_argument("--show-system-prompt", action="store_true", help="打印 Freeecode 注入的系统提示词。")
+    parser.add_argument("--print", dest="print_prompt", help="运行一次非交互提示词后退出。")
+    parser.add_argument("prefill", nargs=argparse.REMAINDER, help="可选的交互式提示词预填内容。")
     args, passthrough = parser.parse_known_args(argv)
 
     config_path = Path(args.config).expanduser().resolve()
@@ -114,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
             return first_status
         if _bool(config.get("show_io"), True):
             print(
-                f"\n[freeecode] Resuming Claude Code session for human interaction: {session_id}\n",
+                f"\n[freeecode] 恢复 Claude Code 会话供人工继续交互：{session_id}\n",
                 flush=True,
             )
         return subprocess.call(resume_command, cwd=str(cwd), env=launch_env)
@@ -137,11 +138,22 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def load_config(path: Path) -> dict[str, Any]:
+    model_config = _load_model_config()
     if not path.exists():
-        return {}
+        return model_config
     data = _parse_simple_yaml(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError(f"Config must be a YAML mapping: {path}")
+    config = _flatten_config(data)
+    return {**model_config, **config}
+
+
+def _load_model_config() -> dict[str, Any]:
+    if not DEFAULT_MODEL_FILE.exists():
+        return {}
+    data = _parse_simple_yaml(DEFAULT_MODEL_FILE.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Model config must be a YAML mapping: {DEFAULT_MODEL_FILE}")
     return _flatten_config(data)
 
 
@@ -256,12 +268,12 @@ def _api_key_error(config: dict[str, Any], api_config: dict[str, str]) -> str | 
     provider = str(config.get("provider") or config.get("api_provider") or "dashscope")
     return (
         "\n"
-        "[freeecode] Missing API key\n"
-        f"[freeecode] provider: {provider}\n"
-        f"[freeecode] model: {api_config['model']}\n"
-        f"[freeecode] base_url: {api_config['base_url']}\n"
-        f"[freeecode] expected env var: {key_env}\n\n"
-        "Set it as a PowerShell, user, or system environment variable, then run again:\n"
+        "[freeecode] 缺少接口密钥\n"
+        f"[freeecode] 服务商：{provider}\n"
+        f"[freeecode] 模型：{api_config['model']}\n"
+        f"[freeecode] 基础地址：{api_config['base_url']}\n"
+        f"[freeecode] 需要的环境变量：{key_env}\n\n"
+        "请把它设置为 PowerShell、用户级或系统级环境变量，然后重新运行：\n"
         f"$env:{key_env}=\"your-key\"\n"
         "uv run freeecode --config .\\config\\runtime\\freeecode.config.yaml\n"
     )
@@ -338,31 +350,31 @@ def _print_cycle_input(
 ) -> None:
     print(
         "\n"
-        "[freeecode] Auto cycle input\n"
-        f"[freeecode] session_id: {session_id}\n"
-        f"[freeecode] cycle_rounds: {cycle_rounds}\n"
-        f"[freeecode] api_key_env: {api_config['api_key_env']}\n"
-        f"[freeecode] model: {api_config['model']}\n"
-        f"[freeecode] base_url: {api_config['base_url']}\n"
-        "[freeecode] >>> BEGIN LLM INPUT\n"
+        "[freeecode] 自动闭环输入\n"
+        f"[freeecode] 会话 ID：{session_id}\n"
+        f"[freeecode] 闭环轮数：{cycle_rounds}\n"
+        f"[freeecode] 接口密钥环境变量：{api_config['api_key_env']}\n"
+        f"[freeecode] 模型：{api_config['model']}\n"
+        f"[freeecode] 基础地址：{api_config['base_url']}\n"
+        "[freeecode] >>> 模型输入开始\n"
         f"{prompt}\n"
-        "[freeecode] <<< END LLM INPUT\n"
-        "[freeecode] Claude Code output and tool execution will stream below.\n",
+        "[freeecode] <<< 模型输入结束\n"
+        "[freeecode] Claude Code 输出和工具执行日志会从下面开始流式打印。\n",
         flush=True,
     )
 
 
 def _print_cycle_result(status: int, interactive_after_cycle: bool) -> None:
     next_step = (
-        "will resume for human interaction"
+        "将恢复为人工交互"
         if status == 0 and interactive_after_cycle
-        else "will exit"
+        else "将退出"
     )
     print(
         "\n"
-        "[freeecode] Auto cycle finished\n"
-        f"[freeecode] exit_code: {status}\n"
-        f"[freeecode] next: {next_step}\n",
+        "[freeecode] 自动闭环结束\n"
+        f"[freeecode] 退出码：{status}\n"
+        f"[freeecode] 下一步：{next_step}\n",
         flush=True,
     )
 

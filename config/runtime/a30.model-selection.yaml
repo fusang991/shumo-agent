@@ -2,13 +2,6 @@
 # 从仓库根目录运行：
 # uv run freeecode --config .\config\runtime\a30.model-selection.yaml
 
-api:
-  provider: deepseek
-  api_key_env: deepseek_api
-  base_url: https://api.deepseek.com/anthropic
-  model: deepseek-v4-flash
-  small_fast_model: deepseek-v4-flash
-
 engine:
   engine_path: ../../src/engine
   bare: false

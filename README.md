@@ -38,7 +38,7 @@ uv sync --extra convert
 ## 亮点
 
 - 从题目到论文的全栈数模 Agent：题面转换、数据读取、模型设计、求解脚本、验证器、图表、LaTeX 论文和提交材料都放在同一套工作流中。
-- 模型接口可自由接入：接口密钥、基础地址、模型名、小模型名都在 `config/runtime/*.yaml` 中配置，不需要改源码。
+- 模型接口可自由接入：接口密钥环境变量、基础地址、模型名、小模型名统一放在根目录 `model.yaml`，不需要改源码。
 - 完整闭环：每段内部跑 10 个会话；默认批处理为 10 段，共 100 个会话。每段都能继续读取历史产物，避免从头重复。
 - 强验证机制：通过 `MODEL_SELECTION.md`、`PAPER_STORYLINE.md`、`scoreboard.json`、阶段裁判报告和独立验证脚本，把“做了什么”和“为什么可信”留下证据。
 - 引擎边界清晰：`src/engine/` 尽量保持 Claude Code 原样，数模逻辑、提示词、技能和批处理都在外层组织。
@@ -53,14 +53,23 @@ uv sync --extra convert
 $env:deepseek_api="你的 key"
 ```
 
-如果换成其他服务，主要改：
+如果换成其他服务，只需要改根目录 `model.yaml`：
 
-- `config/runtime/*.yaml` 里的 `api.base_url`
-- `config/runtime/*.yaml` 里的 `api.model`
-- `config/runtime/*.yaml` 里的 `api.small_fast_model`
-- `config/runtime/*.yaml` 里的 `api.api_key_env`
+```yaml
+provider: deepseek
 
-`config/api/` 下放了可参考的模型接口模板。
+# 二选一：
+# 推荐：真实 key 放环境变量，这里只写环境变量名。
+api_key_env: deepseek_api
+# 或者临时明文写入，但不要提交真实 key。
+# api_key: "sk-..."
+
+base_url: https://api.deepseek.com/anthropic
+model: deepseek-v4-flash
+small_fast_model: deepseek-v4-flash
+```
+
+真实 key 推荐放到环境变量里，不建议写进仓库。
 
 ### 2. 放入赛题材料
 
@@ -89,7 +98,8 @@ uv run freeecode-markitdown .\competition\current\2026_MCM_Problem_B.pdf --outpu
 通常只需要改这几类文件：
 
 - `competition/current/`：放入新题题面、附件和当前产物。
-- `config/runtime/*.yaml`：配置模型接口、模型、工作目录、技能目录、每个会话的轮数、初始提示词。
+- `model.yaml`：配置模型接口、模型名和接口密钥环境变量。
+- `config/runtime/*.yaml`：配置工作目录、技能目录、每个会话的轮数、初始提示词。
 - `config/prompts/shumo/phase2/*.txt`：写本题的长周期提示词，规定读题、建模、验证、论文和输出目录。
 - `config/batch/*.json`：配置批处理文件名、日志目录、总段数、每段会话数，以及每段调用哪些运行配置。
 - `config/skills/shumo/`：放数模专用技能，例如问题框定、目标函数、裁判审稿、论文润色。
@@ -147,7 +157,6 @@ src/
   shumo_agent/     数模 Agent 后端、求解器、验证器、论文工具
 
 config/
-  api/             模型接口服务模板
   batch/           统一批处理脚本和不同赛题的批处理配置
   prompts/         长周期提示词、论文优化提示词
   runtime/         可直接运行的 Freeecode YAML 配置
@@ -161,6 +170,8 @@ competition/
 
 examples/
   shumo_agent/     历史数模案例、旧赛题产物和回归测试材料
+
+model.yaml          全局模型接口配置
 ```
 
 ## Python 接口

@@ -2,13 +2,6 @@
 # 一个完整 10 会话分段由统一批处理脚本编排：
 # powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\d.longrun.json
 
-api:
-  provider: deepseek
-  api_key_env: deepseek_api
-  base_url: https://api.deepseek.com/anthropic
-  model: deepseek-v4-flash
-  small_fast_model: deepseek-v4-flash
-
 engine:
   engine_path: ../../src/engine
   bare: false

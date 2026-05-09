@@ -1,5 +1,0 @@
-provider: dashscope
-api_key_env: DASHSCOPE_API_KEY
-base_url: https://dashscope.aliyuncs.com/apps/anthropic
-model: qwen3.6-max-preview
-small_fast_model: qwen3.6-max-preview
