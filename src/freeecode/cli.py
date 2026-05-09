@@ -15,8 +15,8 @@ from .skills import sync_project_skills
 
 SRC_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG_FILE = REPO_ROOT / "config" / "runtime" / "freeecode.config.yaml"
-DEFAULT_MODEL_FILE = REPO_ROOT / "model.yaml"
+DEFAULT_CONFIG_FILE = REPO_ROOT / "config" / "user" / "runtime.yaml"
+DEFAULT_MODEL_FILE = REPO_ROOT / "config" / "user" / "model.yaml"
 DEFAULT_INITIAL_PROMPT = (
     "请按当前项目的 CLAUDE.md、可用 skills 和项目结构启动工作流。"
     "连续执行 {cycle_rounds} 轮闭环：理解输入与问题 -> 生成或更新计划 -> 执行必要工作 "
@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def load_config(path: Path) -> dict[str, Any]:
-    model_config = _load_model_config()
+    model_config = _load_model_config(path)
     if not path.exists():
         return model_config
     data = _parse_simple_yaml(path.read_text(encoding="utf-8"))
@@ -148,12 +148,18 @@ def load_config(path: Path) -> dict[str, Any]:
     return {**model_config, **config}
 
 
-def _load_model_config() -> dict[str, Any]:
-    if not DEFAULT_MODEL_FILE.exists():
+def _load_model_config(config_path: Path | None = None) -> dict[str, Any]:
+    candidates: list[Path] = []
+    if config_path is not None:
+        candidates.append(config_path.parent / "model.yaml")
+    candidates.extend([DEFAULT_MODEL_FILE, REPO_ROOT / "model.yaml"])
+
+    model_file = next((candidate for candidate in candidates if candidate.exists()), None)
+    if model_file is None:
         return {}
-    data = _parse_simple_yaml(DEFAULT_MODEL_FILE.read_text(encoding="utf-8"))
+    data = _parse_simple_yaml(model_file.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
-        raise ValueError(f"Model config must be a YAML mapping: {DEFAULT_MODEL_FILE}")
+        raise ValueError(f"Model config must be a YAML mapping: {model_file}")
     return _flatten_config(data)
 
 
@@ -275,7 +281,7 @@ def _api_key_error(config: dict[str, Any], api_config: dict[str, str]) -> str | 
         f"[freeecode] 需要的环境变量：{key_env}\n\n"
         "请把它设置为 PowerShell、用户级或系统级环境变量，然后重新运行：\n"
         f"$env:{key_env}=\"your-key\"\n"
-        "uv run freeecode --config .\\config\\runtime\\freeecode.config.yaml\n"
+        "uv run freeecode --config .\\config\\user\\runtime.yaml\n"
     )
 
 

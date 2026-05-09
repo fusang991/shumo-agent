@@ -1,0 +1,33 @@
+# 用户默认长周期配置。初始内容与 config/example/runtime.yaml 一致。
+# 从仓库根目录运行：
+# uv run freeecode --config .\config\user\runtime.yaml
+#
+# 如需运行完整 10 段 / 100 会话批处理：
+# powershell -ExecutionPolicy Bypass -File .\system\batch\run-freeecode-batch.ps1
+
+engine:
+  engine_path: ../../src/engine
+  bare: false
+  no_chrome: true
+  disable_proxy_env: true
+
+runtime:
+  cwd: ../..
+  skills: system/skills/shumo
+  allow_unmanaged_skill_overwrite: true
+  permission_mode: bypassPermissions
+  dangerously_skip_permissions: true
+  auto_start: true
+  show_io: true
+  cycle_rounds: 10
+  interactive_after_cycle: false
+  initial_prompt_file: prompt.txt
+
+env:
+  API_TIMEOUT_MS: 1200000
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: 1
+  CLAUDE_CODE_DISABLE_TERMINAL_TITLE: 1
+  CLAUDE_CODE_DISABLE_MOUSE: 1
+  DISABLE_AUTOUPDATER: 1
+  DISABLE_INSTALLATION_CHECKS: 1
+  DISABLE_TELEMETRY: 1

@@ -1,0 +1,13 @@
+{
+  "name": "mcm2026b_longrun",
+  "label": "freeecode-mcm2026b-batch",
+  "segments": 10,
+  "sessions_per_segment": 10,
+  "log_dir": "competition/current/outputs/mcm2026b_longrun/batch_logs",
+  "steps": [
+    {
+      "name": "sessions_01_10",
+      "config": "../runtime/mcm2026b.longrun.yaml"
+    }
+  ]
+}

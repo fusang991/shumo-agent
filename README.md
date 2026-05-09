@@ -38,7 +38,7 @@ uv sync --extra convert
 ## 亮点
 
 - 从题目到论文的全栈数模 Agent：题面转换、数据读取、模型设计、求解脚本、验证器、图表、LaTeX 论文和提交材料都放在同一套工作流中。
-- 模型接口可自由接入：接口密钥环境变量、基础地址、模型名、小模型名统一放在根目录 `model.yaml`，不需要改源码。
+- 模型接口可自由接入：接口密钥环境变量、基础地址、模型名、小模型名统一放在 `config/user/model.yaml`，不需要改源码。
 - 完整闭环：每段内部跑 10 个会话；默认批处理为 10 段，共 100 个会话。每段都能继续读取历史产物，避免从头重复。
 - 强验证机制：通过 `MODEL_SELECTION.md`、`PAPER_STORYLINE.md`、`scoreboard.json`、阶段裁判报告和独立验证脚本，把“做了什么”和“为什么可信”留下证据。
 - 图表友好：数模论文默认鼓励使用信息密度高、可复现、彩色但克制的图表，让关键模型结论能被评委快速读出来。
@@ -54,7 +54,7 @@ uv sync --extra convert
 $env:deepseek_api="你的 key"
 ```
 
-如果换成其他服务，只需要改根目录 `model.yaml`：
+如果换成其他服务，只需要改 `config/user/model.yaml`：
 
 ```yaml
 provider: deepseek
@@ -96,24 +96,23 @@ uv run freeecode-markitdown .\competition\current\2026_MCM_Problem_B.pdf --outpu
 
 ### 3. 配置一道新题
 
-通常只需要改这几类文件：
+先把新题题面、附件和当前产物放入 `competition/current/`。随后通常只需要改 `config/user/` 下的四个文件：
+- `config/user/model.yaml`：配置模型接口、模型名和接口密钥环境变量。
+- `config/user/runtime.yaml`：配置工作目录、技能目录、每个会话的轮数、初始提示词。
+- `config/user/prompt.txt`：写本题的长周期提示词，规定读题、建模、验证、论文和输出目录。
+- `config/user/batch.json`：配置批处理名称、日志目录、总段数、每段会话数，以及每段调用哪个 runtime。
 
-- `competition/current/`：放入新题题面、附件和当前产物。
-- `model.yaml`：配置模型接口、模型名和接口密钥环境变量。
-- `config/runtime/*.yaml`：配置工作目录、技能目录、每个会话的轮数、初始提示词。
-- `config/prompts/shumo/phase2/*.txt`：写本题的长周期提示词，规定读题、建模、验证、论文和输出目录。
-- `config/batch/*.json`：配置批处理文件名、日志目录、总段数、每段会话数，以及每段调用哪些运行配置。
-- `config/skills/shumo/`：放数模专用技能，例如问题框定、目标函数、裁判审稿、论文润色。
-- `config/templates/shumo/`：放论文模板、格式规范和提交模板。
+`config/example/` 是一套示例配置，初始内容与 `config/user/` 一致。用户可以直接运行默认配置，也可以把 `example` 里的文件作为恢复参考。
 
-图表风格这类“比赛表达偏好”建议放在 `config/skills/shumo/`，尤其是 `shumo` 和 `paper-polish` 两个 skill 中。系统提示词只保留全局边界和长期稳定规则；彩色图、caption 写法、图表审稿标准更适合由 skill 控制，后续也方便按不同比赛或题型调整。
+图表风格这类“比赛表达偏好”建议放在 `system/skills/shumo/`，尤其是 `shumo` 和 `paper-polish` 两个 skill 中。系统提示词只保留全局边界和长期稳定规则；彩色图、caption 写法、图表审稿标准更适合由 skill 控制，后续也方便按不同比赛或题型调整。
 
-默认当前题的配置是：
+默认读取的用户配置是：
 
 ```text
-config/runtime/mcm2026b.longrun.yaml
-config/prompts/shumo/phase2/mcm2026b_longrun.txt
-config/batch/mcm2026b.longrun.json
+config/user/model.yaml
+config/user/runtime.yaml
+config/user/prompt.txt
+config/user/batch.json
 ```
 
 ### 4. 先试运行
@@ -121,19 +120,19 @@ config/batch/mcm2026b.longrun.json
 试运行只打印将要启动的 Claude Code 命令，不调用模型：
 
 ```powershell
-uv run freeecode --config .\config\runtime\mcm2026b.longrun.yaml --dry-run
+uv run freeecode --dry-run
 ```
 
 批处理试运行：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -Segments 1 -DryRun
+powershell -ExecutionPolicy Bypass -File .\system\batch\run-freeecode-batch.ps1 -Segments 1 -DryRun
 ```
 
 ### 5. 跑一个 10 会话分段
 
 ```powershell
-uv run freeecode --config .\config\runtime\mcm2026b.longrun.yaml
+uv run freeecode
 ```
 
 ### 6. 跑完整 10 段
@@ -141,14 +140,13 @@ uv run freeecode --config .\config\runtime\mcm2026b.longrun.yaml
 默认一键命令：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1
+powershell -ExecutionPolicy Bypass -File .\system\batch\run-freeecode-batch.ps1
 ```
 
-换题时只换批处理配置文件：
+如果要运行示例配置：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\c100.longrun.json
-powershell -ExecutionPolicy Bypass -File .\config\batch\run-freeecode-batch.ps1 -ConfigFile .\config\batch\d.longrun.json
+powershell -ExecutionPolicy Bypass -File .\system\batch\run-freeecode-batch.ps1 -ConfigFile .\config\example\batch.json
 ```
 
 ## 目录说明
@@ -160,11 +158,15 @@ src/
   shumo_agent/     数模 Agent 后端、求解器、验证器、论文工具
 
 config/
-  batch/           统一批处理脚本和不同赛题的批处理配置
-  prompts/         长周期提示词、论文优化提示词
-  runtime/         可直接运行的 Freeecode YAML 配置
+  user/            默认用户运行档案：model.yaml、runtime.yaml、prompt.txt、batch.json
+  example/         示例运行档案，初始内容与 user 相同
+
+system/
+  batch/           统一批处理脚本和历史赛题批处理配置
+  prompts/         历史长周期提示词、论文优化提示词
+  runtime/         历史和开发用 Freeecode YAML 配置
   skills/          同步给 Claude Code 使用的技能集
-  system/          系统提示词和 CLAUDE.md 模板
+  instructions/    系统提示词和 CLAUDE.md 模板
   templates/       论文模板、格式规范和提交模板
 
 competition/
@@ -174,7 +176,6 @@ competition/
 examples/
   shumo_agent/     历史数模案例、旧赛题产物和回归测试材料
 
-model.yaml          全局模型接口配置
 ```
 
 ## Python 接口
@@ -198,4 +199,4 @@ print(result.output)
 
 ## 引擎边界
 
-`src/engine/` 是内嵌的 Claude Code 运行时。优先通过 `config/`、提示词、技能、工作目录、模型接口配置和外层 Python 胶水层影响行为；除非启动被阻塞且没有外部绕法，否则不要修改 `src/engine/src/`。
+`src/engine/` 是内嵌的 Claude Code 运行时。优先通过 `config/user/`、`system/`、提示词、技能、工作目录、模型接口配置和外层 Python 胶水层影响行为；除非启动被阻塞且没有外部绕法，否则不要修改 `src/engine/src/`。

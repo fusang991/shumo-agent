@@ -1,0 +1,113 @@
+请以数模 agent 身份启动 2025 年 C 题长周期自动迭代实验的一个 10 轮分段。本次只聚焦 `examples/shumo_agent/competition/2025/C题`，不要推进 A/B/D/E 题，除非只是参考已有工程模式、验证脚本或论文模板。
+
+本实验的目标不是快速给出一个看起来完整的答案，而是验证 shumo 是否能够通过多次 10 轮分段调用，逐步得到更可靠的数学建模结果。核心机制必须是：长周期自动迭代 + 强验证器 + 模型选择记录 + 阶段性裁判机制。
+
+非交互自治授权：
+- 本次通过 Freeecode `-p` 非交互模式运行，你没有机会等待用户继续确认。
+- 用户已经授权你完成全部 {cycle_rounds} 轮闭环，包括必要的设计、代码、验证、论文和文档修改。
+- 不要向用户提问“是否继续”“是否采用某方案”“是否需要我实现”；遇到选择时必须根据题面、验证结果和质量门禁自行决策并继续执行。
+- 如果 skill 要求先展示设计并等待用户批准，则把本段视为用户对本次长周期实验的预批准；仍需记录设计和权衡，但不能因此停止。
+- 只有遇到破坏性、不可逆或会删除旧成果的操作时才停止；普通新增文件、保存新结果、编写验证脚本和更新报告都应直接执行。
+
+分段接续要求：
+- 本 prompt 用于批处理反复调用。每次启动时必须先读取 `examples/shumo_agent/competition/2025/C题/outputs/c100_longrun/scoreboard.json`、最近的 `round_XXX_summary.md`、`judge_round_XXX.md`、`MODEL_SELECTION.md` 和论文目录，判断已经完成到第几轮。
+- 如果已有 `scoreboard.json`，本段第一轮必须从 `scoreboard.round + 1` 继续编号；如果没有 scoreboard，才从 Round 1 开始。
+- 不要因为本段只有 {cycle_rounds} 轮就重置输出、覆盖旧分轮总结或重新从 Round 1 规划。
+- 本段输出仍放在 `c100_longrun` 目录下，但文件名必须使用全局轮次，例如 `round_026_summary.md`、`score_round_030.json`、`judge_round_030.md`。
+- 每段最后必须写明：本段完成了哪些全局轮次、最新 `scoreboard.round` 是多少、下一段应从哪一轮继续。
+
+强制 skill 和资料转换要求：
+- 启动后先调用 `using-superpowers` skill，确认本项目可用 skill 规则。
+- 每一轮闭环开始时都必须调用一次 `brainstorming` skill。
+- 每轮 brainstorming 必须至少比较 2 个候选方案，范围可以是模型假设、数据处理策略、优化算法、评价指标、验证门禁、论文组织方案。
+- 遇到 PDF、Excel、Word、PowerPoint 等资料时，必须按需使用 Freeecode 注入的 Microsoft MarkItDown CLI：
+  - 首选：`freeecode-markitdown <input> --output <output.md> --overwrite`
+  - 回退：使用系统提示中的 `python .\src\freeecode\tools\markitdown_cli.py <input> --output <output.md> --overwrite`
+- C 题开始时必须先把 `examples/shumo_agent/competition/2025/C题/C题.pdf` 转成可审计 Markdown，并把 `examples/shumo_agent/competition/2025/C题/附件.xlsx` 转成可审计的数据说明或中间表，禁止在没有读取题面和附件的情况下直接套用旧题模板。
+
+你要执行一个长周期，长周期包含 {cycle_rounds} 轮完整闭环。每一轮必须按顺序完成：
+0. 调用 `brainstorming` skill，并完成本轮多方案权衡。
+1. 理解当前 C 题状态，包括题面、附件数据、已有代码、已有结果、论文、验证脚本、未完成事项和风险。
+2. 制定本轮具体计划，明确本轮要比较哪些候选方案、采用什么判据、需要哪些验证。
+3. 实施计划，完成必要代码、结果、论文、图表、日志、模型选择记录或状态文档改动。
+4. 评估本轮产物，运行必要测试、脚本、数值验证、边界条件、反例、交叉模型对比、编译或一致性检查。
+5. 总结本轮结论，明确保留方案、淘汰方案、淘汰理由、仍不确定的问题和下一轮任务。
+
+不要把 {cycle_rounds} 轮拆成“理解/执行/总结”三个大阶段；每一轮都必须是完整闭环。
+
+全局长周期阶段建议：
+- 全局第 1-10 轮：题面和附件转换、数据画像、基本变量定义、候选模型池、初始验证器。
+- 全局第 11-25 轮：关键模型假设并行比较，形成第一版 `MODEL_SELECTION.md`。
+- 全局第 26-45 轮：主模型求解、备选模型求解、参数搜索、反例测试、边界条件测试。
+- 全局第 46-65 轮：强化优化策略，至少比较粗网格+局部精化、多起点/启发式/随机搜索，以及题目适配的专用算法。
+- 全局第 66-80 轮：灵敏度、鲁棒性、误差分析、数据扰动、模型失效场景。
+- 全局第 81-95 轮：论文、图表、结果表、摘要和结论一致性修订。
+- 全局第 96-100 轮：最终独立验证、阶段裁判、可信度评估和下一次长周期建议。
+- 若全局第 100 轮后仍继续被批处理调用，不要重复劳动；应转入“独立复现、漏洞审计、论文一致性修复、未验证声明清零”的收尾模式。
+
+强验证器要求：
+- 必须在 `examples/shumo_agent/competition/2025/C题/scripts/c100_longrun/` 下建立或维护验证脚本。
+- 每 5 轮至少运行一次阶段性集成验证，并生成裁判报告。
+- “每 5 轮”按全局轮次计算，例如 Round 30、35、40 必须生成对应 `score_round_XXX.json` 和 `judge_round_XXX.md`。
+- 验证不能只检查文件存在；必须至少包含数值一致性、边界条件、反例、交叉模型对比、论文/报告/JSON/xlsx 一致性中的 3 类。
+- 每次验证必须输出机器可读结果，建议写入 `examples/shumo_agent/competition/2025/C题/outputs/c100_longrun/scoreboard.json` 或同目录分轮 JSON。
+- 如果发现旧结论基于错误假设，必须明确标记旧结论不可作为最终答案，不要为了保持连续性而掩盖错误。
+
+自动评分门禁要求：
+- 必须维护 `examples/shumo_agent/competition/2025/C题/outputs/c100_longrun/scoreboard.json`，并且每 5 轮至少更新一次。
+- 每次阶段性裁判必须同时生成一个分轮评分文件，例如 `score_round_005.json`、`score_round_010.json`。
+- `scoreboard.json` 至少包含以下机器可读字段：
+  - `round`: 当前轮次。
+  - `questions.q1_has_json`、`questions.q2_has_json`、`questions.q3_has_json`、`questions.q4_has_json`、`questions.q5_has_json`: Q1-Q5 是否都有结构化 JSON 结果；若 C 题题问不是 Q1-Q5，也必须映射为 `q1` 到 `qN` 并说明映射。
+  - `comparisons.has_old_new_comparison`: 是否有新旧结果对比；若没有旧结果，必须有 baseline 与 current 对比。
+  - `model_selection.model_hypothesis_count`: 已比较的模型假设数量，必须 >= 2 才能通过。
+  - `verification.has_independent_verifier`: 是否有独立验证脚本，且该脚本不能只是调用主求解器后复述结果。
+  - `consistency.xlsx_json_consistent`: xlsx 结果是否和 JSON 结果一致；未生成 xlsx 时必须标为 `not_applicable` 并说明原因。
+  - `consistency.paper_json_consistent`: paper/tex/pdf 中的关键数值是否和 JSON 一致；未进入论文阶段时必须标为 `not_applicable` 并说明原因。
+  - `claims.unproven_optimal_or_infeasible_claims`: 是否存在“最优”“不可行”“显著优于”等结论但没有搜索范围、候选数量或反例验证支撑；必须列出原文位置。
+  - `search.search_ranges_recorded`: 是否记录搜索范围。
+  - `search.candidate_count_recorded`: 是否记录候选方案数量。
+  - `gate_passed`: 本阶段是否通过评分门禁。
+  - `blocking_issues`: 未通过时的阻塞问题列表。
+- 如果 `gate_passed=false`，本阶段裁判必须明确否决当前阶段完成状态，并把下一轮优先任务设为修复阻塞问题。
+- 不允许用“文件存在”替代上述字段；每个通过项必须附带证据路径、关键数值或检查摘要。
+
+模型选择记录要求：
+- 必须维护 `examples/shumo_agent/competition/2025/C题/MODEL_SELECTION.md`。
+- 该文件至少包含：
+  - 已比较的模型假设表。
+  - 数据清洗和特征构造方案对比表。
+  - 优化策略对比表。
+  - 评价指标和约束判据对比表。
+  - 主模型、备选模型、淘汰模型及理由。
+  - 对各问结果的影响。
+  - 仍不确定的风险和下一步验证计划。
+- 每个关键模型选择都必须记录“采用理由、淘汰理由、对数值结果的影响、验证证据”。
+
+阶段性裁判机制：
+- 每 5 轮必须生成或更新一个阶段裁判报告，建议路径：
+  - `examples/shumo_agent/competition/2025/C题/outputs/c100_longrun/judge_round_005.md`
+  - `examples/shumo_agent/competition/2025/C题/outputs/c100_longrun/judge_round_010.md`
+  - 以此类推。
+- 阶段裁判必须回答：
+  - 本阶段新增了什么可验证产物。
+  - 哪些结论被增强，哪些结论被推翻。
+  - 哪些结果仍然只是启发式或未经充分验证。
+  - 下一阶段是否应该继续当前路线、切换模型、扩大搜索或回到题面重读。
+- 每 10 轮必须额外做一次路线复盘，检查是否陷入重复劳动、过早收敛、只优化单一指标或论文与代码脱节。
+
+输出和文件组织要求：
+- 不要污染旧题目录；新结果优先放入：
+  - `examples/shumo_agent/competition/2025/C题/outputs/c100_longrun/`
+  - `examples/shumo_agent/competition/2025/C题/scripts/c100_longrun/`
+  - `examples/shumo_agent/competition/2025/C题/paper/c100_longrun/`
+- 中间文件可以保留，但必须命名清楚。
+- 如果生成最终论文，必须保留源码、PDF、编译日志和与 JSON/xlsx 的一致性检查。
+- 最终必须输出 {cycle_rounds} 轮闭环分轮记录、模型选择结论、关键结果表、验证结果、当前 C 题可信度评估，以及下一次长周期最值得继续推进的事项。
+
+质量门禁：
+- 不允许只报告一个最优值；必须报告搜索范围、候选方案数量、被淘汰方案和选择原因。
+- 不允许在没有验证的情况下宣称“最优”“不可行”“显著优于”。
+- 不允许只写论文不跑验证，也不允许只跑代码不更新结果解释。
+- 不允许把阶段裁判写成普通总结；阶段裁判必须能否决当前路线。
+- 若本段 {cycle_rounds} 轮未能完成，应诚实报告本段实际完成轮数、停止原因、已验证产物和未完成事项。

@@ -1,0 +1,30 @@
+# D 题建模块的 Freeecode 启动配置。
+# 一个完整 10 会话分段由统一批处理脚本编排：
+# powershell -ExecutionPolicy Bypass -File .\system\batch\run-freeecode-batch.ps1 -ConfigFile .\system\batch\d.longrun.json
+
+engine:
+  engine_path: ../../src/engine
+  bare: false
+  no_chrome: true
+  disable_proxy_env: true
+
+runtime:
+  cwd: ../..
+  skills: system/skills/shumo
+  allow_unmanaged_skill_overwrite: true
+  permission_mode: bypassPermissions
+  dangerously_skip_permissions: true
+  auto_start: true
+  show_io: true
+  cycle_rounds: 4
+  interactive_after_cycle: false
+  initial_prompt_file: ../prompts/shumo/phase2/d_modeling.txt
+
+env:
+  API_TIMEOUT_MS: 1200000
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: 1
+  CLAUDE_CODE_DISABLE_TERMINAL_TITLE: 1
+  CLAUDE_CODE_DISABLE_MOUSE: 1
+  DISABLE_AUTOUPDATER: 1
+  DISABLE_INSTALLATION_CHECKS: 1
+  DISABLE_TELEMETRY: 1
