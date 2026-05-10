@@ -16,7 +16,7 @@
 - `uv`，用于管理 Python 环境和运行命令
 - Node.js 20+，用于运行内嵌的 Claude Code 引擎
 - LaTeX 发行版，例如 TeX Live 或 MiKTeX；建议命令行可直接调用 `xelatex` 或 `latexmk`
-- 一个兼容 Anthropic API 形态的模型服务，例如 DeepSeek、DashScope 或你自己的代理服务
+- 一个兼容 OPENAI API 形态的模型服务，例如 DeepSeek (强烈推荐deepseek)
 
 可选环境：
 
